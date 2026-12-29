@@ -94,20 +94,36 @@ footer strong{color:#fff}
 <h2>Let's talk</h2>
 <p class="lead">Tell us about your organization and what you're working toward. We'll follow up shortly.</p>
 <div id="hubspot-form">
-<!-- Replace this placeholder form with your HubSpot embed code. -->
-<form action="#" method="post" onsubmit="event.preventDefault();alert('Form not connected yet.');">
-<label>Name<input name="name" required></label>
-<label>Email<input type="email" name="email" required></label>
-<label>Organization<input name="org"></label>
+<form id="contact-form" action="#" method="post" novalidate>
+<label>First name<input name="firstname" autocomplete="given-name" required></label>
+<label>Last name<input name="lastname" autocomplete="family-name" required></label>
+<label>Email<input type="email" name="email" autocomplete="email" required></label>
+<label>Organization<input name="company" autocomplete="organization"></label>
 <label>I am a&hellip;<select name="audience">
 <option>Small business owner</option>
 <option>Economic development organization</option>
+<option>Government or civic group</option>
 <option>High school / career readiness program</option>
 <option>College or career technical school</option>
+<option>Nonprofit</option>
 <option>Other</option></select></label>
 <label>How can we help?<textarea name="message"></textarea></label>
 <button type="submit">Send message</button>
+<p id="form-note" role="status" style="font-weight:600;color:var(--blue)"></p>
 </form>
+<script>
+document.getElementById('contact-form').addEventListener('submit',function(e){
+  e.preventDefault();
+  var f=e.target;
+  if(!f.checkValidity()){f.reportValidity();return;}
+  var d=new FormData(f);
+  window._hsq=window._hsq||[];
+  _hsq.push(['identify',{email:d.get('email'),firstname:d.get('firstname'),lastname:d.get('lastname'),company:d.get('company')}]);
+  _hsq.push(['trackPageView']);
+  f.reset();
+  document.getElementById('form-note').textContent='Thank you! We received your message and will follow up shortly.';
+});
+</script>
 </div>
 </div></section>
 </main>
@@ -116,5 +132,6 @@ footer strong{color:#fff}
 <div><strong>Northstar Frameworx Solutions</strong><br>Talent &amp; workforce development</div>
 <div>northstarframeworxsolutions.com<br>&copy; <script>document.write(new Date().getFullYear())</script> Northstar Frameworx Solutions</div>
 </div></footer>
+<script type="text/javascript" id="hs-script-loader" async defer src="//js.hs-scripts.com/39848983.js"></script>
 </body>
 </html>
