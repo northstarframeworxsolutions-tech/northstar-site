@@ -251,46 +251,45 @@ footer a{text-decoration:none}footer a:hover{color:#fff}
     </div>
     <form id="contact-form" class="cf reveal" action="#" method="POST" novalidate>
       <div class="row">
-        <div class="field"><label for="name">Name *</label><input id="name" name="name" autocomplete="name" required></div>
+        <div class="field"><label for="firstname">First name *</label><input id="firstname" name="firstname" autocomplete="given-name" required></div>
+        <div class="field"><label for="lastname">Last name *</label><input id="lastname" name="lastname" autocomplete="family-name" required></div>
+      </div>
+      <div class="row">
         <div class="field"><label for="email">Email *</label><input id="email" name="email" type="email" autocomplete="email" required></div>
-      </div>
-      <div class="row">
         <div class="field"><label for="phone">Phone <span style="font-weight:400">(optional)</span></label><input id="phone" name="phone" type="tel" autocomplete="tel"></div>
-        <div class="field"><label for="organization">Organization name</label><input id="organization" name="organization" autocomplete="organization"></div>
       </div>
       <div class="row">
+        <div class="field"><label for="organization">Organization name *</label><input id="organization" name="organization" autocomplete="organization" required></div>
         <div class="field">
-          <label for="audience">Organization type *</label>
-          <select id="audience" name="audience" required>
+          <label for="orgtype">Organization type *</label>
+          <select id="orgtype" name="orgtype" required>
             <option value="">Choose one</option>
-            <option>Small business</option>
-            <option>High school career readiness program</option>
-            <option>College or technical school career services</option>
-            <option>Economic development organization</option>
-            <option>City, county or government agency</option>
-            <option>Chamber of commerce</option>
+            <option>Small Business</option>
+            <option>Education - High School</option>
+            <option>Education - Higher Ed</option>
+            <option>Education - Technical &amp; Vocational</option>
+            <option>Economic Development</option>
+            <option>Government or Civic Group</option>
             <option>Nonprofit</option>
             <option>Other</option>
           </select>
         </div>
-        <div class="field"></div>
       </div>
       <fieldset>
-        <legend>I'm interested in</legend>
+        <legend>Interested in</legend>
         <div class="checks">
           <label><input type="checkbox" name="interests" value="Consulting"> Consulting</label>
-          <label><input type="checkbox" name="interests" value="Keynote speaking"> Keynote speaking</label>
-          <label><input type="checkbox" name="interests" value="Workshop, in person"> Workshop, in person</label>
-          <label><input type="checkbox" name="interests" value="Workshop, virtual"> Workshop, virtual</label>
-          <label><input type="checkbox" name="interests" value="Podcast updates"> Podcast updates</label>
+          <label><input type="checkbox" name="interests" value="Keynote Speaking"> Keynote Speaking</label>
+          <label><input type="checkbox" name="interests" value="Workshops"> Workshops</label>
+          <label><input type="checkbox" name="interests" value="Not sure yet"> Not sure yet</label>
         </div>
       </fieldset>
       <div class="field"><label for="about">Tell us about your organization *</label><textarea id="about" name="about" required></textarea></div>
-      <div class="field"><label for="help">How can we help?</label><textarea id="help" name="help"></textarea></div>
+      <div class="checks" style="grid-template-columns:1fr;margin:0 0 18px"><label><input type="checkbox" id="updates" name="updates" value="Yes"> I agree to receive occasional updates from Northstar Frameworx Solutions.</label></div>
       <div class="hp" aria-hidden="true"><label for="website">Leave empty</label><input id="website" name="website" tabindex="-1" autocomplete="off"></div>
-      <button class="btn" type="submit">Send</button>
+      <button class="btn" type="submit">Start the conversation</button>
       <p class="status" id="status" role="status" aria-live="polite"></p>
-      <p class="note">We use your details only to reply to you. They're stored in HubSpot, the customer database we use, and we never sell them. To have them deleted, email northstarframeworxsolutions@gmail.com.</p>
+      <p class="note">We use your details only to reply to you, and for updates only if you tick the box. They're stored in HubSpot, the customer database we use, and we never sell them. To have them deleted, email northstarframeworxsolutions@gmail.com.</p>
     </form>
   </div>
 </section>
@@ -345,13 +344,14 @@ footer a{text-decoration:none}footer a:hover{color:#fff}
   const v = n => (form.elements[n]?.value || '').trim();
   form.addEventListener('submit', async e => {
     e.preventDefault();
-    if (!form.checkValidity()) return say('Please add your name, a valid email, who you are and a few lines about your organization.', form.querySelector(':invalid'));
+    if (!form.checkValidity()) return say('Please fill in the fields marked * with a valid email.', form.querySelector(':invalid'));
     if (v('website')) return;
     if (window.PREVIEW_ONLY || HS_CONTACT_FORM.startsWith('PASTE')) return say('Thanks! The form is almost ready. For now, please email northstarframeworxsolutions@gmail.com.');
-    const interests = [...form.querySelectorAll('input[name=interests]:checked')].map(i => i.value).join(', ') || '-';
-    const message = ['WEBSITE CONTACT FORM', 'You are a: ' + v('audience'), 'Interested in: ' + interests, 'About the organization: ' + v('about'), 'How can we help: ' + (v('help') || '-')].join('\n');
-    const parts = v('name').split(/\s+/), f = (name, value) => ({ objectTypeId: '0-1', name, value });
-    const fields = [f('email', v('email')), f('firstname', parts[0]), f('lastname', parts.slice(1).join(' ')), f('phone', v('phone')), f('company', v('organization')), f('message', message)].filter(x => x.value);
+    const interests = [...form.querySelectorAll('input[name=interests]:checked')].map(i => i.value);
+    const f = (name, value) => ({ objectTypeId: '0-1', name, value });
+    // PLACEHOLDER: the four FIELD names below must match the HubSpot form's internal field names; set when wiring.
+    const fields = [f('firstname', v('firstname')), f('lastname', v('lastname')), f('email', v('email')), f('phone', v('phone')), f('company', v('organization')),
+      f('FIELD_ORG_TYPE', v('orgtype')), f('FIELD_INTERESTS', interests.join(';')), f('FIELD_ABOUT', v('about')), f('FIELD_UPDATES', form.elements.updates.checked ? 'true' : '')].filter(x => x.value);
     btn.disabled = true; say('Sending…');
     try {
       const r = await fetch(`https://api.hsforms.com/submissions/v3/integration/submit/${HS_PORTAL}/${HS_CONTACT_FORM}`, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ fields, context: { pageUri: location.href, pageName: document.title } }) });
