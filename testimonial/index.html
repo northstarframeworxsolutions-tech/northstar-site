@@ -76,7 +76,7 @@ fieldset{border:0;margin:0 0 16px;padding:0}
   <img class="logo" src="logo.jpg" alt="Northstar Frameworx Solutions" width="560" height="560">
   <p class="eyebrow">Person-centered, data-informed, tech-enabled solutions</p>
   <h1>Share your experience</h1>
-  <p class="intro">Thank you for letting me support your job search. I'd value your honest feedback, whether it's praise, criticism or both. With your permission, I may share some of your words on the Northstar Frameworx Solutions<sup class="tm">™</sup> website. Sharing is your choice, and you can give feedback without agreeing to it. It takes about 10 minutes.</p>
+  <p class="intro">Thank you for letting me support your job search. I'd value your honest feedback, whether it's praise, criticism or both. With your permission, I may share some of your words, with your first name only, on the Northstar Frameworx Solutions<sup class="tm">™</sup> website and in its marketing materials. Sharing is your choice, and you can give feedback without agreeing to it. It takes about 10 minutes.</p>
   <p class="hint">Silas, Northstar Frameworx Solutions<sup class="tm">™</sup> &middot; Fields marked * are required.</p>
 </header>
 
@@ -97,10 +97,6 @@ fieldset{border:0;margin:0 0 16px;padding:0}
       <div class="field"><label for="email">Email *</label><input type="email" id="email" name="email" autocomplete="email" required aria-describedby="email-h"></div>
     </div>
     <p class="hint" id="email-h">I'll use your email only to send you the final wording to approve, if you choose to share.</p>
-    <div class="row">
-      <div class="field"><label for="title">Current job title <span class="opt">(optional)</span></label><input type="text" id="title" name="title" autocomplete="organization-title"></div>
-      <div class="field"><label for="org">Employer or organization <span class="opt">(optional)</span></label><input type="text" id="org" name="organization" autocomplete="organization"></div>
-    </div>
   </section>
 
   <section aria-labelledby="s2">
@@ -109,13 +105,13 @@ fieldset{border:0;margin:0 0 16px;padding:0}
     <fieldset>
       <legend>What did we work on? <span class="opt">(check all that apply)</span></legend>
       <div class="grid2">
-        <label class="choice"><input type="checkbox" name="worked_on" value="Resume"> Resume</label>
-        <label class="choice"><input type="checkbox" name="worked_on" value="LinkedIn profile"> LinkedIn profile</label>
-        <label class="choice"><input type="checkbox" name="worked_on" value="Job search strategy"> Job search strategy</label>
-        <label class="choice"><input type="checkbox" name="worked_on" value="Applications"> Applications</label>
-        <label class="choice"><input type="checkbox" name="worked_on" value="Interview preparation"> Interview preparation</label>
-        <label class="choice"><input type="checkbox" name="worked_on" value="Introductions and connections"> Introductions and connections</label>
-        <label class="choice"><input type="checkbox" name="worked_on" value="Other"> Other</label>
+        <label class="choice"><input type="checkbox" name="worked_on" value="resume"> Resume</label>
+        <label class="choice"><input type="checkbox" name="worked_on" value="linkedin_profile"> LinkedIn profile</label>
+        <label class="choice"><input type="checkbox" name="worked_on" value="job_search_strategy"> Job search strategy</label>
+        <label class="choice"><input type="checkbox" name="worked_on" value="applications"> Applications</label>
+        <label class="choice"><input type="checkbox" name="worked_on" value="interview_preparation"> Interview preparation</label>
+        <label class="choice"><input type="checkbox" name="worked_on" value="introductions_and_connections"> Introductions and connections</label>
+        <label class="choice"><input type="checkbox" name="worked_on" value="other"> Other</label>
       </div>
     </fieldset>
     <div class="field"><label for="helpful">What was most helpful? *</label><textarea id="helpful" name="most_helpful" required></textarea></div>
@@ -138,38 +134,21 @@ fieldset{border:0;margin:0 0 16px;padding:0}
     <h2 id="s3">Permission to share</h2>
     <fieldset>
       <legend>May I publish your testimonial? *</legend>
-      <label class="choice"><input type="radio" name="permission" value="Yes" required> Yes, you may share it as I choose below.</label>
-      <label class="choice"><input type="radio" name="permission" value="No"> No, this feedback is for Silas only.</label>
+      <p class="hint">If you say yes, your words may appear on the Northstar Frameworx Solutions<sup class="tm">™</sup> website and in its marketing materials, digital and printed, with your <strong>first name only</strong>. No last name, initials, job title, employer, photo or other identifying details will be published.</p>
+      <label class="choice"><input type="radio" name="permission" value="yes_pending_final_approval" required> Yes, first name only. The final wording needs my separate approval.</label>
+      <label class="choice"><input type="radio" name="permission" value="no"> No, this is private feedback only.</label>
     </fieldset>
 
     <div id="share" hidden>
-      <fieldset>
-        <legend>How should your name appear? *</legend>
-        <label class="choice"><input type="radio" name="name_display" value="Full name"> Full name</label>
-        <label class="choice"><input type="radio" name="name_display" value="First name and last initial"> First name and last initial</label>
-        <label class="choice"><input type="radio" name="name_display" value="Initials only"> Initials only</label>
-        <label class="choice"><input type="radio" name="name_display" value="No name"> No name, just "A job seeker"</label>
-      </fieldset>
-      <fieldset>
-        <legend>Also show <span class="opt">(optional)</span></legend>
-        <label class="choice"><input type="checkbox" name="show_title" value="Yes"> My job title</label>
-        <label class="choice"><input type="checkbox" name="show_org" value="Yes"> My employer or organization</label>
-      </fieldset>
-      <fieldset>
-        <legend>Where may it appear? *</legend>
-        <label class="choice"><input type="checkbox" name="placement" value="Website"> The Northstar Frameworx Solutions<sup class="tm">™</sup> website</label>
-        <label class="choice"><input type="checkbox" name="placement" value="Social media"> Northstar social media, such as LinkedIn</label>
-        <label class="choice"><input type="checkbox" name="placement" value="Proposals and printed materials"> Proposals, slides and printed materials</label>
-      </fieldset>
-
       <div class="terms" id="terms">
         <strong>What you're agreeing to</strong>
         <ul>
           <li>I may shorten your words or fix spelling, but I won't change their meaning or add anything you didn't say.</li>
-          <li>I'll email you the final wording, and nothing is published until you approve it.</li>
+          <li>I'll email you the exact final wording and how your first name will appear. Nothing is published until you approve it.</li>
           <li>Because I helped you at no cost, before Northstar Frameworx Solutions<sup class="tm">™</sup> officially launched, your testimonial will appear with a short note saying so.</li>
+          <li>Your answer to "What could I have done better?" stays private and is never published.</li>
           <li>You aren't being paid or given anything for this, and your answers, good or bad, won't change any help I give you.</li>
-          <li>You keep ownership of your words. You give Northstar Frameworx Solutions<sup class="tm">™</sup> a non-exclusive, unpaid permission to use them only as you chose above. You're always free to post your own honest review anywhere.</li>
+          <li>You keep ownership of your words. You give Northstar Frameworx Solutions<sup class="tm">™</sup> a non-exclusive, unpaid permission to use them as described here. You're always free to post your own honest review anywhere.</li>
           <li>You can withdraw this permission at any time by emailing <a href="mailto:northstarframeworxsolutions@gmail.com">northstarframeworxsolutions@gmail.com</a>. I'll take your testimonial off the website and social media within 5 business days. Printed copies already handed out can't be recalled.</li>
         </ul>
       </div>
@@ -178,6 +157,13 @@ fieldset{border:0;margin:0 0 16px;padding:0}
       <div class="field" style="margin-top:14px"><label for="sig">Type your full name as your signature *</label><input type="text" id="sig" name="signature" autocomplete="name" aria-describedby="sig-h"><p class="hint" id="sig-h">Typing your name here has the same effect as signing this permission. The date is recorded when you submit.</p></div>
       <input type="hidden" name="signed_at" id="signed_at">
     </div>
+
+    <fieldset>
+      <legend>May Silas use Claude, an AI assistant, to help review your feedback? <span class="opt">(optional)</span></legend>
+      <p class="hint">Saying no won't stop you from submitting or change any help I give you. I'd leave out identifying details unless they're needed, Claude won't add results or change what you said, and nothing is published without your approval.</p>
+      <label class="choice"><input type="radio" name="claude_review" value="yes"> Yes</label>
+      <label class="choice"><input type="radio" name="claude_review" value="no"> No</label>
+    </fieldset>
   </section>
 
   <div class="hp" aria-hidden="true"><label for="website">Leave empty</label><input type="text" id="website" name="website" tabindex="-1" autocomplete="off"></div>
@@ -189,11 +175,11 @@ fieldset{border:0;margin:0 0 16px;padding:0}
   <h2>Privacy statement</h2>
   <p>Effective December 30, 2026. This statement covers this form only.</p>
   <h3>What I collect</h3>
-  <p>Only what you type into this form: your name, email, the optional job details, your answers and your sharing choices.</p>
+  <p>Only what you type into this form: your name, email, your answers and your choices about sharing and review.</p>
   <h3>How I use it</h3>
-  <p>To learn from your feedback and improve my services, and, only if you give permission, to publish your testimonial in the ways you chose. I won't add you to a mailing list or use your email for marketing.</p>
+  <p>To learn from your feedback and improve my services, and, only if you give permission, to publish your testimonial in the ways you chose. If you say yes to the review question, I may use Claude, an AI assistant, to help me read your feedback. I won't add you to a mailing list or use your email for marketing.</p>
   <h3>Who can see it</h3>
-  <p>Only Silas at Northstar Frameworx Solutions<sup class="tm">™</sup>. Your answers are stored in HubSpot, the customer database I use, which processes them on my behalf. Submitting creates a contact record for you there. I don't sell or rent your information. If you agree to share, only the parts you chose will be public.</p>
+  <p>Only Silas at Northstar Frameworx Solutions<sup class="tm">™</sup>. Your answers are stored in HubSpot, the customer database I use, which processes them on my behalf. Submitting creates a contact record for you there. I don't sell or rent your information. If you agree to share, only your approved words and first name will be public.</p>
   <h3>How long I keep it</h3>
   <p>If you don't agree to share, I delete your answers within 12 months. If you do, I keep your answers and this permission while your testimonial is in use and for 3 years after, as a record that you agreed.</p>
   <h3>Your choices</h3>
@@ -213,10 +199,9 @@ fieldset{border:0;margin:0 0 16px;padding:0}
   // Show the sharing details only after "Yes", and require them then
   const form = document.getElementById('tform'), share = document.getElementById('share');
   const syncShare = () => {
-    const yes = form.querySelector('input[name=permission]:checked')?.value === 'Yes';
+    const yes = form.querySelector('input[name=permission]:checked')?.value === 'yes_pending_final_approval';
     share.hidden = !yes;
-    form.querySelectorAll('input[name=name_display]').forEach(i => i.required = yes);
-    ['agree', 'adult', 'sig'].forEach(id => document.getElementById(id).required = yes);
+        ['agree', 'adult', 'sig'].forEach(id => document.getElementById(id).required = yes);
   };
   form.querySelectorAll('input[name=permission]').forEach(i => i.addEventListener('change', syncShare));
   syncShare();
@@ -226,42 +211,34 @@ fieldset{border:0;margin:0 0 16px;padding:0}
   const status = document.getElementById('status'), btn = form.querySelector('button[type=submit]');
   const fail = (msg, el) => { status.style.display = 'block'; status.textContent = msg; if (el) el.focus(); };
   const val = n => (form.elements[n]?.value || '').trim();
-  const all = n => [...form.querySelectorAll(`input[name=${n}]:checked`)].map(i => i.value).join(', ') || '-';
-  const one = n => form.querySelector(`input[name=${n}]:checked`)?.value || '-';
+    const one = n => form.querySelector(`input[name=${n}]:checked`)?.value || '-';
   form.addEventListener('submit', async e => {
     e.preventDefault();
     if (!form.checkValidity()) return fail('Please fill in the required fields marked *.', form.querySelector(':invalid'));
-    if (!share.hidden && !form.querySelector('input[name=placement]:checked')) return fail('Please choose at least one place your testimonial may appear.', form.querySelector('input[name=placement]'));
     if (val('website')) return; // spam trap
     const at = new Date().toISOString();
     document.getElementById('signed_at').value = at;
-    const yes = one('permission') === 'Yes';
-    const summary = [
-      'TESTIMONIAL FORM',
-      'Hoping to accomplish: ' + val('goal'),
-      'Worked on: ' + all('worked_on'),
-      'Most helpful: ' + val('most_helpful'),
-      'Could do better: ' + (val('do_better') || '-'),
-      'Result: ' + (val('result') || '-'),
-      'Rating: ' + one('rating'),
-      'Testimonial: ' + val('testimonial'),
-      '',
-      'PERMISSION TO PUBLISH: ' + one('permission'),
-      ...(yes ? [
-        'Name shown as: ' + one('name_display'),
-        'Show job title: ' + (form.elements.show_title.checked ? 'Yes' : 'No') + ' | Show organization: ' + (form.elements.show_org.checked ? 'Yes' : 'No'),
-        'Where: ' + all('placement'),
-        'Agreed to the listed terms: Yes | 18 or older: Yes',
-        'Typed signature: ' + val('signature'),
-      ] : []),
-      'Submitted: ' + at
-    ].join('\n');
-    if (window.PREVIEW_ONLY) return fail('Thanks! This is a preview, so nothing was sent.');
+    const yes = one('permission') === 'yes_pending_final_approval';
     const parts = val('name').split(/\s+/), f = (name, value) => ({ objectTypeId: '0-1', name, value });
-    const fields = [f('email', val('email')), f('firstname', parts[0]), f('lastname', parts.slice(1).join(' ')), f('jobtitle', val('title')), f('company', val('organization')), f('message', summary)].filter(x => x.value);
+    const record = yes ? ['Agreed to the listed terms: Yes', '18 or older: Yes', 'Typed signature: ' + val('signature'), 'Signed: ' + at].join('\n') : '';
+    let fields = [f('email', val('email')), f('firstname', parts[0]), f('lastname', parts.slice(1).join(' ')),
+      f('northstar_testimonial_goal', val('goal')), f('northstar_testimonial_services', [...form.querySelectorAll('input[name=worked_on]:checked')].map(i => i.value).join(';')),
+      f('northstar_testimonial_helpful', val('most_helpful')), f('northstar_testimonial_improve', val('do_better')), f('northstar_testimonial_outcome', val('result')),
+      f('northstar_testimonial_rating', form.querySelector('input[name=rating]:checked')?.value || ''), f('northstar_testimonial_quote', val('testimonial')),
+      f('northstar_testimonial_publish', one('permission')), f('northstar_testimonial_claude_permission', form.querySelector('input[name=claude_review]:checked')?.value || ''),
+      f('message', record)].filter(x => x.value);
+    if (window.PREVIEW_ONLY) return fail('Thanks! This is a preview, so nothing was sent.');
     btn.disabled = true; fail('Sending…');
     try {
-      const r = await fetch(`https://api.hsforms.com/submissions/v3/integration/submit/${HS_PORTAL}/${HS_FORM}`, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ fields, context: { pageUri: location.href, pageName: document.title } }) });
+      // Any field the HubSpot form doesn't have is dropped and the submission retried once.
+      const url = `https://api.hsforms.com/submissions/v3/integration/submit/${HS_PORTAL}/${HS_FORM}`;
+      const post = () => fetch(url, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ fields, context: { pageUri: location.href, pageName: document.title } }) });
+      let r = await post();
+      if (r.status === 400) {
+        const errs = ((await r.json().catch(() => ({}))).errors || []).filter(x => x.errorType === 'FIELD_NOT_IN_FORM_DEFINITION');
+        const bad = fields.filter(x => errs.some(e => (e.message || '').includes(`'${x.name}'`) || (e.message || '').includes(`.${x.name}`)));
+        if (bad.length) { fields = fields.filter(x => !bad.includes(x)); r = await post(); }
+      }
       if (!r.ok) throw new Error(r.status);
       form.reset(); syncShare();
       fail('Thank you! Your answers reached Silas. If you agreed to share, you will get the final wording to approve by email.');
