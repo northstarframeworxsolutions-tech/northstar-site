@@ -115,6 +115,48 @@ footer a{text-decoration:none}footer a:hover{color:#fff}
 .samples-grid .card{display:flex;flex-direction:column}.samples-grid .card p{flex:1}
 .mode{position:fixed;top:10px;right:12px;z-index:60;width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:var(--paper);color:var(--ink);display:grid;place-items:center;cursor:pointer;box-shadow:0 4px 12px rgba(0,0,0,.12)}
 .mode svg{width:22px;height:22px}.mode .sun,.night .mode .moon{display:none}.night .mode .sun{display:block}
+/* Hero carousel (preview) */
+.hero{padding:0;background:#13233b;color:#fbf9ef}
+.show{position:relative;min-height:clamp(620px,calc(100vh - 60px),860px);display:flex;flex-direction:column;overflow:hidden;isolation:isolate}
+.slides{position:absolute;inset:0;z-index:-2}
+.slide{position:absolute;inset:0;opacity:0;transition:opacity 2.4s ease}
+.slide.on{opacity:1}
+.slide svg{width:100%;height:100%;display:block;transform-origin:50% 60%}
+.slide.on svg{animation:drift 12s ease-out both}
+@keyframes drift{from{transform:scale(1.03)}to{transform:scale(1)}}
+.ln,.ac{fill:none;stroke-width:4;stroke-linecap:round;stroke-linejoin:round}
+.ln{stroke:rgba(251,249,239,.5)}
+.ac{stroke:#e5747a}
+.th{stroke-width:14}
+.dash{stroke-dasharray:10 14}
+.dot,.fl{fill:#e5747a;stroke:#e5747a}
+.beam{fill:rgba(251,249,239,.08)}
+.tx{font:700 24px var(--hd);fill:#f3a4a8;letter-spacing:.08em}
+.shade{position:absolute;inset:0;z-index:-1;background:radial-gradient(ellipse 46% 60% at 50% 46%,rgba(19,35,59,.92),rgba(19,35,59,.55) 70%,rgba(12,24,41,.3)),linear-gradient(transparent 70%,rgba(12,24,41,.85))}
+.hero-in{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding-top:56px;padding-bottom:28px}
+.hero .hero-logo{width:min(250px,58vw);margin-bottom:24px;box-shadow:0 18px 40px rgba(0,0,0,.35)}
+.hero .eyebrow{color:#f3a4a8}
+.hero h1{color:#fbf9ef}
+.hero h1 em{color:#f08a8f}
+.hero .lead{color:#fbf9ef;margin:18px auto 26px}
+.hero .btn.line{color:#fbf9ef;border-color:#fbf9ef}
+.hero .btn.line:hover{background:rgba(251,249,239,.12)}
+.hero .bar{flex-direction:row;align-items:center;text-align:left}
+.bar{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px 24px;padding-top:16px;padding-bottom:20px;border-top:1px solid rgba(251,249,239,.2);width:100%}
+.cap{margin:0;min-height:3.2em;max-width:640px;font-size:.98rem;color:#e3e7ee;display:flex;align-items:center}
+.cap b{color:#fbf9ef;margin-right:6px}
+.cap a{color:#f3a4a8;font-weight:600;margin-left:6px;white-space:nowrap}
+.ctl{display:flex;align-items:center;gap:6px}
+.cb{width:44px;height:44px;border-radius:50%;border:1px solid rgba(251,249,239,.45);background:rgba(12,24,41,.5);color:#fbf9ef;display:grid;place-items:center;cursor:pointer}
+.cb:hover{background:rgba(251,249,239,.15)}
+.cb svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+.cb .pl{fill:currentColor;display:none}.cb.paused .pl{display:block}.cb.paused .ps{display:none}
+.dots{display:flex}
+.dots button{width:30px;height:44px;border:0;background:none;cursor:pointer;display:grid;place-items:center;padding:0}
+.dots button::after{content:"";width:10px;height:10px;border-radius:50%;border:2px solid #fbf9ef;transition:background .3s,transform .3s}
+.dots button[aria-current="true"]::after{background:#e5747a;border-color:#e5747a;transform:scale(1.25)}
+.hero :focus-visible{outline:3px solid #f3a4a8;outline-offset:2px}
+@media(max-width:560px){.hero .bar{justify-content:center}.cap{text-align:center;justify-content:center}.dots button{width:26px}}
 </style>
 <script>{const r=document.documentElement;r.classList.add('js');let t;try{t=localStorage.getItem('ns-theme')}catch(e){}if(t!=='light')r.classList.add('night')}</script>
 </head>
@@ -140,8 +182,68 @@ footer a{text-decoration:none}footer a:hover{color:#fff}
 <main id="main">
 
 <section class="hero" id="top" aria-labelledby="h1">
-  <div class="wrap">
-    <div>
+  <div class="show" id="show" role="region" aria-roledescription="carousel" aria-label="Northstar at work">
+    <div class="slides">
+      <div class="slide on" role="group" aria-roledescription="slide" aria-label="1 of 8: Person-centered">
+        <svg viewBox="0 0 1600 800" preserveAspectRatio="xMidYMid slice" role="img" aria-label="A soft navy field with a simple person shape and a small red star">
+          <defs><linearGradient id="b1" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#1c3050"/><stop offset="1" stop-color="#0f1d33"/></linearGradient><radialGradient id="h1"><stop offset="0" stop-color="rgba(251,249,239,.10)"/><stop offset="1" stop-color="rgba(251,249,239,0)"/></radialGradient></defs>
+          <rect width="1600" height="800" fill="url(#b1)"/><circle cx="260" cy="260" r="420" fill="url(#h1)"/>
+          <circle cx="1300" cy="330" r="80" fill="rgba(251,249,239,.16)"/><path d="M1150 620a150 150 0 0 1 300 0z" fill="rgba(251,249,239,.16)"/><path d="M1460 250l9 21 23 2-17 15 5 22-20-12-20 12 5-22-17-15 23-2z" fill="rgba(229,116,122,.55)"/>
+        </svg>
+      </div>
+      <div class="slide" role="group" aria-roledescription="slide" aria-label="2 of 8: Data-informed">
+        <svg viewBox="0 0 1600 800" preserveAspectRatio="xMidYMid slice" role="img" aria-label="A soft blue field with three rising bars">
+          <defs><linearGradient id="b2" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#1b3c6b"/><stop offset="1" stop-color="#0f1d33"/></linearGradient><radialGradient id="h2"><stop offset="0" stop-color="rgba(251,249,239,.10)"/><stop offset="1" stop-color="rgba(251,249,239,0)"/></radialGradient></defs>
+          <rect width="1600" height="800" fill="url(#b2)"/><circle cx="260" cy="260" r="420" fill="url(#h2)"/>
+          <rect x="1150" y="500" width="70" height="130" rx="14" fill="rgba(251,249,239,.16)"/><rect x="1250" y="410" width="70" height="220" rx="14" fill="rgba(251,249,239,.16)"/><rect x="1350" y="300" width="70" height="330" rx="14" fill="rgba(229,116,122,.55)"/>
+        </svg>
+      </div>
+      <div class="slide" role="group" aria-roledescription="slide" aria-label="3 of 8: Tech-enabled">
+        <svg viewBox="0 0 1600 800" preserveAspectRatio="xMidYMid slice" role="img" aria-label="A soft navy field with a simple screen shape">
+          <defs><linearGradient id="b3" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#16294a"/><stop offset="1" stop-color="#0c1829"/></linearGradient><radialGradient id="h3"><stop offset="0" stop-color="rgba(251,249,239,.10)"/><stop offset="1" stop-color="rgba(251,249,239,0)"/></radialGradient></defs>
+          <rect width="1600" height="800" fill="url(#b3)"/><circle cx="260" cy="260" r="420" fill="url(#h3)"/>
+          <rect x="1130" y="330" width="320" height="210" rx="22" fill="rgba(251,249,239,.16)"/><rect x="1240" y="560" width="100" height="18" rx="9" fill="rgba(251,249,239,.16)"/><circle cx="1290" cy="435" r="26" fill="rgba(229,116,122,.55)"/>
+        </svg>
+      </div>
+      <div class="slide" role="group" aria-roledescription="slide" aria-label="4 of 8: Small businesses">
+        <svg viewBox="0 0 1600 800" preserveAspectRatio="xMidYMid slice" role="img" aria-label="A soft field with a simple shopfront shape">
+          <defs><linearGradient id="b4" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#2a2235"/><stop offset="1" stop-color="#0f1d33"/></linearGradient><radialGradient id="h4"><stop offset="0" stop-color="rgba(251,249,239,.10)"/><stop offset="1" stop-color="rgba(251,249,239,0)"/></radialGradient></defs>
+          <rect width="1600" height="800" fill="url(#b4)"/><circle cx="260" cy="260" r="420" fill="url(#h4)"/>
+          <path d="M1150 400h300v230h-300z" fill="rgba(251,249,239,.16)"/><path d="M1130 340h340l-20 60h-300z" fill="rgba(229,116,122,.55)"/><rect x="1260" y="500" width="80" height="130" rx="8" fill="rgba(15,29,51,.35)"/>
+        </svg>
+      </div>
+      <div class="slide" role="group" aria-roledescription="slide" aria-label="5 of 8: Education to Career">
+        <svg viewBox="0 0 1600 800" preserveAspectRatio="xMidYMid slice" role="img" aria-label="A soft field with a simple graduation cap">
+          <defs><linearGradient id="b5" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#1c3050"/><stop offset="1" stop-color="#101a2c"/></linearGradient><radialGradient id="h5"><stop offset="0" stop-color="rgba(251,249,239,.10)"/><stop offset="1" stop-color="rgba(251,249,239,0)"/></radialGradient></defs>
+          <rect width="1600" height="800" fill="url(#b5)"/><circle cx="260" cy="260" r="420" fill="url(#h5)"/>
+          <path d="M1300 300l190 90-190 90-190-90z" fill="rgba(251,249,239,.16)"/><path d="M1200 440v80c60 50 140 50 200 0v-80l-100 48z" fill="rgba(251,249,239,.16)"/><rect x="1478" y="390" width="12" height="120" rx="6" fill="rgba(229,116,122,.55)"/>
+        </svg>
+      </div>
+      <div class="slide" role="group" aria-roledescription="slide" aria-label="6 of 8: Community and economic development">
+        <svg viewBox="0 0 1600 800" preserveAspectRatio="xMidYMid slice" role="img" aria-label="A soft field with a simple skyline and a small red star">
+          <defs><linearGradient id="b6" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#1b3c6b"/><stop offset="1" stop-color="#0c1829"/></linearGradient><radialGradient id="h6"><stop offset="0" stop-color="rgba(251,249,239,.10)"/><stop offset="1" stop-color="rgba(251,249,239,0)"/></radialGradient></defs>
+          <rect width="1600" height="800" fill="url(#b6)"/><circle cx="260" cy="260" r="420" fill="url(#h6)"/>
+          <path d="M1080 640V480h80v-60h70v-90h60v90h60v-140h70v200h60v-50h80v210z" fill="rgba(251,249,239,.16)"/><path d="M1460 250l9 21 23 2-17 15 5 22-20-12-20 12 5-22-17-15 23-2z" fill="rgba(229,116,122,.55)"/>
+        </svg>
+      </div>
+      <div class="slide" role="group" aria-roledescription="slide" aria-label="7 of 8: Keynotes and professional enrichment sessions">
+        <svg viewBox="0 0 1600 800" preserveAspectRatio="xMidYMid slice" role="img" aria-label="A soft field with a simple microphone shape">
+          <defs><linearGradient id="b7" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#2a2235"/><stop offset="1" stop-color="#0f1d33"/></linearGradient><radialGradient id="h7"><stop offset="0" stop-color="rgba(251,249,239,.10)"/><stop offset="1" stop-color="rgba(251,249,239,0)"/></radialGradient></defs>
+          <rect width="1600" height="800" fill="url(#b7)"/><circle cx="260" cy="260" r="420" fill="url(#h7)"/>
+          <rect x="1250" y="280" width="100" height="190" rx="50" fill="rgba(251,249,239,.16)"/><rect x="1290" y="490" width="20" height="100" rx="10" fill="rgba(251,249,239,.16)"/><rect x="1230" y="590" width="140" height="20" rx="10" fill="rgba(251,249,239,.16)"/><circle cx="1300" cy="230" r="14" fill="rgba(229,116,122,.55)"/>
+        </svg>
+      </div>
+      <div class="slide" role="group" aria-roledescription="slide" aria-label="8 of 8: Talent by Design Podcast, coming soon">
+        <svg viewBox="0 0 1600 800" preserveAspectRatio="xMidYMid slice" role="img" aria-label="A soft blue field with a simple pair of headphones">
+          <defs><linearGradient id="b8" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#174a8e"/><stop offset="1" stop-color="#0f1d33"/></linearGradient><radialGradient id="h8"><stop offset="0" stop-color="rgba(251,249,239,.10)"/><stop offset="1" stop-color="rgba(251,249,239,0)"/></radialGradient></defs>
+          <rect width="1600" height="800" fill="url(#b8)"/><circle cx="260" cy="260" r="420" fill="url(#h8)"/>
+          <path d="M1160 480v-40a140 140 0 0 1 280 0v40h-30v-40a110 110 0 0 0-220 0v40z" fill="rgba(251,249,239,.16)"/><rect x="1140" y="470" width="70" height="120" rx="24" fill="rgba(229,116,122,.55)"/><rect x="1390" y="470" width="70" height="120" rx="24" fill="rgba(229,116,122,.55)"/>
+        </svg>
+      </div>
+    </div>
+    <div class="shade" aria-hidden="true"></div>
+
+    <div class="wrap hero-in">
       <img class="hero-logo" src="logo.jpg" alt="Northstar Frameworx Solutions" width="560" height="560">
       <p class="eyebrow">Person-centered, data-informed, tech-enabled solutions</p>
       <h1 id="h1">Build what <em>your community</em> runs on.</h1>
@@ -149,6 +251,16 @@ footer a{text-decoration:none}footer a:hover{color:#fff}
       <div class="ctas">
         <a class="btn" href="#contact">Book a conversation</a>
         <a class="btn line" href="#services">See services</a>
+      </div>
+    </div>
+
+    <div class="wrap bar">
+      <p class="cap" id="cap" aria-live="off"></p>
+      <div class="ctl">
+        <button type="button" class="cb" id="pp" aria-label="Pause slideshow"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="ps" d="M8 5v14M16 5v14"/><path class="pl" d="M7 5l12 7-12 7z"/></svg></button>
+        <button type="button" class="cb" id="prev" aria-label="Previous slide"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
+        <div class="dots" id="dots"></div>
+        <button type="button" class="cb" id="next" aria-label="Next slide"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
       </div>
     </div>
   </div>
@@ -400,6 +512,67 @@ footer a{text-decoration:none}footer a:hover{color:#fff}
       say('Sorry, that did not go through. Please try again, or email northstarframeworxsolutions@gmail.com.');
     } finally { btn.disabled = false; }
   });
+}
+
+// Hero carousel: 5s per slide, stops after one full loop, pauses on hover or keyboard focus,
+// never auto-plays when the visitor asks for reduced motion.
+{
+  const show = document.getElementById('show');
+  const slides = [...show.querySelectorAll('.slide')];
+  const caps = [
+    ['Person-centered.', 'We start with the people: the owner, the student, the seeker, the community.', '#why'],
+    ['Data-informed.', 'Decisions rest on evidence, so you can see what is working and why.', '#why'],
+    ['Tech-enabled.', 'The right tools make good work faster, simpler and easier to sustain.', '#why'],
+    ['Small businesses.', 'Hire well, onboard efficiently and keep your best people.', '#who'],
+    ['Education to Career.', 'From classroom to career, in high schools, colleges and technical schools.', '#who'],
+    ['Community and economic development.', "Growth strategy for the organizations that strengthen a region's economy.", '#who'],
+    ['Keynotes and sessions.', 'Talks and hands-on sessions, in person or virtual.', '#services'],
+    ['Talent by Design Podcast\u2122.', 'Coming soon, sponsored by Northstar Frameworx Solutions\u2122.', '#podcast']
+  ];
+  const cap = document.getElementById('cap'), pp = document.getElementById('pp'), dots = document.getElementById('dots');
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  let i = 0, playing = !reduce, held = false, shown = 1;
+
+  dots.innerHTML = caps.map((c, n) => `<button type="button" aria-label="Show slide ${n + 1}: ${c[0].replace(/\.$/, '')}"></button>`).join('');
+  const dotBtns = [...dots.children];
+
+  const go = n => {
+    i = (n + slides.length) % slides.length;
+    slides.forEach((s, k) => { const on = k === i; s.classList.toggle('on', on); s.setAttribute('aria-hidden', !on); s.inert = !on; });
+    dotBtns.forEach((d, k) => d.setAttribute('aria-current', k === i));
+    const [t, d, h] = caps[i];
+    cap.innerHTML = '';
+    const b = document.createElement('b'); b.textContent = t;
+    const a = document.createElement('a'); a.href = h; a.textContent = 'Learn more';
+    cap.append(b, document.createTextNode(d), a);
+  };
+  const setPlay = p => {
+    playing = p;
+    pp.classList.toggle('paused', !p);
+    pp.setAttribute('aria-label', p ? 'Pause slideshow' : 'Play slideshow');
+    cap.setAttribute('aria-live', p ? 'off' : 'polite');
+  };
+  const user = n => { setPlay(false); go(n); };
+
+  pp.addEventListener('click', () => { if (!playing) shown = 0; setPlay(!playing); });
+  document.getElementById('prev').addEventListener('click', () => user(i - 1));
+  document.getElementById('next').addEventListener('click', () => user(i + 1));
+  dotBtns.forEach((d, k) => d.addEventListener('click', () => user(k)));
+  show.addEventListener('keydown', e => {
+    if (e.target.closest('.ctl') && (e.key === 'ArrowLeft' || e.key === 'ArrowRight')) { e.preventDefault(); user(i + (e.key === 'ArrowRight' ? 1 : -1)); }
+  });
+  show.addEventListener('mouseenter', () => held = true);
+  show.addEventListener('mouseleave', () => held = false);
+  show.addEventListener('focusin', () => held = true);
+  show.addEventListener('focusout', e => { if (!show.contains(e.relatedTarget)) held = false; });
+
+  setInterval(() => {
+    if (!playing || held || document.hidden) return;
+    if (shown >= slides.length) { go(0); setPlay(false); return; }
+    shown++; go(i + 1);
+  }, 5000);
+
+  go(0); setPlay(playing);
 }
 </script>
 </body>
