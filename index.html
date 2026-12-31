@@ -264,24 +264,24 @@ footer a{text-decoration:none}footer a:hover{color:#fff}
           <label for="orgtype">Organization type *</label>
           <select id="orgtype" name="orgtype" required>
             <option value="">Choose one</option>
-            <option>Small Business</option>
-            <option>Education - High School</option>
-            <option>Education - Higher Ed</option>
-            <option>Education - Technical &amp; Vocational</option>
-            <option>Economic Development</option>
-            <option>Government or Civic Group</option>
-            <option>Nonprofit</option>
-            <option>Other</option>
+            <option value="small_business">Small Business</option>
+            <option value="education_high_school">Education - High School</option>
+            <option value="education_higher_ed">Education - Higher Ed</option>
+            <option value="education_technical_vocational">Education - Technical &amp; Vocational</option>
+            <option value="economic_development">Economic Development</option>
+            <option value="government_or_civic_group">Government or Civic Group</option>
+            <option value="nonprofit">Nonprofit</option>
+            <option value="other">Other</option>
           </select>
         </div>
       </div>
       <fieldset>
         <legend>Interested in</legend>
         <div class="checks">
-          <label><input type="checkbox" name="interests" value="Consulting"> Consulting</label>
-          <label><input type="checkbox" name="interests" value="Keynote Speaking"> Keynote Speaking</label>
-          <label><input type="checkbox" name="interests" value="Workshops"> Workshops</label>
-          <label><input type="checkbox" name="interests" value="Not sure yet"> Not sure yet</label>
+          <label><input type="checkbox" name="interests" value="consulting"> Consulting</label>
+          <label><input type="checkbox" name="interests" value="keynote_speaking"> Keynote Speaking</label>
+          <label><input type="checkbox" name="interests" value="workshops"> Workshops</label>
+          <label><input type="checkbox" name="interests" value="not_sure_yet"> Not sure yet</label>
         </div>
       </fieldset>
       <div class="field"><label for="about">Tell us about your organization *</label><textarea id="about" name="about" required></textarea></div>
@@ -338,7 +338,7 @@ footer a{text-decoration:none}footer a:hover{color:#fff}
 
   // Contact form: sends to HubSpot (account 39848983)
   const HS_PORTAL = '39848983';
-  const HS_CONTACT_FORM = 'PASTE-CONTACT-FORM-ID'; // PLACEHOLDER: ID of the HubSpot form (field names to match it are set when wiring) "Northstar Frameworx Solutions - Contact"
+  const HS_CONTACT_FORM = '66fb4a8f-4bc0-482e-9d6e-efa5f44432e1'; // HubSpot form "Northstar Frameworx Solutions - Contact" "Northstar Frameworx Solutions - Contact"
   const form = document.getElementById('contact-form'), status = document.getElementById('status'), btn = form.querySelector('button[type=submit]');
   const say = (msg, el) => { status.style.display = 'block'; status.textContent = msg; if (el) el.focus(); };
   const v = n => (form.elements[n]?.value || '').trim();
@@ -346,15 +346,25 @@ footer a{text-decoration:none}footer a:hover{color:#fff}
     e.preventDefault();
     if (!form.checkValidity()) return say('Please fill in the fields marked * with a valid email.', form.querySelector(':invalid'));
     if (v('website')) return;
-    if (window.PREVIEW_ONLY || HS_CONTACT_FORM.startsWith('PASTE')) return say('Thanks! The form is almost ready. For now, please email northstarframeworxsolutions@gmail.com.');
+    if (window.PREVIEW_ONLY) return say('Thanks! This is a preview, so nothing was sent.');
     const interests = [...form.querySelectorAll('input[name=interests]:checked')].map(i => i.value);
     const f = (name, value) => ({ objectTypeId: '0-1', name, value });
-    // PLACEHOLDER: the four FIELD names below must match the HubSpot form's internal field names; set when wiring.
-    const fields = [f('firstname', v('firstname')), f('lastname', v('lastname')), f('email', v('email')), f('phone', v('phone')), f('company', v('organization')),
-      f('FIELD_ORG_TYPE', v('orgtype')), f('FIELD_INTERESTS', interests.join(';')), f('FIELD_ABOUT', v('about')), f('FIELD_UPDATES', form.elements.updates.checked ? 'true' : '')].filter(x => x.value);
+    // Field names are the HubSpot contact properties behind the form. The organization name is sent under both
+    // possible property names; any field the HubSpot form doesn't have is dropped and the submission retried once.
+    const about = v('about') + (form.elements.updates.checked ? '\n\n(Agreed to receive occasional updates)' : '');
+    let fields = [f('firstname', v('firstname')), f('lastname', v('lastname')), f('email', v('email')), f('phone', v('phone')),
+      f('company', v('organization')), f('organization__company', v('organization')),
+      f('northstar_organization_type', v('orgtype')), f('northstar_interested_in', interests.join(';')), f('northstar_organization_inquiry', about)].filter(x => x.value);
     btn.disabled = true; say('Sending…');
     try {
-      const r = await fetch(`https://api.hsforms.com/submissions/v3/integration/submit/${HS_PORTAL}/${HS_CONTACT_FORM}`, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ fields, context: { pageUri: location.href, pageName: document.title } }) });
+      const url = `https://api.hsforms.com/submissions/v3/integration/submit/${HS_PORTAL}/${HS_CONTACT_FORM}`;
+      const post = () => fetch(url, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ fields, context: { pageUri: location.href, pageName: document.title } }) });
+      let r = await post();
+      if (r.status === 400) {
+        const errs = ((await r.json().catch(() => ({}))).errors || []).filter(x => x.errorType === 'FIELD_NOT_IN_FORM_DEFINITION');
+        const bad = fields.filter(x => errs.some(e => (e.message || '').includes(`'${x.name}'`) || (e.message || '').includes(`.${x.name}`)));
+        if (bad.length) { fields = fields.filter(x => !bad.includes(x)); r = await post(); }
+      }
       if (!r.ok) throw new Error(r.status);
       form.reset();
       say('Thank you! We got your message and will reply soon.');
