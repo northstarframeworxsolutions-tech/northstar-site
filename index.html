@@ -255,9 +255,12 @@ footer a{text-decoration:none}footer a:hover{color:#fff}
         <div class="field"><label for="email">Email *</label><input id="email" name="email" type="email" autocomplete="email" required></div>
       </div>
       <div class="row">
-        <div class="field"><label for="organization">Organization</label><input id="organization" name="organization" autocomplete="organization"></div>
+        <div class="field"><label for="phone">Phone <span style="font-weight:400">(optional)</span></label><input id="phone" name="phone" type="tel" autocomplete="tel"></div>
+        <div class="field"><label for="organization">Organization name</label><input id="organization" name="organization" autocomplete="organization"></div>
+      </div>
+      <div class="row">
         <div class="field">
-          <label for="audience">You are a… *</label>
+          <label for="audience">Organization type *</label>
           <select id="audience" name="audience" required>
             <option value="">Choose one</option>
             <option>Small business</option>
@@ -270,6 +273,7 @@ footer a{text-decoration:none}footer a:hover{color:#fff}
             <option>Other</option>
           </select>
         </div>
+        <div class="field"></div>
       </div>
       <fieldset>
         <legend>I'm interested in</legend>
@@ -281,7 +285,7 @@ footer a{text-decoration:none}footer a:hover{color:#fff}
           <label><input type="checkbox" name="interests" value="Podcast updates"> Podcast updates</label>
         </div>
       </fieldset>
-      <div class="field"><label for="about">A few lines about your organization *</label><textarea id="about" name="about" required></textarea></div>
+      <div class="field"><label for="about">Tell us about your organization *</label><textarea id="about" name="about" required></textarea></div>
       <div class="field"><label for="help">How can we help?</label><textarea id="help" name="help"></textarea></div>
       <div class="hp" aria-hidden="true"><label for="website">Leave empty</label><input id="website" name="website" tabindex="-1" autocomplete="off"></div>
       <button class="btn" type="submit">Send</button>
@@ -335,7 +339,7 @@ footer a{text-decoration:none}footer a:hover{color:#fff}
 
   // Contact form: sends to HubSpot (account 39848983)
   const HS_PORTAL = '39848983';
-  const HS_CONTACT_FORM = 'PASTE-CONTACT-FORM-ID'; // PLACEHOLDER: ID of the HubSpot form "Northstar website contact form"
+  const HS_CONTACT_FORM = 'PASTE-CONTACT-FORM-ID'; // PLACEHOLDER: ID of the HubSpot form (field names to match it are set when wiring) "Northstar Frameworx Solutions - Contact"
   const form = document.getElementById('contact-form'), status = document.getElementById('status'), btn = form.querySelector('button[type=submit]');
   const say = (msg, el) => { status.style.display = 'block'; status.textContent = msg; if (el) el.focus(); };
   const v = n => (form.elements[n]?.value || '').trim();
@@ -347,7 +351,7 @@ footer a{text-decoration:none}footer a:hover{color:#fff}
     const interests = [...form.querySelectorAll('input[name=interests]:checked')].map(i => i.value).join(', ') || '-';
     const message = ['WEBSITE CONTACT FORM', 'You are a: ' + v('audience'), 'Interested in: ' + interests, 'About the organization: ' + v('about'), 'How can we help: ' + (v('help') || '-')].join('\n');
     const parts = v('name').split(/\s+/), f = (name, value) => ({ objectTypeId: '0-1', name, value });
-    const fields = [f('email', v('email')), f('firstname', parts[0]), f('lastname', parts.slice(1).join(' ')), f('company', v('organization')), f('message', message)].filter(x => x.value);
+    const fields = [f('email', v('email')), f('firstname', parts[0]), f('lastname', parts.slice(1).join(' ')), f('phone', v('phone')), f('company', v('organization')), f('message', message)].filter(x => x.value);
     btn.disabled = true; say('Sending…');
     try {
       const r = await fetch(`https://api.hsforms.com/submissions/v3/integration/submit/${HS_PORTAL}/${HS_CONTACT_FORM}`, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ fields, context: { pageUri: location.href, pageName: document.title } }) });
