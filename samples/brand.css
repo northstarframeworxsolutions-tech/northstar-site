@@ -43,5 +43,5 @@ th{font:600 .8rem var(--bd);letter-spacing:.06em;text-transform:uppercase;backgr
 @media print{body{background:none}.ribbon,.noprint{display:none!important}.sheet{box-shadow:none;margin:0 auto;page-break-after:always;break-after:page}.side-label{display:none}@page{size:letter;margin:.35in}}
 
 .crumbs{max-width:1120px;margin:14px auto 0;padding:0 16px;font-size:.92rem;display:flex;flex-wrap:wrap;gap:6px 14px}
-.crumbs a{color:var(--navy);font-weight:600;text-decoration:none;min-height:32px;display:inline-flex;align-items:center}.crumbs a:hover{color:var(--red)}
+.crumbs a{color:var(--navy);font-weight:600;text-decoration:none;display:inline-block;padding:6px 0}.crumbs a:hover{color:var(--red)}
 @media print{.crumbs{display:none}}

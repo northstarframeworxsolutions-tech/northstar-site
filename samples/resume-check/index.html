@@ -223,7 +223,7 @@ function drawFmt(){
   $("fmtnote").textContent=KIND=="sample"?"Results for the sample Word file.":"Read from your "+KIND+" file.";
   fl.innerHTML=DOC.map(d=>{const m=MK[d.ok];return`<li><span style="width:22px;height:22px;border-radius:50%;display:grid;place-items:center;color:#fff;font-weight:700;font-size:.8rem;background:${m[1]}" aria-hidden="true">${m[0]}</span><span><b>${esc(d.n)}</b><small>${esc(d.t)}</small></span></li>`}).join("");
 }
-const SAMPLE_DOC=[{n:"Standard font",ok:true,t:"Uses Calibri, 11 point."},{n:"No pictures or graphics",ok:true,t:"No pictures or graphics found."},{n:"No tables",ok:true,t:"No tables found."},{n:"No text boxes",ok:true,t:"No text boxes found."},{n:"One column",ok:true,t:"Single column."},{n:"Contact details in the body",ok:true,t:"Nothing important in the header or footer."},{n:"Few lines and borders",ok:true,t:"Only a simple line under each heading."},{n:"No icons or special symbols",ok:true,t:"No icons or special symbols."},{n:"Margins",ok:true,t:'Margins: 0.5" on every side.'}];
+const SAMPLE_DOC=[{n:"Standard font",x:"a non-standard font or small text",ok:true,t:"Uses Calibri, 11 point."},{n:"No pictures or graphics",x:"pictures or graphics",ok:true,t:"No pictures or graphics found."},{n:"No tables",ok:true,t:"No tables found."},{n:"No text boxes",ok:true,t:"No text boxes found."},{n:"One column",x:"more than one column",ok:true,t:"Single column."},{n:"Contact details in the body",ok:true,t:"Nothing important in the header or footer."},{n:"Few lines and borders",x:"too many lines or borders",ok:true,t:"Only a simple line under each heading."},{n:"No icons or special symbols",x:"icons or symbols",ok:true,t:"No icons or special symbols."},{n:"Margins",x:"margins under a half inch",ok:true,t:'Margins: 0.5" on every side.'}];
 function addScript(src){return new Promise((ok,no)=>{const s=document.createElement("script");s.src=src;s.onload=ok;s.onerror=no;document.head.appendChild(s)})}
 const fontKey=n=>n.replace(/^[A-Z]{6}\+/,"").split(/[-,]/)[0].toLowerCase().replace(/[^a-z]/g,"").replace(/(psmt|mt|ps)$/,"").replace(/(bold|italic|oblique|regular|semibold|light|medium)+$/,"");
 const safeFont=n=>SAFE.some(s=>s.replace(/ /g,"")==fontKey(n));
@@ -253,19 +253,19 @@ async function readPdf(file){
     out.push("");
   }
   const text=out.join("\n").replace(/\n{3,}/g,"\n\n").trim();
-  if(!cnt){DOC=[{n:"Readable text",ok:false,t:"This PDF is a picture of text, so ATS tools can't read it. Save it again from Word or Google Docs."}];return ""}
+  if(!cnt){DOC=[{n:"Readable text",x:"text saved as a picture",ok:false,t:"This PDF is a picture of text, so ATS tools can't read it. Save it again from Word or Google Docs."}];return ""}
   const fl=[...fonts],odd=[...new Set(fl.filter(f=>!safeFont(f)).map(f=>f.replace(/^[A-Z]{6}\+/,"").split(/[-,]/)[0]))];
   const m=[H-maxY,W-maxX,minY,minX].map(v=>Math.max(0,v/72)),tight=m.some(v=>v<.45),fi=x=>(Math.round(x*100)/100)+'"';
   const syms=(text.match(SYM)||[]).length,cols=rowsN&&colRows/rowsN>.3;
   DOC=[
-    {n:"Readable text",ok:true,t:"The PDF holds real text, not a picture of text."},
-    {n:"Standard font",ok:!odd.length&&small<cnt*.2,t:odd.length?"Change "+odd.join(", ")+" to Arial, Calibri or Times New Roman.":!fl.length?"Font names couldn't be read from this PDF.":small>=cnt*.2?"Much of the text is under 10 point. Keep body text at 10 to 12 point.":"Uses "+[...new Set(fl.map(f=>f.split(/[-,]/)[0]))].join(", ")+"."},
-    {n:"No pictures or graphics",ok:!imgs,t:imgs?imgs+" picture, logo or icon found. ATS software skips them.":"No pictures found."},
-    {n:"One column",ok:!cols,t:cols?"Many lines have a wide gap in the middle, which looks like two columns. Use one.":"Looks like a single column."},
-    {n:"Few lines and borders",ok:strokes<=8,t:strokes>8?strokes+" drawn lines or borders found. Keep at most a simple line under each heading.":"Lines and borders are kept light."},
-    {n:"No icons or special symbols",ok:!syms,t:syms?syms+" symbol or icon found. Use plain words, like Email: and Phone:.":"No icons or special symbols."},
-    {n:"Margins",ok:!tight,t:"Text starts about "+fi(m[0])+" from the top and "+fi(m[3])+" from the left edge."+(tight?" Keep every margin at least a half inch.":" Northstar's template uses half-inch margins.")},
-    {n:"Tables, text boxes, header and footer",ok:null,t:"A PDF doesn't show these. Check your original file, or upload it as a Word file."}
+    {n:"Readable text",x:"text saved as a picture",ok:true,t:"The PDF holds real text, not a picture of text."},
+    {n:"Standard font",x:"a non-standard font or small text",ok:!odd.length&&small<cnt*.2,t:odd.length?"Change "+odd.join(", ")+" to Arial, Calibri or Times New Roman.":!fl.length?"Font names couldn't be read from this PDF.":small>=cnt*.2?"Much of the text is under 10 point. Keep body text at 10 to 12 point.":"Uses "+[...new Set(fl.map(f=>f.split(/[-,]/)[0]))].join(", ")+"."},
+    {n:"No pictures or graphics",x:"pictures or graphics",ok:!imgs,t:imgs?imgs+" picture, logo or icon found. ATS software skips them.":"No pictures found."},
+    {n:"One column",x:"more than one column",ok:!cols,t:cols?"Many lines have a wide gap in the middle, which looks like two columns. Use one.":"Looks like a single column."},
+    {n:"Few lines and borders",x:"too many lines or borders",ok:strokes<=8,t:strokes>8?strokes+" drawn lines or borders found. Keep at most a simple line under each heading.":"Lines and borders are kept light."},
+    {n:"No icons or special symbols",x:"icons or symbols",ok:!syms,t:syms?syms+" symbol or icon found. Use plain words, like Email: and Phone:.":"No icons or special symbols."},
+    {n:"Margins",x:"margins under a half inch",ok:!tight,t:"Text starts about "+fi(m[0])+" from the top and "+fi(m[3])+" from the left edge."+(tight?" Keep every margin at least a half inch.":" Northstar's template uses half-inch margins.")},
+    {n:"Tables, text boxes, header and footer",x:"unchecked items",ok:null,t:"A PDF doesn't show these. Check your original file, or upload it as a Word file."}
   ];
   return text;
 }
@@ -334,7 +334,7 @@ function check(text,stage){
   const dated=body.filter(l=>/(19|20)\d{2}|present/i.test(l)),left=dated.filter(l=>DATE.test(l));
   out.push({n:"Dates on the left margin",max:5,got:dated.length&&left.length==dated.length?5:left.length?2:0,tip:!dated.length?"Start each job and school line with its dates.":left.length+" of "+dated.length+" job and school lines start with their dates."});
   const exp=find(secs,2),expB=exp?exp.lines.filter(l=>/^[-•*–]/.test(l)).length:0;
-  out.push({n:"Bullet points",max:5,got:expB>=3?5:expB?3:0,tip:expB?expB+" bullet points under career experience.":"Put each accomplishment on its own bullet point."});
+  out.push({n:"Bullet points",max:5,got:expB>=3?5:expB?3:0,tip:expB?expB+" bullet point"+(expB==1?"":"s")+" under career experience."+(expB<3?" Aim for 3 or more.":""):"Put each accomplishment on its own bullet point."});
   const strong=bullets.filter(b=>VERBS.some(v=>b.toLowerCase().startsWith(v)));
   const vr=bullets.length?strong.length/bullets.length:0;
   out.push({n:"Bullets start with action verbs",max:5,got:Math.round(5*vr),tip:!bullets.length?"Start each bullet with a verb like Built, Trained or Repaired.":strong.length+" of "+bullets.length+" bullets start with a strong verb."+(vr<1?" Try Built, Trained, Repaired or Served for the rest.":"")});
@@ -358,9 +358,9 @@ function check(text,stage){
   out.push({n:"Acronyms spelled out",max:5,got:!acr.length?5:acr.length<3?2:0,tip:acr.length?"Spell out "+acr.slice(0,4).join(", ")+" once, with the short form after it in parentheses. ATS searches may look for either one.":"Acronyms are spelled out, or there are none."});
   const first=(text.match(/\b(I|me|my)\b/g)||[]).length;
   out.push({n:"No first person",max:5,got:first?0:5,tip:first?"Remove I, me and my. Start with the action instead.":"Written without I, me or my."});
-  const sk=find(secs,1),skl=sk?sk.lines:[],vertical=skl.length>=5&&skl.every(l=>!/,/.test(l));
+  const sk=find(secs,1),skl=sk?sk.lines:[],commas=skl.some(l=>/,/.test(l)),vertical=skl.length>=5&&!commas;
   const uni=skl.filter(l=>UNIVERSAL.some(u=>l.toLowerCase().includes(u))).length,expS=skl.length-uni>=2;
-  out.push({n:"Skills bank",max:5,got:(vertical?2:0)+(expS?2:0)+(uni?1:0),tip:!skl.length?"Add a skills bank: one skill per line, job skills first.":(vertical?"One skill per line. ":"List one skill per line, not in a comma list. ")+(expS?"":"Add Experience Skills, like tools or certifications. ")+(uni?"Has Experience Skills and Universal Skills.":"Add Universal Skills, like communication.")});
+  out.push({n:"Skills bank",max:5,got:(vertical?2:0)+(expS?2:0)+(uni?1:0),tip:!skl.length?"Add a skills bank: one skill per line, job skills first.":(vertical?"One skill per line. ":commas?"List one skill per line, not in a comma list. ":"List at least 5 skills, one per line. ")+(expS?"":"Add Experience Skills, like tools or certifications. ")+(uni?"Has Experience Skills and Universal Skills.":"Add Universal Skills, like communication.")});
   return out;
 }
 
