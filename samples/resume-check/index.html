@@ -1,0 +1,411 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Career Ready Resume Check (sample)</title>
+<meta name="description" content="Career Ready Resume Check, a sample resume checker from Northstar Frameworx Solutions.">
+<link rel="icon" href="../../logo.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Barlow:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../brand.css">
+<style>
+.tool{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:22px;align-items:start}
+@media(max-width:860px){.tool{grid-template-columns:1fr}}
+label{display:block;font-weight:600;font-size:.92rem;margin:0 0 6px}
+select,textarea{width:100%;font:inherit;font-size:16px;padding:11px 12px;border:1px solid var(--line);border-radius:8px;background:var(--paper);color:var(--navy)}
+textarea{min-height:300px;resize:vertical;font-size:15px;line-height:1.45}
+textarea[readonly]{background:var(--soft)}
+:focus-visible{outline:3px solid rgba(155,34,38,.45);outline-offset:2px}
+.btns{display:flex;flex-wrap:wrap;gap:10px;margin:12px 0 0}
+.btn{min-height:44px;padding:0 20px;border-radius:999px;font:600 .95rem var(--bd);border:2px solid var(--red);background:var(--red);color:#fff;cursor:pointer}
+.btn.line{background:none;color:var(--navy);border-color:var(--navy)}
+.score{display:flex;align-items:center;gap:18px;margin-bottom:14px}
+.ring{--p:0;width:116px;height:116px;border-radius:50%;flex:none;display:grid;place-items:center;background:conic-gradient(var(--red) calc(var(--p)*1%),var(--line) 0)}
+.ring span{width:90px;height:90px;border-radius:50%;background:var(--navy);color:var(--cream);display:grid;place-items:center;font:700 2.3rem var(--hd)}
+.score h2{margin:0 0 4px}.score p{margin:0;color:#d3d8e0}
+.checks{list-style:none;margin:0;padding:0}
+.checks li{display:grid;grid-template-columns:28px 1fr auto;gap:10px;padding:11px 0;border-bottom:1px solid var(--line)}
+.checks li:last-child{border-bottom:0}
+.mark{width:24px;height:24px;border-radius:50%;display:grid;place-items:center;font-weight:700;font-size:.85rem;color:#fff}
+.ok .mark{background:#2f6b4f}.part .mark{background:#b7791f}.no .mark{background:var(--red)}
+.checks b{display:block}.checks small{color:var(--muted);font-size:.88rem;line-height:1.4;display:block}
+.pts{font:600 .85rem var(--bd);color:var(--muted);white-space:nowrap}
+.privacy{font-size:.84rem;color:var(--muted);margin:10px 0 0}
+#pv-h{margin:26px 0 6px}
+.up{margin:14px 0 0;padding:14px;border:1.5px dashed var(--line);border-radius:10px;background:var(--paper)}
+.up input{font:inherit;font-size:15px;max-width:100%}
+.fmt h3{margin:0 0 4px}.fmt p{font-size:.9rem;color:var(--muted);margin:0 0 8px}
+.fl{list-style:none;margin:0;padding:0}
+.fl li{display:grid;grid-template-columns:28px 1fr;gap:10px;padding:8px 0;border-bottom:1px solid var(--line);font-size:.93rem}
+.fl li:last-child{border:0}
+.fl label{display:flex;gap:10px;align-items:flex-start;font-weight:400;margin:0;grid-column:1/-1}
+.fl input{width:20px;height:20px;margin:2px 0 0;accent-color:var(--red);flex:none}
+.fl small{display:block;color:var(--muted)}
+#jd{min-height:130px}
+.chipz{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0 10px;padding:0;list-style:none}
+.chipz li{padding:3px 10px;border-radius:999px;font-size:.84rem;font-weight:600;border:1px solid var(--line)}
+.chipz.hit li{background:#e6f0ea;border-color:#b9d4c4;color:#22513b}
+.chipz.miss li{background:#f8e7e7;border-color:#e6c1c2;color:var(--red)}
+.ats ul{margin:6px 0 10px;padding-left:20px}.ats li{margin-bottom:6px}
+.ats summary{cursor:pointer;font:700 1.25rem var(--hd);text-transform:uppercase;min-height:44px;display:flex;align-items:center}
+.pvnote{color:var(--muted);margin:0 0 12px;font-size:.92rem}
+.page{container-type:inline-size;max-width:660px;margin:0 auto;background:#fff;box-shadow:0 8px 24px rgba(19,35,59,.16);aspect-ratio:8.5/11;padding:calc(100%*.5/8.5);position:relative;overflow:hidden;color:#111;font-family:Arial,Helvetica,sans-serif}
+.page::after{content:"";position:absolute;inset:calc(100cqw*.5/8.5);border:1px dashed rgba(155,34,38,.35);pointer-events:none}
+.rz{font-size:1.75cqw;line-height:1.35}
+.rz .nm{font-size:3.2cqw;font-weight:700;text-align:center;letter-spacing:.04em}
+.rz .ct{text-align:center;margin:0 0 .6em}
+.rz h4{font-size:1.9cqw;font-weight:700;text-transform:uppercase;border-bottom:1px solid #111;margin:.9em 0 .35em;padding-bottom:.1em}
+.rz p{margin:0 0 .3em}
+.rz .job{display:grid;grid-template-columns:12.5em 1fr;gap:0 .8em;font-weight:700;margin-top:.45em}
+.rz ul{margin:.15em 0 .2em 13.3em;padding-left:1.1em}
+.rz li{margin:0}
+.rz .sk{text-align:right}
+.rz .sk div{margin:0}
+.mtag{position:absolute;top:.6cqw;left:50%;transform:translateX(-50%);font:600 1.4cqw var(--bd);color:var(--red);background:#fff;padding:0 .6em;z-index:2}
+</style>
+</head>
+<body>
+<div class="ribbon"><b>SAMPLE</b> · Illustrative work product from Northstar Frameworx Solutions<sup class="tm">™</sup> · The resume shown is fictional</div>
+<nav class="crumbs" aria-label="Breadcrumb"><a href="../../">Northstar Frameworx Solutions<sup class="tm">™</sup> home</a><a href="../">All work samples</a></nav>
+
+<main class="sheet wide">
+  <header class="mast">
+    <img src="../../logo.jpg" alt="Northstar Frameworx Solutions logo" width="560" height="560">
+    <p class="co">Northstar Frameworx Solutions<sup class="tm">™</sup> · Education to Career</p>
+    <h1>Career Ready Resume Check</h1>
+    <p class="sub">A self-check students can run before they meet with career services. Upload a Word or PDF resume to get a score, a short list of fixes and a preview in an ATS-friendly layout.</p>
+    <span class="pill">Sample tool</span>
+  </header>
+
+  <div class="tool">
+    <section aria-labelledby="in-h">
+      <h2 id="in-h">1. Your resume</h2>
+      <label for="stage">Who is this resume for?</label>
+      <select id="stage">
+        <option value="hs">High school student</option>
+        <option value="tech" selected>Technical and vocational student</option>
+        <option value="college">College student or recent graduate</option>
+      </select>
+      <div class="up">
+        <label for="docx">Upload your resume: Word (.docx) or PDF</label>
+        <input type="file" id="docx" accept=".docx,.pdf,application/pdf,application/vnd.openxmlformats-officedocument.wordprocessingml.document">
+        <p class="privacy" id="docmsg" style="margin:8px 0 0">Using Google Docs? Choose File, then Download, then Microsoft Word (.docx), and upload that file.</p>
+      </div>
+      <div class="btns">
+        <button class="btn line" type="button" id="sample">Try the sample resume</button>
+        <button class="btn line" type="button" id="clear">Clear</button>
+      </div>
+      <label for="resume" style="margin-top:14px">What an ATS reads from your file</label>
+      <textarea id="resume" readonly aria-describedby="rnote"></textarea>
+      <p class="privacy" id="rnote">This is the plain text a tracking system pulls out of your file. If words are missing or out of order here, an ATS will likely see the same problem.</p>
+      <label for="jd" style="margin-top:14px">Optional: paste the job description</label>
+      <textarea id="jd" placeholder="Paste a job posting to see which of its key terms your resume uses."></textarea>
+      <p class="privacy">Your file is read in your browser. Nothing is uploaded, sent anywhere or saved by Northstar.</p>
+    </section>
+
+    <section aria-labelledby="out-h" aria-live="polite">
+      <div class="box navy score">
+        <div class="ring" id="ring"><span id="num">0</span></div>
+        <div><h2 id="out-h">2. Your score</h2><p id="verdict">Paste a resume to see your score.</p></div>
+      </div>
+      <div class="box"><ul class="checks" id="list"></ul></div>
+      <div class="box fmt" style="margin-top:14px">
+        <h3>Format check</h3>
+        <p id="fmtnote">Upload a Word or PDF file to check fonts, pictures, columns, lines and margins.</p>
+        <ul class="fl" id="fl"></ul>
+      </div>
+      <div class="box fmt" style="margin-top:14px">
+        <h3>Job description match</h3>
+        <p id="jdnote">Many ATS tools let recruiters search and rank by keywords. Paste a job description to see which of its key terms your resume uses.</p>
+        <div id="jdout"></div>
+      </div>
+    </section>
+  </div>
+
+  <section aria-labelledby="pv-h">
+    <h2 id="pv-h">3. ATS-friendly layout</h2>
+    <p class="pvnote">How the resume reads on a letter page: half-inch margins (dashed line), one column, numeric dates on the left margin, bullet points, and sections in this order: header, professional summary, skills bank, career experience, education.</p>
+    <div class="page" aria-label="Formatted resume preview"><span class="mtag">½-inch margins</span><div class="rz" id="pv"></div></div>
+  </section>
+
+  <details class="box ats" style="margin-top:22px">
+    <summary>What the rules are based on</summary>
+    <p>Each employer sets up its own applicant tracking system (ATS), so results vary. These checks follow what vendors and career centers publish:</p>
+    <ul>
+      <li><b>Workday:</b> its admin guide says parsing results vary with resume format and word order, works best without images, and doesn't fill in skills or languages. Students should type skills into those fields themselves.</li>
+      <li><b>Greenhouse:</b> its help center says resumes fail to import when they have too little content, an unusual file type, or characters its parser can't read.</li>
+      <li><b>Oracle Taleo:</b> its guide lists the file types an employer can allow, including Word, PDF, RTF and plain text. The employer chooses which.</li>
+      <li><b>ADP and Paycom:</b> both say they read resumes to pre-fill application fields. We found no public formatting guide from either, so the general rules below apply.</li>
+      <li><b>Career centers:</b> use standard headings, put contact details in the body and not the header, keep dates in one format, use 10 to 12 point standard fonts, skip tables, text boxes, columns and graphics, and spell out acronyms once.</li>
+    </ul>
+    <p class="disclaim">Sources: <a href="https://doc.workday.com/admin-guide/en-us/human-capital-management/recruiting/candidates/set-up-prospects-and-candidates/hdc1552497830785.html">Workday admin guide, resume parsing</a> · <a href="https://support.greenhouse.io/hc/en-us/articles/200721684-Why-didn-t-the-candidate-s-resume-import-correctly">Greenhouse support</a> · <a href="https://docs.oracle.com/en/cloud/saas/taleo-enterprise/22d/otrcg/c-attachment.html">Oracle Taleo attachments</a> · <a href="https://paycom.com/software/applicant-tracking/">Paycom applicant tracking</a> · <a href="https://capd.mit.edu/resources/make-your-resume-ats-friendly/">MIT CAPD</a> · <a href="https://www.scu.edu/careercenter/toolkit/job-scan-common-ats-resume-formatting-mistakes/">Santa Clara University Career Center</a>. Read Dec 2026. Northstar Frameworx Solutions<sup class="tm">™</sup> is not affiliated with or endorsed by any ATS vendor.</p>
+  </details>
+
+  <div class="box mb" style="margin-top:14px">
+    <p class="eyebrow">For career services teams</p>
+    <p style="margin:0">In a full engagement this check is tailored to your program: your own resume template, the skills your local employers ask for, and a staff view that shows which fixes students need most. Northstar sorts skills into <b>Experience Skills</b>, learned on the job or in training, and <b>Universal Skills</b>, the ones every employer looks for.</p>
+  </div>
+
+  <footer class="foot">
+    <span><b>Northstar Frameworx Solutions<sup class="tm">™</sup></b> · Person-centered, data-informed, tech-enabled solutions</span>
+    <span>northstarframeworxsolutions.com · Tulsa, Oklahoma</span>
+    <span class="disclaim">Sample work product. The score is a guide for practice, not a hiring decision.</span>
+  </footer>
+</main>
+
+<script>
+{
+const SAMPLE=`JORDAN AVERY
+Tulsa, OK | jordan.avery@example.com | (918) 555-0142
+
+PROFESSIONAL SUMMARY
+Electrical technology student finishing a 2-year certificate, with hands-on wiring and retail experience. Seeking an apprentice electrician role with a Tulsa-area contractor.
+
+SKILLS
+Conduit bending
+Blueprint reading
+Multimeter testing
+National Electrical Code
+OSHA 10 certified
+Teamwork
+Communication
+Dependability
+
+CAREER EXPERIENCE
+06/2025 - Present | Stock Associate, Hometown Hardware (fictional), Tulsa, OK
+- Responsible for stocking shelves and helping customers
+- Trained 3 new hires on the inventory scanner
+- Rebuilt the electrical aisle layout, cutting restock time by 20%
+03/2025 - 03/2025 | Volunteer, Community Build Day, Tulsa, OK
+- Helped with framing and site cleanup for a 2-day home build
+
+EDUCATION
+08/2025 - 05/2027 | Certificate, Electrical Technology, Riverbend Technical Center (fictional)
+- Coursework: residential wiring, motor controls, National Electrical Code`;
+
+const VERBS="achieved built cut created designed developed earned grew handled improved installed led maintained managed mentored operated organized planned prepared rebuilt reduced repaired resolved served set started supported taught tested trained troubleshot upgraded wired wrote assembled assisted completed coordinated delivered diagnosed launched measured processed raised scheduled solved streamlined".split(" ");
+const WEAK=["responsible for","duties included","helped with","worked on","various","etc."];
+const UNIVERSAL=["teamwork","communication","dependab","reliab","problem solving","customer service","leadership","time management","adaptab","attention to detail","critical thinking","work ethic"];
+const RANGE={hs:[100,400,"one page"],tech:[120,450,"one page"],college:[200,650,"one page, two at most"]};
+const ORDER=[["Professional summary",/^(professional )?(summary|profile|objective)\b/i],["Skills bank",/^(skills|skills bank|core skills|key skills)\b/i],["Career experience",/^(career |work |professional )?(experience|employment|history)\b/i],["Education",/^education\b/i]];
+const DATE=/^(0[1-9]|1[0-2])\/(19|20)\d{2}/,MONTH=/\b(jan|feb|mar|apr|may|jun|jul|aug|sep|sept|oct|nov|dec)[a-z]*\.?,?\s+(19|20)\d{2}\b/i;
+const AI=[[/\bleverag(e|ed|ing)\b/i,"leverage","used"],[/\bspearhead(ed|ing)?\b/i,"spearheaded","led or started"],[/\bresults[- ]driven\b/i,"results-driven","a real result with a number"],[/\bdynamic\b/i,"dynamic","cut it"],[/\bpassionate about\b/i,"passionate about","what you did about it"],[/\bproven track record\b/i,"proven track record","the record itself, with numbers"],[/\bfast[- ]paced\b/i,"fast-paced","how busy, like 200 orders a day"],[/\bin today'?s\b/i,"in today's","cut it"],[/\butiliz(e|ed|ing)\b/i,"utilize","use"],[/\bsynerg(y|ies|ize)\b/i,"synergy","worked with"],[/\bcutting[- ]edge\b/i,"cutting-edge","name the tool"],[/\bseamless(ly)?\b/i,"seamless","smooth, or cut it"],[/\brobust\b/i,"robust","strong, or cut it"],[/\bdelv(e|ed|ing)\b/i,"delve","look into"],[/\btapestry\b/i,"tapestry","cut it"],[/\binnovative\b/i,"innovative","say what was new"],[/\bfoster(ed|ing)?\b/i,"foster","built or grew"],[/\belevat(e|ed|ing)\b/i,"elevate","improved"],[/\bempower(ed|ing)?\b/i,"empower","helped or trained"],[/\bunwavering\b/i,"unwavering","cut it"],[/\bmeticulous(ly)?\b/i,"meticulous","careful, or show it"],[/\badept at\b/i,"adept at","good at, or show it"],[/\bhoned\b/i,"honed","built or practiced"],[/\borchestrat(e|ed|ing)\b/i,"orchestrated","ran or organized"],[/\bthrive[sd]?\b|\bthriving\b/i,"thrive","do well"],[/\bgo-getter\b/i,"go-getter","an example of it"],[/\bthink outside the box\b/i,"think outside the box","the idea you had"],[/\bfurthermore\b|\bmoreover\b/i,"furthermore","cut it"],[/\bnavigat(e|ed|ing) (complex|challenging)\b/i,"navigate complex","handled"],[/\bseasoned\b/i,"seasoned","years of experience"],[/\bstrategic(ally)?\b/i,"strategic","say the plan"],[/\bdetail[- ]oriented\b/i,"detail-oriented","show it with a result"],[/\bteam player\b/i,"team player","an example of teamwork"]];
+const $=id=>document.getElementById(id);
+const STD=/^(professional |career )?(summary|profile|objective)$|^(skills|skills bank|technical skills|core skills|key skills)$|^((career|work|professional|relevant) )?experience$|^employment( history)?$|^education( (and|&) training)?$|^(certifications?|licenses?|certifications? (and|&) licenses?)$|^(volunteer( experience)?|projects|awards|honors|references)$/i;
+const ALLOW=["GPA","USA","LLC","INC","CEO","PDF","NOTE"];
+const STOP=new Set("about above after again against all also and any are as at be been being below between both but by can could did do does doing down during each few for from further had has have having he her here hers him his how into is it its itself just more most must need needed needs not now of off on once only or other our ours out over own per plus same she should so some such than that the their them then there these they this those through to too under until up upon very via was we were what when where which while who whom why will with within would you your yours able ability across apply applicant applicants candidate candidates company including include includes job jobs work working role position team teams employee employees new year years day days time full part etc well strong great excellent preferred required requirements required qualifications responsibilities duties must-have minimum plus one two three equal opportunity employer benefits pay salary hour hours per week location hiring hire assist follow valid reliable seeking looking ideal successful join must provide ensure perform support related various other skills experience knowledge".split(" "));
+function jdTerms(jd){
+  const caps=new Set((jd.match(/\b[A-Z]{2,6}\b/g)||[]).map(x=>x.toLowerCase()));
+  const c={};const add=(k,n)=>c[k]=(c[k]||0)+n;
+  for(const chunk of jd.toLowerCase().split(/[.,;:!?()\[\]\n•|]+/)){
+    const w=chunk.replace(/[^a-z0-9+#/ -]/g," ").split(/\s+/).map(x=>x.replace(/^[/-]+|[/-]+$/g,"")).filter(Boolean);
+    w.forEach((x,i)=>{const okx=x.length>2&&!STOP.has(x)&&!/^\d+$/.test(x);if(okx||caps.has(x))add(x,1);const y=w[i+1];if(y&&okx&&!STOP.has(y)&&y.length>2&&!/\d/.test(x+y))add(x+" "+y,1.6)});
+  }
+  const terms=Object.entries(c).filter(([k,n])=>k.includes(" ")?true:(n>=2||caps.has(k))).sort((a,b)=>b[1]-a[1]||b[0].length-a[0].length).map(e=>e[0]);
+  const out=[];for(const t of terms){if(out.length>=15)break;if(out.some(o=>o.includes(t)||t.includes(o)))continue;out.push(t)}
+  return out;
+}
+function drawJD(text){
+  const jd=$("jd").value.trim(),o=$("jdout");
+  if(!jd){o.innerHTML="";return}
+  const terms=jdTerms(jd);if(!terms.length){o.innerHTML="<p>Paste more of the job description to find its key terms.</p>";return}
+  const t=text.toLowerCase(),hit=terms.filter(x=>t.includes(x)),miss=terms.filter(x=>!t.includes(x)),pct=Math.round(hit.length/terms.length*100);
+  o.innerHTML=`<p style="color:var(--navy);font-weight:600">${pct}% of the top ${terms.length} terms found.</p>${hit.length?`<ul class="chipz hit">${hit.map(x=>`<li>${esc(x)}</li>`).join("")}</ul>`:""}${miss.length?`<p>Missing. Add the ones that are true for you, in your own words:</p><ul class="chipz miss">${miss.map(x=>`<li>${esc(x)}</li>`).join("")}</ul>`:""}`;
+}
+const SYM=/[\u2190-\u21FF\u2500-\u27BF\u2B00-\u2BFF\uF000-\uF0FF]|[\u{1F300}-\u{1FAFF}]/gu;
+const SAFE=["arial","calibri","cambria","garamond","georgia","helvetica","times new roman","verdana","tahoma","trebuchet ms","book antiqua","aptos","segoe ui","symbol"];
+let DOC=null,KIND="";
+const MK={true:["✓","#2f6b4f"],false:["✕","var(--red)"],null:["?","#6b7280"]};
+function drawFmt(){
+  const fl=$("fl");
+  if(!DOC){fl.innerHTML="";$("fmtnote").textContent="Upload a Word or PDF file to check fonts, pictures, columns, lines and margins.";return}
+  $("fmtnote").textContent=KIND=="sample"?"Results for the sample Word file.":"Read from your "+KIND+" file.";
+  fl.innerHTML=DOC.map(d=>{const m=MK[d.ok];return`<li><span style="width:22px;height:22px;border-radius:50%;display:grid;place-items:center;color:#fff;font-weight:700;font-size:.8rem;background:${m[1]}" aria-hidden="true">${m[0]}</span><span><b>${esc(d.n)}</b><small>${esc(d.t)}</small></span></li>`}).join("");
+}
+const SAMPLE_DOC=[{n:"Standard font",ok:true,t:"Uses Calibri, 11 point."},{n:"No pictures or graphics",ok:true,t:"No pictures or graphics found."},{n:"No tables",ok:true,t:"No tables found."},{n:"No text boxes",ok:true,t:"No text boxes found."},{n:"One column",ok:true,t:"Single column."},{n:"Contact details in the body",ok:true,t:"Nothing important in the header or footer."},{n:"Few lines and borders",ok:true,t:"Only a simple line under each heading."},{n:"No icons or special symbols",ok:true,t:"No icons or special symbols."},{n:"Margins",ok:true,t:'Margins: 0.5" on every side.'}];
+function addScript(src){return new Promise((ok,no)=>{const s=document.createElement("script");s.src=src;s.onload=ok;s.onerror=no;document.head.appendChild(s)})}
+const fontKey=n=>n.replace(/^[A-Z]{6}\+/,"").split(/[-,]/)[0].toLowerCase().replace(/[^a-z]/g,"").replace(/(psmt|mt|ps)$/,"").replace(/(bold|italic|oblique|regular|semibold|light|medium)+$/,"");
+const safeFont=n=>SAFE.some(s=>s.replace(/ /g,"")==fontKey(n));
+async function readPdf(file){
+  if(!window.pdfjsLib){await addScript("https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js");await addScript("https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js")}
+  const L=window.pdfjsLib,pdf=await L.getDocument({data:new Uint8Array(await file.arrayBuffer()),isEvalSupported:false}).promise;
+  const OPS=L.OPS,IMG=[OPS.paintImageXObject,OPS.paintInlineImageXObject,OPS.paintImageMaskXObject,OPS.paintJpegXObject].filter(x=>x!=null);
+  let imgs=0,strokes=0,fonts=new Set(),small=0,cnt=0,colRows=0,rowsN=0,minX=1e9,maxX=0,minY=1e9,maxY=0,W=612,H=792,out=[];
+  const pages=Math.min(pdf.numPages,4);
+  for(let n=1;n<=pages;n++){
+    const pg=await pdf.getPage(n),vp=pg.getViewport({scale:1});W=vp.width;H=vp.height;
+    const ops=await pg.getOperatorList();for(const f of ops.fnArray){if(IMG.includes(f))imgs++;if(f==OPS.stroke||f==OPS.closeStroke)strokes++}
+    const tc=await pg.getTextContent(),rows={};
+    for(const it of tc.items){
+      if(!it.str||!it.str.trim())continue;
+      const x=it.transform[4],y=it.transform[5],sz=Math.hypot(it.transform[2],it.transform[3])||10;
+      try{const f=pg.commonObjs.get(it.fontName);if(f&&f.name)fonts.add(f.name.replace(/^[A-Z]{6}\+/,""))}catch(e){}
+      cnt++;if(sz<9.5)small++;
+      minX=Math.min(minX,x);maxX=Math.max(maxX,x+(it.width||0));minY=Math.min(minY,y);maxY=Math.max(maxY,y+sz);
+      const k=Math.round(y/3);(rows[k]=rows[k]||[]).push({x,w:it.width||0,s:it.str,sz});
+    }
+    for(const k of Object.keys(rows).map(Number).sort((a,b)=>b-a)){
+      const r=rows[k].sort((a,b)=>a.x-b.x);let s="",end=null,wide=false;
+      for(const it of r){if(end!=null){const g=it.x-end;if(g>W*.18)wide=true;s+=g>it.sz*1.5?"\t":g>it.sz*.15&&!/\s$/.test(s)&&!/^\s/.test(it.s)?" ":""}s+=it.s;end=it.x+it.w}
+      rowsN++;if(wide)colRows++;out.push(s.trim());
+    }
+    out.push("");
+  }
+  const text=out.join("\n").replace(/\n{3,}/g,"\n\n").trim();
+  if(!cnt){DOC=[{n:"Readable text",ok:false,t:"This PDF is a picture of text, so ATS tools can't read it. Save it again from Word or Google Docs."}];return ""}
+  const fl=[...fonts],odd=[...new Set(fl.filter(f=>!safeFont(f)).map(f=>f.replace(/^[A-Z]{6}\+/,"").split(/[-,]/)[0]))];
+  const m=[H-maxY,W-maxX,minY,minX].map(v=>Math.max(0,v/72)),tight=m.some(v=>v<.45),fi=x=>(Math.round(x*100)/100)+'"';
+  const syms=(text.match(SYM)||[]).length,cols=rowsN&&colRows/rowsN>.3;
+  DOC=[
+    {n:"Readable text",ok:true,t:"The PDF holds real text, not a picture of text."},
+    {n:"Standard font",ok:!odd.length&&small<cnt*.2,t:odd.length?"Change "+odd.join(", ")+" to Arial, Calibri or Times New Roman.":!fl.length?"Font names couldn't be read from this PDF.":small>=cnt*.2?"Much of the text is under 10 point. Keep body text at 10 to 12 point.":"Uses "+[...new Set(fl.map(f=>f.split(/[-,]/)[0]))].join(", ")+"."},
+    {n:"No pictures or graphics",ok:!imgs,t:imgs?imgs+" picture, logo or icon found. ATS software skips them.":"No pictures found."},
+    {n:"One column",ok:!cols,t:cols?"Many lines have a wide gap in the middle, which looks like two columns. Use one.":"Looks like a single column."},
+    {n:"Few lines and borders",ok:strokes<=8,t:strokes>8?strokes+" drawn lines or borders found. Keep at most a simple line under each heading.":"Lines and borders are kept light."},
+    {n:"No icons or special symbols",ok:!syms,t:syms?syms+" symbol or icon found. Use plain words, like Email: and Phone:.":"No icons or special symbols."},
+    {n:"Margins",ok:!tight,t:"Text starts about "+fi(m[0])+" from the top and "+fi(m[3])+" from the left edge."+(tight?" Keep every margin at least a half inch.":" Northstar's template uses half-inch margins.")},
+    {n:"Tables, text boxes, header and footer",ok:null,t:"A PDF doesn't show these. Check your original file, or upload it as a Word file."}
+  ];
+  return text;
+}
+async function loadZip(){if(window.JSZip)return;await new Promise((ok,no)=>{const s=document.createElement("script");s.src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js";s.onload=ok;s.onerror=no;document.head.appendChild(s)})}
+async function readDocx(file){
+  await loadZip();
+  const z=await JSZip.loadAsync(file),get=async n=>z.file(n)?await z.file(n).async("string"):"";
+  const P=s=>new DOMParser().parseFromString(s||"<x/>","application/xml");
+  const docX=await get("word/document.xml"),doc=P(docX),stylesX=await get("word/styles.xml"),theme=P(await get("word/theme/theme1.xml"));
+  const T=(d,tag)=>Array.from(d.getElementsByTagName(tag));
+  const paras=T(doc,"w:p");
+  const text=paras.map(p=>{let s="";for(const n of Array.from(p.getElementsByTagName("*"))){if(n.nodeName=="w:t")s+=n.textContent;else if(n.nodeName=="w:tab")s+="\t";else if(n.nodeName=="w:br")s+="\n"}return(p.getElementsByTagName("w:numPr").length&&s.trim()?"- ":"")+s}).join("\n");
+  const tf={};for(const k of["minor","major"]){const f=theme.getElementsByTagName("a:"+k+"Font")[0];const l=f&&f.getElementsByTagName("a:latin")[0];if(l)tf[k]=l.getAttribute("typeface")}
+  const fonts=new Set();for(const d of[doc,P(stylesX)])for(const r of T(d,"w:rFonts")){const a=r.getAttribute("w:ascii")||r.getAttribute("w:hAnsi");const th=r.getAttribute("w:asciiTheme")||r.getAttribute("w:hAnsiTheme");if(a)fonts.add(a);else if(th&&tf[/major/.test(th)?"major":"minor"])fonts.add(tf[/major/.test(th)?"major":"minor"])}
+  if(!fonts.size&&tf.minor)fonts.add(tf.minor);
+  const odd=[...fonts].filter(f=>!SAFE.includes(f.toLowerCase()));
+  const sizes=T(doc,"w:sz").map(s=>+s.getAttribute("w:val")/2).filter(Boolean),small=sizes.filter(s=>s<10).length;
+  const media=Object.keys(z.files).filter(n=>/^word\/media\//.test(n)).length+T(doc,"w:drawing").length+T(doc,"w:pict").length;
+  const tables=T(doc,"w:tbl").length,boxes=T(doc,"w:txbxContent").length+T(doc,"v:textbox").length;
+  const colsN=Math.max(1,...T(doc,"w:cols").map(c=>+(c.getAttribute("w:num")||1)));
+  let hfText="";for(const n of Object.keys(z.files).filter(n=>/^word\/(header|footer)\d*\.xml$/.test(n)))hfText+=P(await get(n)).documentElement.textContent+" ";
+  const hfContact=/@|\d{3}\D?\d{3}\D?\d{4}/.test(hfText),hfAny=hfText.trim().length>0;
+  const borders=T(doc,"w:pBdr").length+T(doc,"w:tblBorders").length+T(doc,"v:line").length+T(doc,"w:pgBorders").length;
+  const syms=T(doc,"w:sym").length+(text.match(SYM)||[]).length;
+  const mar=T(doc,"w:pgMar")[0],m=mar?["w:top","w:right","w:bottom","w:left"].map(a=>+(mar.getAttribute(a)||0)/1440):[];
+  const tight=m.some(x=>x&&x<.45),fmtIn=x=>(Math.round(x*100)/100)+'"';
+  DOC=[
+    {n:"Standard font",x:"a non-standard font or small text",ok:!odd.length&&!small,t:odd.length?"Change "+odd.join(", ")+" to Arial, Calibri or Times New Roman.":small?"Some text is under 10 point. Keep body text at 10 to 12 point.":"Uses "+([...fonts].join(", ")||"the default font")+"."},
+    {n:"No pictures or graphics",x:"pictures or graphics",ok:!media,t:media?media+" picture, logo, icon or shape found. ATS software skips them, and any words inside are lost.":"No pictures or graphics found."},
+    {n:"No tables",x:"a table",ok:!tables,t:tables?tables+" table found. ATS software can read table cells out of order.":"No tables found."},
+    {n:"No text boxes",x:"a text box",ok:!boxes,t:boxes?boxes+" text box found. ATS software often skips text boxes.":"No text boxes found."},
+    {n:"One column",x:"more than one column",ok:colsN<2,t:colsN>1?"Page is set to "+colsN+" columns. Use one.":"Single column."},
+    {n:"Contact details in the body",x:"contact details in the header or footer",ok:!hfContact,t:hfContact?"Your email or phone is in the page header or footer, which many ATS tools ignore. Move it to the first lines.":hfAny?"Header or footer has text; keep key details in the body.":"Nothing important in the header or footer."},
+    {n:"Few lines and borders",x:"too many lines or borders",ok:borders<=5,t:borders>5?borders+" borders or lines found. Keep at most a simple line under each heading.":"Lines and borders are kept light."},
+    {n:"No icons or special symbols",x:"icons or symbols",ok:!syms,t:syms?syms+" symbol or icon found. Use plain words, like Email: and Phone:.":"No icons or special symbols."},
+    {n:"Margins",x:"margins under a half inch",ok:!tight,t:m.length?"Margins: "+m.map(fmtIn).join(", ")+" (top, right, bottom, left)."+(tight?" Keep every margin at least a half inch.":" Northstar's template uses half-inch margins."):"Margins not set in the file."}
+  ];
+  return text.replace(/\n{3,}/g,"\n\n").trim();
+}
+const esc=s=>s.replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const isHead=l=>ORDER.some(o=>o[1].test(l))&&l.length<40&&!/\d/.test(l);
+
+function parse(text){
+  const lines=text.split(/\n/).map(l=>l.trim()).filter(Boolean);
+  const secs=[];let cur={name:"header",lines:[]};
+  for(const l of lines){if(isHead(l)){secs.push(cur);cur={name:l,lines:[]}}else cur.lines.push(l)}
+  secs.push(cur);return{lines,secs};
+}
+const find=(secs,i)=>secs.find(s=>ORDER[i][1].test(s.name));
+
+function check(text,stage){
+  const t=text.toLowerCase(),words=(text.match(/\S+/g)||[]).length,{lines,secs}=parse(text);
+  const bullets=lines.filter(l=>/^[-•*–]/.test(l)).map(l=>l.replace(/^[-•*–]\s*/,""));
+  const out=[];
+  const email=/[^\s@]+@[^\s@]+\.[a-z]{2,}/i.test(text),phone=/\(?\d{3}\)?[\s.-]?\d{3}[\s.-]?\d{4}/.test(text);
+  out.push({n:"Header with contact details",max:10,got:(email?5:0)+(phone?5:0),tip:email&&phone?"Name, email and phone sit at the top.":"Add "+[email?"":"a professional email",phone?"":"a phone number"].filter(Boolean).join(" and ")+" under your name."});
+  const pos=ORDER.map((o,i)=>secs.findIndex(s=>o[1].test(s.name)));
+  const missing=ORDER.filter((o,i)=>pos[i]<0).map(o=>o[0]);
+  const found=pos.filter(x=>x>=0),inOrder=found.every((x,i)=>!i||x>found[i-1]);
+  out.push({n:"Sections in order",max:10,got:Math.max(0,(inOrder?10:5)-missing.length*3),tip:missing.length?"Add a heading for: "+missing.join(", ")+".":inOrder?"Header, professional summary, skills bank, career experience, education.":"Reorder to: header, professional summary, skills bank, career experience, education."});
+  const [lo,hi,pg]=RANGE[stage];
+  out.push({n:"Length",max:5,got:words>=lo&&words<=hi?5:words>=lo*.6&&words<=hi*1.3?3:0,tip:words+" words. Aim for about "+lo+" to "+hi+" words ("+pg+")."});
+  const spelled=MONTH.test(text)||/\b(19|20)\d{2}[\/-](0[1-9]|1[0-2])\b/.test(text),numeric=/\b(0[1-9]|1[0-2])\/(19|20)\d{2}\b/.test(text);
+  out.push({n:"Numeric dates",max:5,got:spelled?(numeric?2:0):numeric?5:0,tip:spelled?"Use one format, month first, like 06/2025. Not Jun. 2025 or 2025/06.":numeric?"Dates use the MM/YYYY format.":"Add dates as MM/YYYY, like 06/2025 - Present."});
+  const body=[find(secs,2),find(secs,3)].filter(Boolean).flatMap(s=>s.lines).filter(l=>!/^[-•*–]/.test(l));
+  const dated=body.filter(l=>/(19|20)\d{2}|present/i.test(l)),left=dated.filter(l=>DATE.test(l));
+  out.push({n:"Dates on the left margin",max:5,got:dated.length&&left.length==dated.length?5:left.length?2:0,tip:!dated.length?"Start each job and school line with its dates.":left.length+" of "+dated.length+" job and school lines start with their dates."});
+  const exp=find(secs,2),expB=exp?exp.lines.filter(l=>/^[-•*–]/.test(l)).length:0;
+  out.push({n:"Bullet points",max:5,got:expB>=3?5:expB?3:0,tip:expB?expB+" bullet points under career experience.":"Put each accomplishment on its own bullet point."});
+  const strong=bullets.filter(b=>VERBS.some(v=>b.toLowerCase().startsWith(v)));
+  const vr=bullets.length?strong.length/bullets.length:0;
+  out.push({n:"Bullets start with action verbs",max:5,got:Math.round(5*vr),tip:!bullets.length?"Start each bullet with a verb like Built, Trained or Repaired.":strong.length+" of "+bullets.length+" bullets start with a strong verb."+(vr<1?" Try Built, Trained, Repaired or Served for the rest.":"")});
+  const nums=bullets.filter(b=>/\d/.test(b.replace(/\b(19|20)\d{2}\b/g,"")));
+  out.push({n:"Measurable results",max:10,got:Math.min(10,Math.round(nums.length*10/3)),tip:nums.length+" bullet"+(nums.length==1?"":"s")+" with a number. Aim for 3 or more: how many, how much, how fast."});
+  const weak=WEAK.filter(w=>t.includes(w));
+  out.push({n:"Strong wording",max:5,got:Math.max(0,5-weak.length*2),tip:weak.length?"Swap out: \u201c"+weak.join("\u201d, \u201c")+"\u201d. Say what you did and what changed.":"No filler phrases found."});
+  const ai=AI.filter(a=>a[0].test(text)),dash=/[—]|\s–\s|\w–\w(?![^\n]*\d{4})/.test(text.replace(/(\d{4}|present)\s*–\s*/gi,""));
+  const aiHits=(dash?[["em dash","a comma, a period or the word to"]]:[]).concat(ai.map(a=>[a[1],a[2]]));
+  out.push({n:"Sounds like you, not AI",max:10,got:Math.max(0,10-aiHits.length*3),tip:aiHits.length?"Reads like generic AI writing: "+aiHits.slice(0,4).map(a=>"\u201c"+a[0]+"\u201d \u2192 "+a[1]).join("; ")+(aiHits.length>4?"; plus "+(aiHits.length-4)+" more.":".")+" Use plain words you would say out loud.":"No dashes or stock AI phrases found."});
+  const sym=(text.match(SYM)||[]).length,rules=lines.filter(l=>/^[_=*~\-–—.]{5,}$/.test(l)).length;
+  const tIss=[sym&&!DOC&&"icons or symbols ("+sym+")",rules&&"lines made of characters ("+rules+")"].filter(Boolean);
+  let fGot,fTip;
+  if(DOC){const bad=DOC.filter(d=>d.ok===false);fGot=Math.max(0,10-bad.length*3-tIss.length*2);fTip=bad.length||tIss.length?"Found "+bad.map(d=>d.x).concat(tIss).join("; ")+". Details are in the format check below.":"Your Word file uses ATS-safe formatting."}
+  else{fGot=0;fTip="Upload your Word or PDF file to run the format check."}
+  out.push({n:"ATS-safe formatting",max:10,got:fGot,tip:fTip});
+  const heads=lines.slice(1).filter(l=>/^[A-Z][A-Z &/]{2,39}:?$/.test(l)&&!/\|/.test(l)).map(l=>l.replace(/:$/,""));
+  const odd=heads.filter(x=>!STD.test(x.trim()));
+  out.push({n:"Standard headings",max:5,got:odd.length?Math.max(0,5-odd.length*2):5,tip:odd.length?"ATS tools may not recognize: "+odd.map(o=>"\u201c"+o+"\u201d").join(", ")+". Use headings like Professional Summary, Skills, Experience, Education, Certifications.":"Headings use common names ATS tools recognize."});
+  const acr=[...new Set((text.split(/\n/).filter(l=>!/^[A-Z\s&/:]+$/.test(l.trim())).join(" ").match(/\b[A-Z]{3,6}\b/g)||[]))].filter(a=>!ALLOW.includes(a)&&!new RegExp("\\("+a+"\\)|\\b"+a+"\\s*\\(").test(text));
+  out.push({n:"Acronyms spelled out",max:5,got:!acr.length?5:acr.length<3?2:0,tip:acr.length?"Spell out "+acr.slice(0,4).join(", ")+" once, with the short form after it in parentheses. ATS searches may look for either one.":"Acronyms are spelled out, or there are none."});
+  const first=(text.match(/\b(I|me|my)\b/g)||[]).length;
+  out.push({n:"No first person",max:5,got:first?0:5,tip:first?"Remove I, me and my. Start with the action instead.":"Written without I, me or my."});
+  const sk=find(secs,1),skl=sk?sk.lines:[],vertical=skl.length>=5&&skl.every(l=>!/,/.test(l));
+  const uni=skl.filter(l=>UNIVERSAL.some(u=>l.toLowerCase().includes(u))).length,expS=skl.length-uni>=2;
+  out.push({n:"Skills bank",max:5,got:(vertical?2:0)+(expS?2:0)+(uni?1:0),tip:!skl.length?"Add a skills bank: one skill per line, job skills first.":(vertical?"One skill per line. ":"List one skill per line, not in a comma list. ")+(expS?"":"Add Experience Skills, like tools or certifications. ")+(uni?"Has Experience Skills and Universal Skills.":"Add Universal Skills, like communication.")});
+  return out;
+}
+
+function preview(text){
+  const {secs}=parse(text);if(!text){$("pv").innerHTML="";return}
+  const hd=secs[0].lines;let html=`<div class="nm">${esc(hd[0]||"")}</div>`+hd.slice(1).map(l=>`<p class="ct">${esc(l)}</p>`).join("");
+  for(const s of secs.slice(1)){
+    html+=`<h4>${esc(s.name)}</h4>`;
+    if(ORDER[1][1].test(s.name)){html+=`<div class="sk">${s.lines.map(l=>`<div>${esc(l)}</div>`).join("")}</div>`;continue}
+    let ul=[];const flush=()=>{if(ul.length){html+=`<ul>${ul.map(b=>`<li>${esc(b)}</li>`).join("")}</ul>`;ul=[]}};
+    for(const l of s.lines){
+      if(/^[-•*–]/.test(l)){ul.push(l.replace(/^[-•*–]\s*/,""));continue}
+      flush();
+      const m=l.match(/^((?:0[1-9]|1[0-2])\/\d{4}\s*[-–]\s*(?:(?:0[1-9]|1[0-2])\/\d{4}|present))\s*\|?\s*(.*)$/i);
+      html+=m?`<div class="job"><span>${esc(m[1])}</span><span>${esc(m[2])}</span></div>`:`<p>${esc(l)}</p>`;
+    }
+    flush();
+  }
+  $("pv").innerHTML=html;
+}
+
+function render(){
+  drawFmt();
+  const text=$("resume").value.trim(),list=$("list");preview(text);drawJD(text);
+  if(!text){$("num").textContent="0";$("ring").style.setProperty("--p",0);$("verdict").textContent="Paste a resume to see your score.";list.innerHTML="";return}
+  const r=check(text,$("stage").value),score=r.reduce((a,c)=>a+c.got,0);
+  $("num").textContent=score;$("ring").style.setProperty("--p",score);
+  $("verdict").textContent=score>=85?"Ready for a career services review.":score>=65?"Close. Work through the red and amber items first.":"Needs work. Start with the red items below.";
+  list.innerHTML=r.map(c=>{const k=c.got>=c.max?"ok":c.got>0?"part":"no";return`<li class="${k}"><span class="mark" aria-hidden="true">${k=="ok"?"✓":k=="part"?"!":"✕"}</span><span><b>${esc(c.n)}</b><small>${esc(c.tip)}</small></span><span class="pts">${c.got}/${c.max}</span></li>`}).join("");
+}
+let tm;
+$("stage").addEventListener("change",render);
+$("jd").addEventListener("input",()=>{clearTimeout(tm);tm=setTimeout(render,250)});
+const HELP="Using Google Docs? Choose File, then Download, then Microsoft Word (.docx), and upload that file.";
+$("docx").addEventListener("change",async e=>{const f=e.target.files[0];if(!f)return;const msg=$("docmsg"),pdf=/\.pdf$/i.test(f.name)||f.type=="application/pdf",docx=/\.docx$/i.test(f.name);
+  if(!pdf&&!docx){msg.textContent="Please upload a .docx or .pdf file. Older .doc files need to be saved as .docx first.";return}
+  msg.textContent="Reading "+f.name+"…";
+  try{DOC=null;const txt=pdf?await readPdf(f):await readDocx(f);KIND=pdf?"PDF":"Word";$("resume").value=txt;msg.textContent=txt?"Read "+f.name+". Your score is on the right.":"Couldn't find any text in "+f.name+".";render()}
+  catch(err){DOC=null;KIND="";$("resume").value="";render();msg.textContent="Couldn't read that file. Make sure it's a .docx or .pdf that isn't password protected."}});
+$("sample").addEventListener("click",()=>{DOC=SAMPLE_DOC;KIND="sample";$("docx").value="";$("docmsg").textContent="Showing the sample resume, a fictional Word file. "+HELP;$("resume").value=SAMPLE;render()});
+$("clear").addEventListener("click",()=>{DOC=null;KIND="";$("docx").value="";$("docmsg").textContent=HELP;$("resume").value="";render();$("docx").focus()});
+if(!$("resume").value){$("resume").value=SAMPLE;DOC=SAMPLE_DOC;KIND="sample"}
+render();
+setTimeout(render,400);
+}
+</script>
+</body>
+</html>

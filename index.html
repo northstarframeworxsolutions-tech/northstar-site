@@ -109,6 +109,10 @@ footer a{text-decoration:none}footer a:hover{color:#fff}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.js .reveal{opacity:1;transform:none}html{scroll-behavior:auto}}
 :root.night{color-scheme:dark;--bg:#0e1a2b;--ink:#eef0e6;--paper:#16253b;--line:#2c3d57;--muted:#bcc6d3;--band:#08111e;--navy2:#13233b;--acc:#f08a8f;--hdr:rgba(14,26,43,.96);--gridc:rgba(238,240,230,.05)}
 #who .ico{stroke:var(--acc)}
+.more{margin:16px 0 0}.more a{font-weight:600;color:var(--acc);text-decoration:none;display:inline-flex;align-items:center;min-height:44px}.more a:hover{text-decoration:underline}
+.dark .more a{color:#f3a4a8}
+.samples-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:18px}
+.samples-grid .card{display:flex;flex-direction:column}.samples-grid .card p{flex:1}
 .mode{position:fixed;top:10px;right:12px;z-index:60;width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:var(--paper);color:var(--ink);display:grid;place-items:center;cursor:pointer;box-shadow:0 4px 12px rgba(0,0,0,.12)}
 .mode svg{width:22px;height:22px}.mode .sun,.night .mode .moon{display:none}.night .mode .sun{display:block}
 </style>
@@ -126,6 +130,7 @@ footer a{text-decoration:none}footer a:hover{color:#fff}
     <nav aria-label="Main"><ul>
       <li><a href="#who">Who we serve</a></li>
       <li><a href="#services">Services</a></li>
+      <li><a href="samples/">Samples</a></li>
       <li><a href="#podcast">Podcast</a></li>
       <li><a href="#why">Why Northstar</a></li>
     </ul></nav>
@@ -161,18 +166,21 @@ footer a{text-decoration:none}footer a:hover{color:#fff}
         <h3>Small businesses</h3>
         <p>Hire well, onboard efficiently and keep your best people, without a full HR team.</p>
         <ul class="tags"><li>Hiring</li><li>Onboarding</li><li>Retention</li></ul>
+        <p class="more"><a href="samples/hire-and-onboard/">See a sample</a></p>
       </article>
       <article class="card reveal">
         <svg class="ico" viewBox="0 0 48 48" fill="none" stroke="#9b2226" stroke-width="2.5" aria-hidden="true"><path d="M4 18l20-10 20 10-20 10z"/><path d="M12 22v10c6 5 18 5 24 0V22M44 18v12"/></svg>
         <h3>Education to Career</h3>
         <p>Programs that move students from classroom to career, in high schools, colleges and technical schools.</p>
         <ul class="tags"><li>High School</li><li>Higher ED</li><li>Technical &amp; Vocational</li></ul>
+        <p class="more"><a href="samples/resume-check/">See a sample</a></p>
       </article>
       <article class="card reveal">
         <svg class="ico" viewBox="0 0 48 48" fill="none" stroke="#9b2226" stroke-width="2.5" aria-hidden="true"><path d="M6 42h36M9 42V22h30v20M24 6l17 12H7zM16 28v8M24 28v8M32 28v8"/></svg>
         <h3>Community and economic development</h3>
         <p>Growth strategy for the organizations that strengthen a region's economy.</p>
         <ul class="tags"><li>Economic Development</li><li>Cities and Counties</li><li>Chambers</li><li>Nonprofits</li></ul>
+        <p class="more"><a href="samples/regional-snapshot/">See a sample</a></p>
       </article>
     </div>
   </div>
@@ -196,14 +204,33 @@ footer a{text-decoration:none}footer a:hover{color:#fff}
         <h3>Keynote speaking</h3>
         <p>Talks on talent, professional perspectives, and the future of work for conferences, convenings, and leadership events.</p>
         <ul class="tags"><li>Conferences</li><li>Convenings</li><li>Leadership Events</li></ul>
+        <p class="more"><a href="samples/speaker-sheet/">See a sample</a></p>
       </article>
       <article class="card reveal">
         <svg class="ico" viewBox="0 0 48 48" fill="none" stroke="#e5747a" stroke-width="2.5" aria-hidden="true"><circle cx="16" cy="16" r="6"/><circle cx="34" cy="16" r="6"/><path d="M4 40c0-7 5-12 12-12s12 5 12 12M22 40c0-7 5-12 12-12s10 4 10 10"/></svg>
         <h3>Professional enrichment sessions</h3>
         <p>Hands-on sessions that give your team skills and tools they can use the next day.</p>
         <ul class="tags"><li>In Person</li><li>Virtual</li></ul>
+        <p class="more"><a href="samples/speaker-sheet/">See a sample</a></p>
       </article>
     </div>
+  </div>
+</section>
+
+<section id="samples" aria-labelledby="smp-h">
+  <div class="wrap">
+    <div class="head reveal">
+      <p class="eyebrow">Work samples</p>
+      <h2 id="smp-h">See how we work.</h2>
+      <p>One sample for each area we serve. Each uses fictional data.</p>
+    </div>
+    <div class="samples-grid">
+      <article class="card reveal"><h3>Resume Check</h3><p>A live resume checker for Education to Career programs. Upload a Word or PDF resume and get a score.</p><p class="more"><a href="samples/resume-check/">See the sample</a></p></article>
+      <article class="card reveal"><h3>Hire and Onboard Toolkit</h3><p>A role scorecard, interview guide and 90-day plan for a small office services firm.</p><p class="more"><a href="samples/hire-and-onboard/">See the sample</a></p></article>
+      <article class="card reveal"><h3>Regional Snapshot</h3><p>A one-page brief on growth, jobs and local programs for community partners.</p><p class="more"><a href="samples/regional-snapshot/">See the sample</a></p></article>
+      <article class="card reveal"><h3>Speaker Sheet</h3><p>Keynote topics and professional enrichment session formats, in person or virtual.</p><p class="more"><a href="samples/speaker-sheet/">See the sample</a></p></article>
+    </div>
+    <p style="margin:28px 0 0"><a class="btn line" href="samples/">All work samples</a></p>
   </div>
 </section>
 
@@ -306,6 +333,7 @@ footer a{text-decoration:none}footer a:hover{color:#fff}
       <ul>
         <li><a href="#who">Who we serve</a></li>
         <li><a href="#services">Services</a></li>
+        <li><a href="samples/">Samples</a></li>
         <li><a href="#podcast">Podcast</a></li>
         <li><a href="#why">Why Northstar</a></li>
         <li><a href="#contact">Contact</a></li>

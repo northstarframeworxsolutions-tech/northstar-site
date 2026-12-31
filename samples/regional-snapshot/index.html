@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Regional snapshot (sample)</title>
+<meta name="description" content="Regional Snapshot, a sample community and economic development brief from Northstar Frameworx Solutions.">
+<link rel="icon" href="../../logo.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Barlow:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../brand.css">
+<style>
+.find{font:700 clamp(1.7rem,4vw,2.3rem)/1.08 var(--hd);text-transform:uppercase;margin:0 0 8px}
+.find em{font-style:normal;color:var(--red)}
+.kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:16px 0 22px}
+.kpis div{background:var(--navy);color:var(--cream);border-radius:12px;padding:14px 14px 12px}
+.kpis b{display:block;font:700 2.1rem/1 var(--hd)}
+.kpis span{display:block;font-size:.84rem;color:#d3d8e0;margin-top:4px}
+.kpis small{display:block;font-size:.76rem;color:#e5747a;margin-top:4px}
+.bars{display:grid;gap:12px;margin:10px 0 8px}
+.bar .lab{display:flex;justify-content:space-between;gap:10px;font-weight:600;font-size:.93rem}
+.bar .lab span{font-weight:500;color:var(--muted)}
+.track{position:relative;height:22px;background:var(--soft);border:1px solid var(--line);border-radius:6px;margin-top:4px}
+.open{position:absolute;inset:0 auto 0 0;background:rgba(155,34,38,.22);border-radius:5px}
+.grad{position:absolute;inset:4px auto 4px 0;background:var(--navy);border-radius:4px}
+.key{display:flex;flex-wrap:wrap;gap:16px;font-size:.82rem;color:var(--muted);margin:6px 0 20px}
+.key i{display:inline-block;width:14px;height:10px;border-radius:2px;margin-right:6px;vertical-align:0}
+.moves{counter-reset:m;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.moves .box{padding:14px 16px}
+.moves h3::before{counter-increment:m;content:counter(m) ". ";color:var(--red)}
+.moves p{font-size:.92rem;margin:0 0 6px}
+.who{font-size:.8rem;font-weight:600;color:var(--red)}
+@media(max-width:700px){.kpis{grid-template-columns:repeat(2,minmax(0,1fr))}.moves{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<div class="ribbon"><b>SAMPLE</b> · Illustrative work product from Northstar Frameworx Solutions<sup class="tm">™</sup> · Place and figures are fictional</div>
+<nav class="crumbs" aria-label="Breadcrumb"><a href="../../">Northstar Frameworx Solutions<sup class="tm">™</sup> home</a><a href="../">All work samples</a></nav>
+
+<article class="sheet">
+  <header class="mast">
+    <img src="../../logo.jpg" alt="Northstar Frameworx Solutions logo" width="560" height="560">
+    <p class="co">Northstar Frameworx Solutions<sup class="tm">™</sup> · Community and Economic Development</p>
+    <h1>Regional Snapshot</h1>
+    <p class="sub">Sample City/County. Prepared for a local chamber of commerce. Fictional client.</p>
+    <span class="pill">Sample brief · illustrative figures</span>
+  </header>
+
+  <p class="find">The city/county is growing, but local programs fill only about <em>half</em> of the openings in its five most in-demand jobs.</p>
+  <p>New businesses and wages are up. The gap is widest in the skilled trades. Electricians and HVAC technicians have more than twice as many openings each year as local graduates.</p>
+
+  <div class="kpis" id="kpis"></div>
+
+  <h2>Openings vs. local graduates, per year</h2>
+  <div class="bars" id="bars"></div>
+  <div class="key"><span><i style="background:rgba(155,34,38,.35)"></i>Annual openings</span><span><i style="background:var(--navy)"></i>Local program graduates</span></div>
+
+  <h2>Three moves for the next 12 months</h2>
+  <div class="moves">
+    <div class="box"><h3>Grow trades seats</h3><p>Add an evening electrical cohort with the technical center, paid for in part by employers.</p><span class="who">Chamber, technical center, employers</span></div>
+    <div class="box"><h3>Keep local grads</h3><p>Pair every nursing student with a local employer mentor in the final semester.</p><span class="who">Hospitals, colleges</span></div>
+    <div class="box navy"><h3 style="color:#fff">Track it together</h3><p>A shared quarterly dashboard of openings, enrollments and placements for all partners.</p><span class="who" style="color:#e5747a">All partners, led by the Chamber</span></div>
+  </div>
+
+  <p class="disclaim" style="margin-top:18px">A live snapshot uses public data such as the U.S. Bureau of Labor Statistics (Local Area Unemployment Statistics; Occupational Employment and Wage Statistics), the Census Bureau's American Community Survey, state program completion records and local job postings. Every figure on this sample is illustrative.</p>
+
+  <footer class="foot">
+    <span><b>Northstar Frameworx Solutions<sup class="tm">™</sup></b> · Person-centered, data-informed, tech-enabled solutions</span>
+    <span>northstarframeworxsolutions.com</span>
+    <span class="disclaim">Sample work product. Place, client and figures are fictional.</span>
+  </footer>
+</article>
+
+<script>
+{
+const K=[["412,000","People in the labor force","Up 1.8% from last year"],["3.4%","Unemployment rate","State average 3.6%"],["1,240","New business filings","Up 9% from last year"],["$22.40","Median hourly wage","Up 4.1% from last year"]];
+const B=[["Registered nurses",1150,640],["Truck drivers (heavy)",920,520],["Electricians",480,210],["Software developers",360,290],["HVAC technicians",300,110]];
+const max=Math.max(...B.map(b=>b[1]));
+document.getElementById("kpis").innerHTML=K.map(k=>`<div><b>${k[0]}</b><span>${k[1]}</span><small>${k[2]}</small></div>`).join("");
+document.getElementById("bars").innerHTML=B.map(([n,o,g])=>`<div class="bar"><div class="lab">${n}<span>${g.toLocaleString()} of ${o.toLocaleString()} filled locally (${Math.round(g/o*100)}%)</span></div><div class="track" role="img" aria-label="${n}: ${o} openings, ${g} local graduates"><div class="open" style="width:${o/max*100}%"></div><div class="grad" style="width:${g/max*100}%"></div></div></div>`).join("");
+}
+</script>
+</body>
+</html>
