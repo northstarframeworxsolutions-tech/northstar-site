@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Share Your Experience | Northstar Frameworx Solutions™</title>
+<!--
+  TESTIMONIAL FORM (v1, Dec 30 2026)
+  - One self-contained file, same look as the homepage draft. logo.jpg sits beside it.
+  - Send by private link only (noindex). Not linked from the site.
+  - Sends to HubSpot (form ID in the bottom script). The HubSpot form must be published first.
+-->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Barlow:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--red:#9b2226;--red2:#b9343a;--bg:#fbf9ef;--ink:#13233b;--paper:#fff;--line:#e4dfcf;--muted:#4f5a6b;--acc:#9b2226;--gridc:rgba(19,35,59,.05);--hd:"Barlow Condensed","Arial Narrow",Arial,sans-serif;--bd:"Barlow",-apple-system,"Segoe UI",Arial,sans-serif;--r:12px}
+:root.night{color-scheme:dark;--bg:#0e1a2b;--ink:#eef0e6;--paper:#16253b;--line:#2c3d57;--muted:#bcc6d3;--acc:#f08a8f;--gridc:rgba(238,240,230,.05)}
+*{box-sizing:border-box}
+body{margin:0;font:17px/1.6 var(--bd);color:var(--ink);background:var(--bg);background-image:linear-gradient(var(--gridc) 1px,transparent 1px),linear-gradient(90deg,var(--gridc) 1px,transparent 1px);background-size:40px 40px}
+.wrap{max-width:760px;margin:0 auto;padding:40px 20px 64px}
+.skip{position:absolute;left:-999px}.skip:focus{left:12px;top:12px;background:#fff;color:#13233b;padding:8px;z-index:99}
+.ph{outline:2px dashed var(--red);outline-offset:2px;border-radius:4px}
+.tm{font-size:.55em;line-height:0;vertical-align:super;margin-left:1px}
+header{text-align:center;margin-bottom:28px}
+.logo{width:150px;height:150px;border-radius:50%;box-shadow:0 12px 30px rgba(19,35,59,.15)}
+.eyebrow{font:600 .8rem/1.3 var(--bd);letter-spacing:.2em;text-transform:uppercase;color:var(--acc);margin:18px 0 8px}
+h1,h2{font-family:var(--hd);text-transform:uppercase;line-height:1.05;margin:0}
+h1{font-size:clamp(2.2rem,6vw,3.2rem)}
+h2{font-size:1.7rem;margin-bottom:6px}
+.intro{max-width:620px;margin:16px auto 0}
+form{background:var(--paper);border:1px solid var(--line);border-radius:var(--r);padding:28px}
+@media(max-width:560px){form{padding:20px}.row{grid-template-columns:1fr!important}}
+section{padding:8px 0 22px;border-bottom:1px solid var(--line);margin-bottom:22px}
+section:last-of-type{border-bottom:0}
+.hint{color:var(--muted);font-size:.93rem;margin:0 0 14px}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.field{margin-bottom:16px}
+label,legend{display:block;font-weight:600;font-size:.95rem;margin:0 0 6px}
+.opt{font-weight:400;color:var(--muted)}
+input[type=text],input[type=email],textarea{width:100%;font:inherit;font-size:16px;padding:11px 12px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink)}
+textarea{min-height:110px;resize:vertical}
+:focus-visible{outline:3px solid rgba(155,34,38,.5);outline-offset:2px}
+fieldset{border:0;margin:0 0 16px;padding:0}
+.choice{display:flex;gap:10px;align-items:flex-start;font-weight:400;margin:0 0 8px}
+.choice input{width:20px;height:20px;margin:3px 0 0;flex:none;accent-color:var(--red)}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:4px 16px}
+@media(max-width:560px){.grid2{grid-template-columns:1fr}}
+.terms{background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:14px 18px;margin:0 0 16px;font-size:.95rem}
+.terms ul{margin:6px 0 0;padding-left:20px}.terms li{margin-bottom:6px}
+.btn{display:inline-flex;align-items:center;min-height:48px;padding:0 28px;border-radius:999px;font:600 1rem var(--bd);border:2px solid var(--red);background:var(--red);color:#fff;cursor:pointer}
+.btn:hover{background:var(--red2)}
+.status{display:none;margin:14px 0 0;padding:12px 14px;border-radius:8px;background:var(--bg);font-weight:600}
+.hp{position:absolute;left:-5000px}
+.privacy{margin-top:28px;font-size:.92rem;color:var(--muted)}
+.privacy h2{font-size:1.4rem;color:var(--ink)}
+.privacy h3{font-size:1rem;margin:16px 0 4px;color:var(--ink)}
+.privacy p,.privacy ul{margin:0 0 8px}
+.mode{position:fixed;top:10px;right:12px;z-index:60;width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:var(--paper);color:var(--ink);display:grid;place-items:center;cursor:pointer;box-shadow:0 4px 12px rgba(0,0,0,.12)}
+.mode svg{width:22px;height:22px}.mode .sun,.night .mode .moon{display:none}.night .mode .sun{display:block}
+[hidden]{display:none!important}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+<script>{const r=document.documentElement;let t;try{t=localStorage.getItem('ns-theme')}catch(e){}if(t!=='light')r.classList.add('night')}</script>
+</head>
+<body>
+<a class="skip" href="#tform">Skip to the form</a>
+<button class="mode" id="mode" type="button" aria-pressed="true" aria-label="Light mode">
+  <svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M21 13A9 9 0 1 1 11 3a7 7 0 0 0 10 10z"/></svg>
+  <svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+</button>
+
+<div class="wrap">
+<header>
+  <img class="logo" src="logo.jpg" alt="Northstar Frameworx Solutions" width="560" height="560">
+  <p class="eyebrow">Person-centered, data-informed, tech-enabled solutions</p>
+  <h1>Share your experience</h1>
+  <p class="intro">Thank you for letting me support your job search. I'd value your honest feedback, whether it's praise, criticism or both. With your permission, I may share some of your words on the Northstar Frameworx Solutions<sup class="tm">™</sup> website. Sharing is your choice, and you can give feedback without agreeing to it. It takes about 10 minutes.</p>
+  <p class="hint">Silas, Northstar Frameworx Solutions<sup class="tm">™</sup> &middot; Fields marked * are required.</p>
+</header>
+
+<!--
+  ================= HUBSPOT CONNECTION =================
+  Answers go to HubSpot (account 39848983) through HubSpot's form submission API.
+  Form ID is in HS_FORM below (HubSpot form "Northstar Frameworx Solutions - Client Testimonial"). It must be published in HubSpot.
+  The HubSpot form needs exactly these fields: Email, First name, Last name, Job title, Company name, Message.
+  All answers and the signed permission are written into Message as plain text.
+  ======================================================
+-->
+<form id="tform" action="#" method="POST" novalidate>
+
+  <section aria-labelledby="s1">
+    <h2 id="s1">About you</h2>
+    <div class="row">
+      <div class="field"><label for="name">Full name *</label><input type="text" id="name" name="name" autocomplete="name" required></div>
+      <div class="field"><label for="email">Email *</label><input type="email" id="email" name="email" autocomplete="email" required aria-describedby="email-h"></div>
+    </div>
+    <p class="hint" id="email-h">I'll use your email only to send you the final wording to approve, if you choose to share.</p>
+    <div class="row">
+      <div class="field"><label for="title">Current job title <span class="opt">(optional)</span></label><input type="text" id="title" name="title" autocomplete="organization-title"></div>
+      <div class="field"><label for="org">Employer or organization <span class="opt">(optional)</span></label><input type="text" id="org" name="organization" autocomplete="organization"></div>
+    </div>
+  </section>
+
+  <section aria-labelledby="s2">
+    <h2 id="s2">Your experience</h2>
+    <div class="field"><label for="goal">What were you hoping to accomplish when we started working together? *</label><textarea id="goal" name="goal" required></textarea></div>
+    <fieldset>
+      <legend>What did we work on? <span class="opt">(check all that apply)</span></legend>
+      <div class="grid2">
+        <label class="choice"><input type="checkbox" name="worked_on" value="Resume"> Resume</label>
+        <label class="choice"><input type="checkbox" name="worked_on" value="LinkedIn profile"> LinkedIn profile</label>
+        <label class="choice"><input type="checkbox" name="worked_on" value="Job search strategy"> Job search strategy</label>
+        <label class="choice"><input type="checkbox" name="worked_on" value="Applications"> Applications</label>
+        <label class="choice"><input type="checkbox" name="worked_on" value="Interview preparation"> Interview preparation</label>
+        <label class="choice"><input type="checkbox" name="worked_on" value="Introductions and connections"> Introductions and connections</label>
+        <label class="choice"><input type="checkbox" name="worked_on" value="Other"> Other</label>
+      </div>
+    </fieldset>
+    <div class="field"><label for="helpful">What was most helpful? *</label><textarea id="helpful" name="most_helpful" required></textarea></div>
+    <div class="field"><label for="better">What could I have done better? <span class="opt">(optional, and always welcome)</span></label><textarea id="better" name="do_better"></textarea></div>
+    <div class="field"><label for="result">Is there a result you'd like to share, such as a new role or more confidence? <span class="opt">(optional)</span></label><textarea id="result" name="result" aria-describedby="result-h"></textarea><p class="hint" id="result-h">Please share only what actually happened. Every search is different.</p></div>
+    <fieldset>
+      <legend>Overall, how would you rate your experience? <span class="opt">(optional)</span></legend>
+      <div class="grid2">
+        <label class="choice"><input type="radio" name="rating" value="5"> 5, excellent</label>
+        <label class="choice"><input type="radio" name="rating" value="4"> 4, good</label>
+        <label class="choice"><input type="radio" name="rating" value="3"> 3, okay</label>
+        <label class="choice"><input type="radio" name="rating" value="2"> 2, below expectations</label>
+        <label class="choice"><input type="radio" name="rating" value="1"> 1, poor</label>
+      </div>
+    </fieldset>
+    <div class="field"><label for="quote">In two or three sentences, how would you describe working with me to someone who is thinking about it? *</label><textarea id="quote" name="testimonial" required aria-describedby="quote-h"></textarea><p class="hint" id="quote-h">If you agree to share, this is the part most likely to appear on the website.</p></div>
+  </section>
+
+  <section aria-labelledby="s3">
+    <h2 id="s3">Permission to share</h2>
+    <fieldset>
+      <legend>May I publish your testimonial? *</legend>
+      <label class="choice"><input type="radio" name="permission" value="Yes" required> Yes, you may share it as I choose below.</label>
+      <label class="choice"><input type="radio" name="permission" value="No"> No, this feedback is for Silas only.</label>
+    </fieldset>
+
+    <div id="share" hidden>
+      <fieldset>
+        <legend>How should your name appear? *</legend>
+        <label class="choice"><input type="radio" name="name_display" value="Full name"> Full name</label>
+        <label class="choice"><input type="radio" name="name_display" value="First name and last initial"> First name and last initial</label>
+        <label class="choice"><input type="radio" name="name_display" value="Initials only"> Initials only</label>
+        <label class="choice"><input type="radio" name="name_display" value="No name"> No name, just "A job seeker"</label>
+      </fieldset>
+      <fieldset>
+        <legend>Also show <span class="opt">(optional)</span></legend>
+        <label class="choice"><input type="checkbox" name="show_title" value="Yes"> My job title</label>
+        <label class="choice"><input type="checkbox" name="show_org" value="Yes"> My employer or organization</label>
+      </fieldset>
+      <fieldset>
+        <legend>Where may it appear? *</legend>
+        <label class="choice"><input type="checkbox" name="placement" value="Website"> The Northstar Frameworx Solutions<sup class="tm">™</sup> website</label>
+        <label class="choice"><input type="checkbox" name="placement" value="Social media"> Northstar social media, such as LinkedIn</label>
+        <label class="choice"><input type="checkbox" name="placement" value="Proposals and printed materials"> Proposals, slides and printed materials</label>
+      </fieldset>
+
+      <div class="terms" id="terms">
+        <strong>What you're agreeing to</strong>
+        <ul>
+          <li>I may shorten your words or fix spelling, but I won't change their meaning or add anything you didn't say.</li>
+          <li>I'll email you the final wording, and nothing is published until you approve it.</li>
+          <li>Because I helped you at no cost, before Northstar Frameworx Solutions<sup class="tm">™</sup> officially launched, your testimonial will appear with a short note saying so.</li>
+          <li>You aren't being paid or given anything for this, and your answers, good or bad, won't change any help I give you.</li>
+          <li>You keep ownership of your words. You give Northstar Frameworx Solutions<sup class="tm">™</sup> a non-exclusive, unpaid permission to use them only as you chose above. You're always free to post your own honest review anywhere.</li>
+          <li>You can withdraw this permission at any time by emailing <a href="mailto:northstarframeworxsolutions@gmail.com">northstarframeworxsolutions@gmail.com</a>. I'll take your testimonial off the website and social media within 5 business days. Printed copies already handed out can't be recalled.</li>
+        </ul>
+      </div>
+      <label class="choice"><input type="checkbox" id="agree" name="agree" value="Yes"> I have read the points above and give my permission. *</label>
+      <label class="choice"><input type="checkbox" id="adult" name="age_18_plus" value="Yes"> I am 18 or older. *</label>
+      <div class="field" style="margin-top:14px"><label for="sig">Type your full name as your signature *</label><input type="text" id="sig" name="signature" autocomplete="name" aria-describedby="sig-h"><p class="hint" id="sig-h">Typing your name here has the same effect as signing this permission. The date is recorded when you submit.</p></div>
+      <input type="hidden" name="signed_at" id="signed_at">
+    </div>
+  </section>
+
+  <div class="hp" aria-hidden="true"><label for="website">Leave empty</label><input type="text" id="website" name="website" tabindex="-1" autocomplete="off"></div>
+  <button class="btn" type="submit">Submit</button>
+  <p class="status" id="status" role="status" aria-live="polite"></p>
+</form>
+
+<div class="privacy" id="privacy">
+  <h2>Privacy statement</h2>
+  <p>Effective December 30, 2026. This statement covers this form only.</p>
+  <h3>What I collect</h3>
+  <p>Only what you type into this form: your name, email, the optional job details, your answers and your sharing choices.</p>
+  <h3>How I use it</h3>
+  <p>To learn from your feedback and improve my services, and, only if you give permission, to publish your testimonial in the ways you chose. I won't add you to a mailing list or use your email for marketing.</p>
+  <h3>Who can see it</h3>
+  <p>Only Silas at Northstar Frameworx Solutions<sup class="tm">™</sup>. Your answers are stored in HubSpot, the customer database I use, which processes them on my behalf. Submitting creates a contact record for you there. I don't sell or rent your information. If you agree to share, only the parts you chose will be public.</p>
+  <h3>How long I keep it</h3>
+  <p>If you don't agree to share, I delete your answers within 12 months. If you do, I keep your answers and this permission while your testimonial is in use and for 3 years after, as a record that you agreed.</p>
+  <h3>Your choices</h3>
+  <p>You can ask to see, correct or delete your answers, or withdraw your permission, at any time by emailing <a href="mailto:northstarframeworxsolutions@gmail.com">northstarframeworxsolutions@gmail.com</a>.</p>
+  <p>Northstar Frameworx Solutions<sup class="tm">™</sup> &middot; Tulsa, Oklahoma</p>
+</div>
+</div>
+
+<script>
+{
+  // Dark mode toggle (dark by default, choice remembered; same key as the homepage)
+  const root = document.documentElement, mode = document.getElementById('mode');
+  const sync = () => { const d = root.classList.contains('night'); mode.setAttribute('aria-pressed', d); mode.setAttribute('aria-label', d ? 'Light mode' : 'Dark mode'); };
+  sync();
+  mode.addEventListener('click', () => { root.classList.toggle('night'); sync(); try { localStorage.setItem('ns-theme', root.classList.contains('night') ? 'dark' : 'light'); } catch (e) {} });
+
+  // Show the sharing details only after "Yes", and require them then
+  const form = document.getElementById('tform'), share = document.getElementById('share');
+  const syncShare = () => {
+    const yes = form.querySelector('input[name=permission]:checked')?.value === 'Yes';
+    share.hidden = !yes;
+    form.querySelectorAll('input[name=name_display]').forEach(i => i.required = yes);
+    ['agree', 'adult', 'sig'].forEach(id => document.getElementById(id).required = yes);
+  };
+  form.querySelectorAll('input[name=permission]').forEach(i => i.addEventListener('change', syncShare));
+  syncShare();
+
+  const HS_PORTAL = '39848983';
+  const HS_FORM = '50612024-4a1e-4a59-a907-a22787733d10'; // HubSpot form "Northstar Frameworx Solutions - Client Testimonial"
+  const status = document.getElementById('status'), btn = form.querySelector('button[type=submit]');
+  const fail = (msg, el) => { status.style.display = 'block'; status.textContent = msg; if (el) el.focus(); };
+  const val = n => (form.elements[n]?.value || '').trim();
+  const all = n => [...form.querySelectorAll(`input[name=${n}]:checked`)].map(i => i.value).join(', ') || '-';
+  const one = n => form.querySelector(`input[name=${n}]:checked`)?.value || '-';
+  form.addEventListener('submit', async e => {
+    e.preventDefault();
+    if (!form.checkValidity()) return fail('Please fill in the required fields marked *.', form.querySelector(':invalid'));
+    if (!share.hidden && !form.querySelector('input[name=placement]:checked')) return fail('Please choose at least one place your testimonial may appear.', form.querySelector('input[name=placement]'));
+    if (val('website')) return; // spam trap
+    const at = new Date().toISOString();
+    document.getElementById('signed_at').value = at;
+    const yes = one('permission') === 'Yes';
+    const summary = [
+      'TESTIMONIAL FORM',
+      'Hoping to accomplish: ' + val('goal'),
+      'Worked on: ' + all('worked_on'),
+      'Most helpful: ' + val('most_helpful'),
+      'Could do better: ' + (val('do_better') || '-'),
+      'Result: ' + (val('result') || '-'),
+      'Rating: ' + one('rating'),
+      'Testimonial: ' + val('testimonial'),
+      '',
+      'PERMISSION TO PUBLISH: ' + one('permission'),
+      ...(yes ? [
+        'Name shown as: ' + one('name_display'),
+        'Show job title: ' + (form.elements.show_title.checked ? 'Yes' : 'No') + ' | Show organization: ' + (form.elements.show_org.checked ? 'Yes' : 'No'),
+        'Where: ' + all('placement'),
+        'Agreed to the listed terms: Yes | 18 or older: Yes',
+        'Typed signature: ' + val('signature'),
+      ] : []),
+      'Submitted: ' + at
+    ].join('\n');
+    if (window.PREVIEW_ONLY) return fail('Thanks! This is a preview, so nothing was sent.');
+    const parts = val('name').split(/\s+/), f = (name, value) => ({ objectTypeId: '0-1', name, value });
+    const fields = [f('email', val('email')), f('firstname', parts[0]), f('lastname', parts.slice(1).join(' ')), f('jobtitle', val('title')), f('company', val('organization')), f('message', summary)].filter(x => x.value);
+    btn.disabled = true; fail('Sending…');
+    try {
+      const r = await fetch(`https://api.hsforms.com/submissions/v3/integration/submit/${HS_PORTAL}/${HS_FORM}`, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ fields, context: { pageUri: location.href, pageName: document.title } }) });
+      if (!r.ok) throw new Error(r.status);
+      form.reset(); syncShare();
+      fail('Thank you! Your answers reached Silas. If you agreed to share, you will get the final wording to approve by email.');
+    } catch (err) {
+      fail('Sorry, that did not go through. Please try again, or email northstarframeworxsolutions@gmail.com.');
+    } finally { btn.disabled = false; }
+  });
+}
+</script>
+</body>
+</html>
