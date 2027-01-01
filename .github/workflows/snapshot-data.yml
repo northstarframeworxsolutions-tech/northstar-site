@@ -1,29 +1,61 @@
 name: Refresh regional snapshot data
-# Builds the Oklahoma data file from free public sources and commits it to the
-# snapshot-data branch. Nothing reaches the live site until that branch is merged.
+# Checks the free public sources every Monday and builds a fresh Oklahoma data file.
+# On main, changes go to the "data-update" branch for review; the live site only
+# changes when that branch is merged. Optional free keys: BLS_KEY, CENSUS_KEY secrets.
 on:
+  schedule:
+    - cron: "17 14 * * 1"
+  workflow_dispatch:
   push:
     branches: [snapshot-data]
     paths: [tools/build_snapshot_data.py, .github/workflows/snapshot-data.yml]
-  workflow_dispatch:
 permissions:
   contents: write
+concurrency:
+  group: snapshot-data
+  cancel-in-progress: false
 jobs:
   build:
     runs-on: ubuntu-latest
+    timeout-minutes: 30
     steps:
       - uses: actions/checkout@v5
-        with:
-          ref: snapshot-data
       - uses: actions/setup-python@v6
         with:
           python-version: "3.12"
-      - run: python tools/build_snapshot_data.py samples/regional-snapshot/data/oklahoma.json
-      - name: Commit data file
+      - name: Build the data file
+        env:
+          BLS_KEY: ${{ secrets.BLS_KEY }}
+          CENSUS_KEY: ${{ secrets.CENSUS_KEY }}
+        run: python tools/build_snapshot_data.py samples/regional-snapshot/data/oklahoma.json
+      - name: Save changes for review
         run: |
           git config user.name "snapshot-data-bot"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          python - <<'PY' > /tmp/msg.txt
+          import json, subprocess
+          new = json.load(open("samples/regional-snapshot/data/oklahoma.json"))
+          try:
+              old = json.loads(subprocess.check_output(["git", "show", "HEAD:samples/regional-snapshot/data/oklahoma.json"]))
+          except Exception:
+              old = {"sources": {}}
+          print("Refresh Oklahoma regional snapshot data\n")
+          for k, v in new["sources"].items():
+              o = old.get("sources", {}).get(k, {})
+              tag = "NEW" if (o.get("name"), o.get("as_of")) != (v.get("name"), v.get("as_of")) else "same"
+              print(f"- {k}: {v.get('name')} (gathered {v.get('as_of')}) [{tag}]")
+          def latest(d):
+              a = {x["id"]: x for x in d.get("areas", [])}.get("state") or {}
+              return ((a.get("work") or {}).get("latest") or {}).get("month")
+          print(f"- Latest unemployment month: {latest(old)} -> {latest(new)}")
+          for n in new.get("notes", []):
+              print(f"- Note: {n}")
+          PY
           git add samples/regional-snapshot/data/oklahoma.json
-          git diff --cached --quiet && exit 0
-          git commit -m "Refresh Oklahoma regional snapshot data"
-          git push origin HEAD:snapshot-data
+          if git diff --cached --quiet; then echo "No changes"; exit 0; fi
+          git commit -q -F /tmp/msg.txt
+          if [ "${GITHUB_REF_NAME}" = "main" ]; then
+            git push -f origin HEAD:refs/heads/data-update
+          else
+            git push origin HEAD:${GITHUB_REF_NAME}
+          fi

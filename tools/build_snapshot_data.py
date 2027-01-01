@@ -51,7 +51,7 @@ ACS_TABLES = {
     "b01002": {"median_age": ["Estimate!!Median age --!!Total:"]},
     "b19013": {"median_household_income": ["Estimate!!Median household income in the past 12 months (in {y} inflation-adjusted dollars)"]},
     "b17001": {"poverty_total": ["Estimate!!Total:"], "poverty": ["Estimate!!Total:!!Income in the past 12 months below poverty level:"]},
-    "b23025": {"lf_total": ["Estimate!!Total:"], "lf": ["Estimate!!Total:!!In labor force:"]},
+    "b23025": {"lf_total": ["Estimate!!Total:"], "lf": ["Estimate!!Total:!!In labor force:!!Civilian labor force:"]},
     "b08013": {"commute_agg": ["Estimate!!Aggregate travel time to work (in minutes):"]},
     "b08303": {"commute_workers": ["Estimate!!Total:"]},
     "b15003": {"ed_total": ["Estimate!!Total:"],
@@ -460,6 +460,10 @@ def main():
         kept = set()
         for ar in areas:
             o = pa.get(ar["id"]) or {}
+            if ar["name"] == ar["id"] and o.get("name"):
+                ar["name"] = ar["census_name"] = o["name"]
+            if ar["kind"] == "metro" and not ar.get("counties"):
+                ar["counties"] = o.get("counties")
             for sec, src in (("work", "laus"), ("jobs", "qcew"), ("business_apps", "bfs")):
                 if not ar.get(sec) and o.get(sec):
                     ar[sec] = o[sec]; kept.add(src)
@@ -471,11 +475,26 @@ def main():
                 for k in ("pop", "pop_base", "pop_prev"):
                     ar.setdefault("people", {})[k] = o["people"].get(k)
                 kept.add("pep")
+        if len(kept) == len(doc["sources"]):
+            print("::error::Every source failed; data file left as it was.")
+            sys.exit(1)
         for src in kept:
             doc["sources"][src] = prev["sources"].get(src, doc["sources"].get(src))
             log.append(f"{src}: kept figures from the previous run")
     for src in doc["sources"].values():
         src.setdefault("as_of", doc["built"])
+    if prev:
+        same_sources = {k: v.get("name") for k, v in prev.get("sources", {}).items()} == {k: v.get("name") for k, v in doc["sources"].items()}
+        if same_sources and prev.get("areas") == json.loads(json.dumps(areas)):
+            print("::notice::No new figures from any source; data file left as it was.")
+            return
+        # keep the gathered date of sources whose figures did not change
+        for k, v in doc["sources"].items():
+            o = prev.get("sources", {}).get(k)
+            if o and o.get("name") == v.get("name") and k not in kept:
+                sec = {"laus": "work", "qcew": "jobs", "bfs": "business_apps"}.get(k)
+                if sec and all((pa.get(x["id"]) or {}).get(sec) == x.get(sec) for x in json.loads(json.dumps(areas))):
+                    v["as_of"] = o.get("as_of", v["as_of"])
     os.makedirs(os.path.dirname(OUT), exist_ok=True)
     with open(OUT, "w") as f:
         json.dump(doc, f, separators=(",", ":"))
