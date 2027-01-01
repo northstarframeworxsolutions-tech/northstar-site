@@ -23,17 +23,18 @@
 <link rel="stylesheet" href="brand.css">
 <style>
 .list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-bottom:22px}
-.list a{display:block;text-decoration:none;color:var(--navy);background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:18px 20px;transition:transform .2s,border-color .2s}
-.list a:hover{transform:translateY(-3px);border-color:var(--red)}
+.list a{display:block;text-decoration:none;color:var(--ink);background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:18px 20px;transition:transform .2s,border-color .2s}
+.list a:hover{transform:translateY(-3px);border-color:var(--acc)}
 .list h3{font-size:1.5rem}.list p{color:var(--muted);margin:4px 0 8px}
-.list span{font-weight:600;color:var(--red)}
+.list span{font-weight:600;color:var(--acc)}
 .place td:first-child{font-weight:600}
 @media(max-width:700px){.list{grid-template-columns:1fr}}
 @media(prefers-reduced-motion:reduce){.list a{transition:none}}
 </style>
+<script>{const r=document.documentElement;let t;try{t=localStorage.getItem('ns-theme')}catch(e){}if(t!=='light')r.classList.add('night')}</script>
 </head>
 <body>
-<div class="ribbon"><b>SAMPLES</b> · Illustrative work products from Northstar Frameworx Solutions<sup class="tm">™</sup></div>
+<div class="ribbon"><b>SAMPLES</b> · Illustrative work products from Northstar Frameworx Solutions<sup class="tm">™</sup><button class="mode" id="mode" type="button" aria-label="Switch to light mode" title="Light mode"><svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M21 13A9 9 0 1 1 11 3a7 7 0 0 0 10 10z"/></svg><svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg></button></div>
 <nav class="crumbs" aria-label="Breadcrumb"><a href="../">Northstar Frameworx Solutions<sup class="tm">™</sup> home</a></nav>
 <main class="sheet wide">
   <header class="mast">
@@ -61,5 +62,6 @@
     <span>northstarframeworxsolutions.com</span>
   </footer>
 </main>
+<script>{const r=document.documentElement,m=document.getElementById('mode');const s=()=>{const d=r.classList.contains('night');m.setAttribute('aria-label',d?'Switch to light mode':'Switch to dark mode');m.title=d?'Light mode':'Dark mode'};s();m.addEventListener('click',()=>{r.classList.toggle('night');s();try{localStorage.setItem('ns-theme',r.classList.contains('night')?'dark':'light')}catch(e){}})}</script>
 </body>
 </html>
