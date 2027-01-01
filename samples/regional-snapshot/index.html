@@ -214,11 +214,13 @@ function spark(a,s){
   const vals=all.flatMap(k=>[aMap[k],same?null:sMap[k]]).filter(v=>v!=null);
   const lo=Math.max(0,Math.floor(Math.min(...vals)-0.3)),hi=Math.ceil(Math.max(...vals)+0.3);
   const step=hi-lo>6?2:1;
-  const W=640,H=210,L=38,R=12,T=10,B=28,x=i=>L+i*(W-L-R)/(all.length-1),y=v=>T+(hi-v)*(H-T-B)/(hi-lo||1);
+  const cw=($("out").clientWidth||640),W=Math.round(Math.max(290,Math.min(700,(cw>760?cw*0.56:cw)-30))),H=Math.round(Math.max(180,Math.min(220,W*0.34))),L=38,R=12,T=10,B=28,x=i=>L+i*(W-L-R)/(all.length-1),y=v=>T+(hi-v)*(H-T-B)/(hi-lo||1);
   const path=map=>{let d="",pen=false;all.forEach((k,i)=>{const v=map[k];if(v==null){pen=false;return}d+=(pen?"L":"M")+x(i).toFixed(1)+" "+y(v).toFixed(1)+" ";pen=true});return d};
   const missing=all.filter(k=>aMap[k]==null);
   let grid="";for(let v=lo;v<=hi;v+=step)grid+=`<line x1="${L}" x2="${W-R}" y1="${y(v)}" y2="${y(v)}" stroke="#e4dfcf"/><text class="ax" x="${L-6}" y="${y(v)+4}" text-anchor="end">${v}%</text>`;
-  const ticks=all.map((k,i)=>(k.endsWith("-01")&&i>2&&i<all.length-3)||i===0||i===all.length-1?`<text class="ax" x="${x(i)}" y="${H-8}" text-anchor="${i===0?"start":i===all.length-1?"end":"middle"}">${MONTHS[+k.slice(5)-1].slice(0,3)} ${k.slice(0,4)}</text>`:"").join("");
+  const lab=k=>MONTHS[+k.slice(5)-1].slice(0,3)+" "+k.slice(0,4);
+  const endX=x(all.length-1)-62;let lastX=-1e9;
+  const ticks=all.map((k,i)=>{const first=i===0,end=i===all.length-1;if(!(first||end||k.endsWith("-01")))return"";const px=x(i);if(!first&&!end&&(px-lastX<70||px>endX-6))return"";lastX=first?px+30:px;return `<text class="ax" x="${px}" y="${H-8}" text-anchor="${first?"start":end?"end":"middle"}">${lab(k)}</text>`}).join("");
   const last=ta[ta.length-1];
   const desc=`Monthly unemployment rate for ${a.name}, ${monthName(all[0])} to ${monthName(last[0])}, ending at ${last[1]}%.`;
   return `<div class="spark"><svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${esc(desc)}">${grid}${same?"":`<path d="${path(sMap)}" fill="none" stroke="#8a94a6" stroke-width="2" stroke-dasharray="5 4"/>`}<path d="${path(aMap)}" fill="none" stroke="#9b2226" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/><circle cx="${x(all.length-1)}" cy="${y(last[1])}" r="4.5" fill="#9b2226"/>${ticks}</svg>
@@ -270,7 +272,7 @@ function render(){
   document.title=a.name+" Regional Snapshot | Northstar Frameworx Solutions";
   $("out").innerHTML=`<p class="eyebrow">${a.kind==="metro"?"Metro area":a.kind==="state"?"Statewide":"County"}</p><h2 class="place">${esc(a.name)}</h2><p class="place-sub">${a.id===s.id?"Statewide figures":"Compared with "+esc(vsName(s))}</p>`+headline(a,s)+kpis(a,s)+people(a,s)+work(a,s)+jobs(a)+biz(a);
   document.querySelectorAll("#quick button").forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.id===a.id)));
-  const u=new URL(location.href);u.searchParams.set("place",slug(a.name));if(s.id!=="state")u.searchParams.set("vs",slug(s.name));else u.searchParams.delete("vs");history.replaceState(null,"",u);
+  const u=new URL(location.href);u.searchParams.set("place",slug(a.name));if(s.id!=="state")u.searchParams.set("vs",slug(s.name));else u.searchParams.delete("vs");try{history.replaceState(null,"",u)}catch(_){}
 }
 
 function opts(sel){
@@ -297,6 +299,7 @@ fetch("data/oklahoma.json",{cache:"no-cache"}).then(r=>{if(!r.ok)throw new Error
   $("quick").addEventListener("click",e=>{const b=e.target.closest("button");if(b){$("area").value=b.dataset.id;render()}});
   $("area").addEventListener("change",render);$("vs").addEventListener("change",render);
   sources();render();
+  let rt,lw=innerWidth;addEventListener("resize",()=>{if(innerWidth===lw)return;lw=innerWidth;clearTimeout(rt);rt=setTimeout(render,200)});
 }).catch(()=>{$("out").innerHTML='<p class="err">The data did not load. Please refresh the page, or <a href="../../#contact">contact Northstar</a> for a copy.</p>'});
 
 $("print").addEventListener("click",()=>window.print());
