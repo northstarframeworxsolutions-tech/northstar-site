@@ -60,7 +60,7 @@ ACS_TABLES = {
                            "Master's degree", "Professional school degree", "Doctorate degree"],
                "ba_plus": ["Bachelor's degree", "Master's degree", "Professional school degree", "Doctorate degree"]},
     "b28002": {"net_total": ["Estimate!!Total:"], "broadband": ["Estimate!!Total:!!With an Internet subscription:!!Broadband of any type"]},
-    "b27010": {"ins_total": ["Estimate!!Total:"], "uninsured": ["!!No health insurance coverage"]},
+    "b27010": {"ins_total": ["Estimate!!Total:"], "uninsured": ["No health insurance coverage"]},
 }
 
 def acs_year():
@@ -432,10 +432,6 @@ def main():
                       "name": short, "census_name": nm, "people": people.get(g), "work": work.get(g), "jobs": jobs.get(g),
                       "business_apps": apps.get(g) if g.startswith("c") else None,
                       "counties": metro_counties.get(g[1:]) if g.startswith("m") else None})
-    # statewide business applications = sum of counties
-    tot = [a for a in apps.values() if a.get("apps") is not None]
-    if tot and len(tot) == len(apps):
-        areas[0]["business_apps"] = {"apps": sum(a["apps"] for a in tot), "apps_prev": sum(a["apps_prev"] or 0 for a in tot), "apps_2019": sum(a["apps_2019"] or 0 for a in tot)}
     doc = {
         "built": datetime.datetime.now(datetime.timezone.utc).strftime("%Y-%m-%d"),
         "sources": {
@@ -454,6 +450,32 @@ def main():
         "notes": log,
         "areas": areas,
     }
+    # If a source failed this time, keep its figures from the last good run.
+    try:
+        prev = json.load(open(OUT))
+    except Exception:
+        prev = None
+    if prev:
+        pa = {x["id"]: x for x in prev.get("areas", [])}
+        kept = set()
+        for ar in areas:
+            o = pa.get(ar["id"]) or {}
+            for sec, src in (("work", "laus"), ("jobs", "qcew"), ("business_apps", "bfs")):
+                if not ar.get(sec) and o.get(sec):
+                    ar[sec] = o[sec]; kept.add(src)
+            if not (ar.get("people") or {}).get("median_household_income") and (o.get("people") or {}).get("median_household_income"):
+                keep = {k: v for k, v in o["people"].items() if k not in ("pop", "pop_base", "pop_prev")}
+                ar["people"] = {**keep, **{k: v for k, v in (ar.get("people") or {}).items() if v is not None}}
+                kept.add("acs")
+            if not (ar.get("people") or {}).get("pop") and (o.get("people") or {}).get("pop"):
+                for k in ("pop", "pop_base", "pop_prev"):
+                    ar.setdefault("people", {})[k] = o["people"].get(k)
+                kept.add("pep")
+        for src in kept:
+            doc["sources"][src] = prev["sources"].get(src, doc["sources"].get(src))
+            log.append(f"{src}: kept figures from the previous run")
+    for src in doc["sources"].values():
+        src.setdefault("as_of", doc["built"])
     os.makedirs(os.path.dirname(OUT), exist_ok=True)
     with open(OUT, "w") as f:
         json.dump(doc, f, separators=(",", ":"))
