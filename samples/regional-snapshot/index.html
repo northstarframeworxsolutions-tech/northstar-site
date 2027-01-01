@@ -239,7 +239,7 @@ function spark(a,s){
   const desc=`Monthly unemployment rate for ${a.name}, ${monthName(all[0])} to ${monthName(last[0])}, ending at ${last[1]}%.`;
   return `<div class="spark"><svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${esc(desc)}">${grid}${same?"":`<path d="${path(sMap)}" fill="none" stroke="#8a94a6" stroke-width="2" stroke-dasharray="5 4"/>`}<path d="${path(aMap)}" fill="none" stroke="#9b2226" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/><circle cx="${x(all.length-1)}" cy="${y(last[1])}" r="4.5" fill="#9b2226"/>${ticks}</svg>
   <div class="legend"><span><i style="background:#9b2226"></i>${esc(a.name)}</span>${same?"":`<span><i style="background:#8a94a6"></i>${esc(vsName(s))}</span>`}</div></div>
-  ${missing.length?`<p class="note">The Bureau of Labor Statistics has no figure for ${missing.map(monthName).join(", ")}, so the line has a gap there.</p>`:""}`;
+  ${missing.length?`<p class="note">The Bureau of Labor Statistics has no figure for ${missing.map(monthName).join(", ")}.</p>`:""}`;
 }
 
 function work(a,s){
