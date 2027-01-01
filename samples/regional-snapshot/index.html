@@ -3,94 +3,322 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Regional snapshot (sample)</title>
-<meta name="description" content="Regional Snapshot, a sample community and economic development brief from Northstar Frameworx Solutions.">
+<title>Oklahoma Regional Snapshot | Northstar Frameworx Solutions</title>
+<meta name="description" content="Pick any Oklahoma county or metro and get a one-page snapshot of people, work, jobs, pay and business activity from official public data. A working sample from Northstar Frameworx Solutions.">
 <link rel="canonical" href="https://www.northstarframeworxsolutions.com/samples/regional-snapshot/">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Northstar Frameworx Solutions">
-<meta property="og:title" content="Regional snapshot (sample)">
-<meta property="og:description" content="Regional Snapshot, a sample community and economic development brief from Northstar Frameworx Solutions.">
+<meta property="og:title" content="Oklahoma Regional Snapshot">
+<meta property="og:description" content="Pick any Oklahoma county or metro for a one-page snapshot of people, work, jobs, pay and business activity from official public data.">
 <meta property="og:url" content="https://www.northstarframeworxsolutions.com/samples/regional-snapshot/">
 <meta property="og:image" content="https://www.northstarframeworxsolutions.com/og-image.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Northstar Frameworx Solutions logo with the words Build what your community runs on">
 <meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#13233b">
 <link rel="icon" href="../../logo.jpg">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Barlow:wght@400;500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="../brand.css">
 <style>
-.find{font:700 clamp(1.7rem,4vw,2.3rem)/1.08 var(--hd);text-transform:uppercase;margin:0 0 8px}
-.find em{font-style:normal;color:var(--red)}
-.kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:16px 0 22px}
+.sheet::before{content:none}
+.pick{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr) auto;gap:12px;align-items:end;background:var(--navy);color:var(--cream);border-radius:14px;padding:16px 18px;margin:0 0 22px}
+.pick label{display:block;font:600 .78rem var(--bd);letter-spacing:.14em;text-transform:uppercase;color:#f0a3a6;margin:0 0 6px}
+.pick select{width:100%;min-height:48px;font:600 16px var(--bd);padding:0 40px 0 12px;border-radius:10px;border:1.5px solid #3a4d6b;background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='9'%3E%3Cpath d='M1 1l6 6 6-6' fill='none' stroke='%2313233b' stroke-width='2'/%3E%3C/svg%3E") no-repeat right 14px center;color:var(--navy);appearance:none;-webkit-appearance:none;cursor:pointer}
+.pick .acts{display:flex;gap:8px}
+.btn{min-height:48px;padding:0 18px;border-radius:999px;font:600 .95rem var(--bd);border:2px solid var(--red);background:var(--red);color:#fff;cursor:pointer;white-space:nowrap}
+.btn.line{background:none;border-color:#d3d8e0;color:var(--cream)}
+.btn:hover{filter:brightness(1.08)}
+:focus-visible{outline:3px solid #e5747a;outline-offset:2px}
+.quick{display:flex;flex-wrap:wrap;gap:8px;margin:-10px 0 20px}
+.quick button{min-height:40px;padding:0 14px;border-radius:999px;border:1.5px solid var(--line);background:var(--paper);color:var(--navy);font:600 .88rem var(--bd);cursor:pointer}
+.quick button[aria-pressed="true"]{background:var(--red);border-color:var(--red);color:#fff}
+.place{font:700 clamp(1.9rem,5vw,2.7rem)/1 var(--hd);text-transform:uppercase;margin:0}
+.place-sub{color:var(--muted);margin:6px 0 14px;font-size:.95rem}
+.find{font:600 clamp(1.1rem,2.6vw,1.35rem)/1.4 var(--bd);margin:0 0 18px;padding:14px 16px;border-left:5px solid var(--red);background:var(--paper);border-radius:0 10px 10px 0}
+.kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:0 0 26px}
 .kpis div{background:var(--navy);color:var(--cream);border-radius:12px;padding:14px 14px 12px}
-.kpis b{display:block;font:700 2.1rem/1 var(--hd)}
-.kpis span{display:block;font-size:.84rem;color:#d3d8e0;margin-top:4px}
-.kpis small{display:block;font-size:.76rem;color:#e5747a;margin-top:4px}
-.bars{display:grid;gap:12px;margin:10px 0 8px}
-.bar .lab{display:flex;justify-content:space-between;gap:10px;font-weight:600;font-size:.93rem}
+.kpis b{display:block;font:700 clamp(1.6rem,3.6vw,2.1rem)/1 var(--hd)}
+.kpis span{display:block;font-size:.84rem;color:#d3d8e0;margin-top:5px;line-height:1.3}
+.kpis small{display:block;font-size:.78rem;color:#f0a3a6;margin-top:5px;line-height:1.3}
+section.blk{margin:0 0 26px}
+.blk h2{display:flex;align-items:baseline;gap:4px 10px;flex-wrap:wrap}
+.blk h2 .when{font:500 .8rem var(--bd);letter-spacing:.02em;text-transform:none;color:var(--muted)}
+.cmp th:not(:first-child),.cmp td:not(:first-child){text-align:right;white-space:nowrap}
+.cmp td:first-child{font-weight:600}
+.table-wrap{overflow-x:auto;border:1px solid var(--line);border-radius:10px}
+.table-wrap table{margin:0}
+.cmp tbody tr:last-child td{border-bottom:0}
+.spark{background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:14px 14px 8px}
+.spark svg{display:block;width:100%;height:auto}
+.spark .ax{font:500 12px var(--bd);fill:var(--muted)}
+.legend{display:flex;flex-wrap:wrap;gap:14px;font-size:.82rem;color:var(--muted);margin:6px 0 0}
+.legend i{display:inline-block;width:18px;height:3px;border-radius:2px;margin-right:6px;vertical-align:middle}
+.two{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:16px;align-items:start}
+.facts{display:grid;gap:10px}
+.facts .box{padding:12px 14px}
+.facts b{display:block;font:700 1.6rem/1.05 var(--hd)}
+.facts span{font-size:.86rem;color:var(--muted)}
+.bars{display:grid;gap:10px}
+.bar .lab{display:flex;justify-content:space-between;flex-wrap:wrap;gap:2px 10px;font-weight:600;font-size:.92rem}
 .bar .lab span{font-weight:500;color:var(--muted)}
-.track{position:relative;height:22px;background:var(--soft);border:1px solid var(--line);border-radius:6px;margin-top:4px}
-.open{position:absolute;inset:0 auto 0 0;background:rgba(155,34,38,.22);border-radius:5px}
-.grad{position:absolute;inset:4px auto 4px 0;background:var(--navy);border-radius:4px}
-.key{display:flex;flex-wrap:wrap;gap:16px;font-size:.82rem;color:var(--muted);margin:6px 0 20px}
-.key i{display:inline-block;width:14px;height:10px;border-radius:2px;margin-right:6px;vertical-align:0}
-.moves{counter-reset:m;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
-.moves .box{padding:14px 16px}
-.moves h3::before{counter-increment:m;content:counter(m) ". ";color:var(--red)}
-.moves p{font-size:.92rem;margin:0 0 6px}
-.who{font-size:.8rem;font-weight:600;color:var(--red)}
-@media(max-width:700px){.kpis{grid-template-columns:repeat(2,minmax(0,1fr))}.moves{grid-template-columns:1fr}}
+.track{height:14px;background:var(--soft);border:1px solid var(--line);border-radius:6px;margin-top:4px;overflow:hidden}
+.fill{height:100%;background:var(--navy);border-radius:5px}
+.bar.top .fill{background:var(--red)}
+.big{font:700 2rem/1.05 var(--hd);margin:0 0 4px}
+.note{font-size:.84rem;color:var(--muted);margin:8px 0 0}
+.cite{font-size:.8rem;line-height:1.45;color:var(--muted);margin:8px 0 0;padding-top:6px;border-top:1px dashed var(--line)}
+.cite b{font-weight:600;color:var(--navy)}
+.cite a{color:var(--muted)}
+.kpis+.cite{margin:-16px 0 26px}
+.cta{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:16px;align-items:center}
+.cta h3{color:#fff}
+.cta a.btn{display:inline-flex;align-items:center;justify-content:center;text-decoration:none}
+.src{font-size:.84rem;color:var(--muted);margin:0;padding-left:18px}
+.src li{margin-bottom:5px}
+.loading{padding:40px 0;text-align:center;color:var(--muted)}
+.err{padding:16px;border:1.5px solid var(--red);border-radius:10px;background:#fff;color:var(--red)}
+.ribbon.live{background:var(--navy)}
+.ribbon.live b{color:#f0a3a6}
+.print-only{display:none}
+@media(max-width:860px){.pick{grid-template-columns:1fr 1fr}.pick .acts{grid-column:1/-1}.pick .acts .btn{flex:1}.two{grid-template-columns:1fr}.kpis{grid-template-columns:repeat(2,minmax(0,1fr))}.cta{grid-template-columns:1fr}}
+@media(max-width:520px){.pick{grid-template-columns:1fr;padding:14px}.cmp{font-size:.86rem}.cmp th,.cmp td{padding:7px 8px}.cmp td:not(:first-child){white-space:normal}.kpis div{padding:12px}.quick{flex-wrap:nowrap;overflow-x:auto;padding-bottom:4px}.quick button{flex:none}}
+@media print{
+  .pick,.quick,.cta,.ribbon,.crumbs{display:none!important}
+  .print-only{display:block}
+  body{font-size:11.5px;background:#fff}
+  .sheet{padding:0;max-width:none;background:#fff}
+  .mast{padding-bottom:10px;margin-bottom:14px}
+  .mast img{width:64px;height:64px}
+  .mast .sub{display:none}
+  .kpis div,.navy,.fill,.bar.top .fill,th{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  .kpis{grid-template-columns:repeat(4,1fr)}
+  .two{grid-template-columns:1.3fr 1fr}
+  section.blk{margin-bottom:12px;break-inside:avoid}
+  a{color:var(--navy);text-decoration:none}
+}
 </style>
 </head>
 <body>
-<div class="ribbon"><b>SAMPLE</b> · Illustrative work product from Northstar Frameworx Solutions<sup class="tm">™</sup> · Place and figures are fictional</div>
+<div class="ribbon live"><b>WORKING SAMPLE</b> · Official public data for every Oklahoma county · Northstar Frameworx Solutions<sup class="tm">™</sup></div>
 <nav class="crumbs" aria-label="Breadcrumb"><a href="../../">Northstar Frameworx Solutions<sup class="tm">™</sup> home</a><a href="../">All work samples</a></nav>
 
-<article class="sheet">
+<article class="sheet wide">
   <header class="mast">
     <img src="../../logo.jpg" alt="Northstar Frameworx Solutions logo" width="560" height="560">
     <p class="co">Northstar Frameworx Solutions<sup class="tm">™</sup> · Community and Economic Development</p>
-    <h1>Regional Snapshot</h1>
-    <p class="sub">Sample City/County. Prepared for a local chamber of commerce or economic development organization. Fictional client.</p>
-    <span class="pill">Sample brief · illustrative figures</span>
+    <h1>Oklahoma Regional Snapshot</h1>
+    <p class="sub">Pick any county or metro for a one-page look at its people, jobs, pay and business activity. Built for chambers of commerce and economic development organizations, and for the cities, counties, schools and nonprofits they work with.</p>
   </header>
 
-  <p class="find">The city/county is growing, but local programs fill only about <em>half</em> of the openings in its five most in-demand jobs.</p>
-  <p>New businesses and wages are up. The gap is widest in the skilled trades. Electricians and HVAC technicians have more than twice as many openings each year as local graduates.</p>
+  <form class="pick" id="pick" onsubmit="return false">
+    <div>
+      <label for="area">County or metro</label>
+      <select id="area" disabled><option>Loading places…</option></select>
+    </div>
+    <div>
+      <label for="vs">Compare with</label>
+      <select id="vs" disabled><option>Oklahoma (statewide)</option></select>
+    </div>
+    <div class="acts">
+      <button type="button" class="btn" id="print">Print or save PDF</button>
+      <button type="button" class="btn line" id="share">Copy link</button>
+    </div>
+  </form>
+  <div class="quick" id="quick" aria-label="Popular places"></div>
 
-  <div class="kpis" id="kpis"></div>
+  <div id="out" aria-live="polite"><p class="loading">Loading the latest public data…</p></div>
 
-  <h2>Openings vs. local graduates, per year</h2>
-  <div class="bars" id="bars"></div>
-  <div class="key"><span><i style="background:rgba(155,34,38,.35)"></i>Annual openings</span><span><i style="background:var(--navy)"></i>Local program graduates</span></div>
+  <section class="blk cta box navy">
+    <div>
+      <p class="eyebrow">Go deeper</p>
+      <h3>Want the full brief for your region?</h3>
+      <p>Northstar adds what public data can't show: openings compared with local program graduates, conversations with employers and schools, and a 12-month plan your partners can act on.</p>
+    </div>
+    <a class="btn" href="../../#contact">Start a conversation</a>
+  </section>
 
-  <h2>Three moves for the next 12 months</h2>
-  <div class="moves">
-    <div class="box"><h3>Grow trades seats</h3><p>Add an evening electrical cohort with the technical center, paid for in part by employers.</p><span class="who">Chamber or economic development organization, technical center, employers</span></div>
-    <div class="box"><h3>Keep local grads</h3><p>Pair every nursing student with a local employer mentor in the final semester.</p><span class="who">Hospitals, colleges</span></div>
-    <div class="box navy"><h3 style="color:#fff">Track it together</h3><p>A shared quarterly dashboard of openings, enrollments and placements for all partners.</p><span class="who" style="color:#e5747a">All partners, led by the chamber or economic development organization</span></div>
-  </div>
-
-  <p class="disclaim" style="margin-top:18px">A live snapshot uses public data such as the U.S. Bureau of Labor Statistics (Local Area Unemployment Statistics; Occupational Employment and Wage Statistics), the Census Bureau's American Community Survey, state program completion records and local job postings. Every figure on this sample is illustrative.</p>
+  <section class="blk">
+    <h2>Sources and dates</h2>
+    <ol class="src" id="sources"></ol>
+    <p class="note" id="built"></p>
+  </section>
 
   <footer class="foot">
     <span><b>Northstar Frameworx Solutions<sup class="tm">™</sup></b> · Person-centered, data-informed, tech-enabled solutions</span>
     <span>northstarframeworxsolutions.com</span>
-    <span class="disclaim">Sample work product. Place, client and figures are fictional.</span>
+    <span class="disclaim">Figures come straight from the public sources listed. Survey figures are estimates with margins of error, which are wider for small counties.</span>
   </footer>
 </article>
 
 <script>
-{
-const K=[["412,000","People in the labor force","Up 1.8% from last year"],["3.4%","Unemployment rate","State average 3.6%"],["1,240","New business filings","Up 9% from last year"],["$22.40","Median hourly wage","Up 4.1% from last year"]];
-const B=[["Registered nurses",1150,640],["Truck drivers (heavy)",920,520],["Electricians",480,210],["Software developers",360,290],["HVAC technicians",300,110]];
-const max=Math.max(...B.map(b=>b[1]));
-document.getElementById("kpis").innerHTML=K.map(k=>`<div><b>${k[0]}</b><span>${k[1]}</span><small>${k[2]}</small></div>`).join("");
-document.getElementById("bars").innerHTML=B.map(([n,o,g])=>`<div class="bar"><div class="lab">${n}<span>${g.toLocaleString()} of ${o.toLocaleString()} filled locally (${Math.round(g/o*100)}%)</span></div><div class="track" role="img" aria-label="${n}: ${o} openings, ${g} local graduates"><div class="open" style="width:${o/max*100}%"></div><div class="grad" style="width:${g/max*100}%"></div></div></div>`).join("");
+(function(){
+"use strict";
+const $=id=>document.getElementById(id);
+const fmt=n=>n==null?"n/a":Math.round(n).toLocaleString("en-US");
+const money=n=>n==null?"n/a":"$"+Math.round(n).toLocaleString("en-US");
+const pct=n=>n==null?"n/a":(+n).toFixed(1)+"%";
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const MONTHS=["January","February","March","April","May","June","July","August","September","October","November","December"];
+const monthName=ym=>{const[y,m]=ym.split("-");return MONTHS[+m-1]+" "+y};
+const approx=n=>{if(n==null)return"n/a";const p=Math.pow(10,Math.max(0,String(Math.round(n)).length-3));return(Math.round(n/p)*p).toLocaleString("en-US")};
+const slug=s=>s.toLowerCase().replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"");
+let D,A={},BY_SLUG={};
+
+const SRC={
+  pep:()=>["U.S. Census Bureau, Population Estimates, July 1, "+D.sources.pep.year,"https://www.census.gov/programs-surveys/popest.html"],
+  acs:()=>["U.S. Census Bureau, American Community Survey 5-year estimates, "+D.sources.acs.years,"https://www.census.gov/programs-surveys/acs"],
+  laus:w=>["U.S. Bureau of Labor Statistics and Oklahoma Employment Security Commission, Local Area Unemployment Statistics"+(w?", "+monthName(w.month)+(w.preliminary?" (preliminary)":""):""),"https://www.bls.gov/lau/"],
+  qcew:y=>["U.S. Bureau of Labor Statistics and Oklahoma Employment Security Commission, Quarterly Census of Employment and Wages, "+y+" yearly average","https://www.bls.gov/cew/"],
+  bfs:()=>["U.S. Census Bureau, Business Formation Statistics, "+D.sources.bfs.year,"https://www.census.gov/econ/bfs/"]};
+function cite(list){
+  const items=list.filter(Boolean).map(([what,[name,url]])=>`${what?`<b>${esc(what)}:</b> `:""}${esc(name)} (<a href="${esc(url)}" rel="noopener">${esc(url.replace(/^https:\/\/(www\.)?/,"").replace(/\/$/,""))}</a>)`);
+  return items.length?`<p class="cite">${items.length>1?"Sources":"Source"}: ${items.join(items.length>1?" · ":"")}</p>`:"";
 }
+function vsName(s){return s.id==="state"?"Oklahoma":s.name}
+
+function kpis(a,s){
+  const p=a.people||{},w=(a.work||{}).latest||{},j=a.jobs||{},pr=j.private||{};
+  const sp=s.people||{},sw=(s.work||{}).latest||{},sj=(s.jobs||{}).private||{},same=a.id===s.id;
+  const pch=p.pop&&p.pop_base?(p.pop-p.pop_base)/p.pop_base*100:null;
+  const t=[
+    [fmt(p.pop),"People, July "+D.sources.pep.year,pch==null?"":(pch>=0?"Up ":"Down ")+Math.abs(pch).toFixed(1)+"% since April 2020"],
+    [pct(w.rate),"Unemployment rate, "+(w.month?monthName(w.month):""),same?"A year earlier: "+pct(w.rate_year_ago):vsName(s)+": "+pct(sw.rate)],
+    [money(p.median_household_income),"Median household income",same?"":vsName(s)+": "+money(sp.median_household_income)],
+    [money(pr.avg_pay),"Average yearly pay, private jobs, "+j.year,same||sj.avg_pay==null?"":vsName(s)+": "+money(sj.avg_pay)]];
+  return `<div class="kpis">${t.map(k=>`<div><b>${k[0]}</b><span>${esc(k[1])}</span>${k[2]?`<small>${esc(k[2])}</small>`:""}</div>`).join("")}</div>`+cite([["People",SRC.pep()],["Unemployment rate",SRC.laus(w.month?w:null)],["Household income",SRC.acs()],["Pay",SRC.qcew(j.year)]]);
+}
+
+function headline(a,s){
+  const p=a.people||{},w=(a.work||{}).latest||{},sw=(s.work||{}).latest||{};
+  const bits=[];
+  if(p.pop&&p.pop_base){const c=(p.pop-p.pop_base)/p.pop_base*100;bits.push(`${a.name} ${Math.abs(c)<0.5?"has held steady at":c>0?"has grown to":"has declined to"} about ${approx(p.pop)} people since 2020`)}
+  if(w.rate!=null&&a.id!==s.id&&sw.rate!=null){const d=w.rate-sw.rate;bits.push(`its unemployment rate of ${pct(w.rate)} is ${Math.abs(d)<0.15?"in line with":d<0?"below":"above"} ${s.id==="state"?"the state's":s.name+"'s"} ${pct(sw.rate)}`)}
+  else if(w.rate!=null&&w.rate_year_ago!=null){const d=w.rate-w.rate_year_ago;bits.push(`its unemployment rate is ${pct(w.rate)}, ${Math.abs(d)<0.05?"the same as":d<0?"down from":"up from"} ${pct(w.rate_year_ago)} a year earlier`)}
+  if(!bits.length)return"";
+  let t=bits.join(", and ")+".";
+  const top=((a.jobs||{}).sectors||[]).find(x=>x.jobs!=null);
+  if(top)t+=` ${top.name} has the most private jobs, at ${fmt(top.jobs)}.`;
+  return `<p class="find">${esc(t.charAt(0).toUpperCase()+t.slice(1))}</p>`;
+}
+
+function people(a,s){
+  const p=a.people||{},q=s.people||{},same=a.id===s.id,one=v=>v==null?"n/a":(+v).toFixed(1);
+  const r=[["Median age",p.median_age,q.median_age,one],
+    ["Median household income",p.median_household_income,q.median_household_income,money],
+    ["Adults 25 and older with a high school diploma or more",p.hs_plus_pct,q.hs_plus_pct,pct],
+    ["Adults 25 and older with a bachelor's degree or more",p.ba_plus_pct,q.ba_plus_pct,pct],
+    ["People 16 and older in the civilian labor force",p.lfpr_pct,q.lfpr_pct,pct],
+    ["People below the poverty line",p.poverty_pct,q.poverty_pct,pct],
+    ["Households with broadband internet",p.broadband_pct,q.broadband_pct,pct],
+    ["People without health insurance",p.uninsured_pct,q.uninsured_pct,pct],
+    ["Average commute to work, in minutes",p.commute_min,q.commute_min,one]].filter(x=>x[1]!=null);
+  if(!r.length)return"";
+  return `<section class="blk"><h2>People <span class="when">American Community Survey, ${D.sources.acs.years}</span></h2>
+  <div class="table-wrap"><table class="cmp"><thead><tr><th scope="col">Measure</th><th scope="col">${esc(a.name)}</th>${same?"":`<th scope="col">${esc(vsName(s))}</th>`}</tr></thead><tbody>${r.map(x=>`<tr><td>${x[0]}</td><td>${x[3](x[1])}</td>${same?"":`<td>${x[3](x[2])}</td>`}</tr>`).join("")}</tbody></table></div>${cite([["",SRC.acs()]])}</section>`;
+}
+
+function spark(a,s){
+  const ta=(a.work||{}).trend||[],ts=(s.work||{}).trend||[],same=a.id===s.id;
+  if(ta.length<3)return"";
+  const all=[];{let[y,m]=ta[0][0].split("-").map(Number);const[ey,em]=ta[ta.length-1][0].split("-").map(Number);while(y<ey||(y===ey&&m<=em)){all.push(y+"-"+String(m).padStart(2,"0"));if(++m>12){m=1;y++}}}
+  const aMap=Object.fromEntries(ta),sMap=Object.fromEntries(ts);
+  const vals=all.flatMap(k=>[aMap[k],same?null:sMap[k]]).filter(v=>v!=null);
+  const lo=Math.max(0,Math.floor(Math.min(...vals)-0.3)),hi=Math.ceil(Math.max(...vals)+0.3);
+  const step=hi-lo>6?2:1;
+  const cw=($("out").clientWidth||640),W=Math.round(Math.max(290,Math.min(700,(cw>760?cw*0.56:cw)-30))),H=Math.round(Math.max(180,Math.min(220,W*0.34))),L=38,R=12,T=10,B=28,x=i=>L+i*(W-L-R)/(all.length-1),y=v=>T+(hi-v)*(H-T-B)/(hi-lo||1);
+  const path=map=>{let d="",pen=false;all.forEach((k,i)=>{const v=map[k];if(v==null){pen=false;return}d+=(pen?"L":"M")+x(i).toFixed(1)+" "+y(v).toFixed(1)+" ";pen=true});return d};
+  const missing=all.filter(k=>aMap[k]==null);
+  let grid="";for(let v=lo;v<=hi;v+=step)grid+=`<line x1="${L}" x2="${W-R}" y1="${y(v)}" y2="${y(v)}" stroke="#e4dfcf"/><text class="ax" x="${L-6}" y="${y(v)+4}" text-anchor="end">${v}%</text>`;
+  const lab=k=>MONTHS[+k.slice(5)-1].slice(0,3)+" "+k.slice(0,4);
+  const endX=x(all.length-1)-62;let lastX=-1e9;
+  const ticks=all.map((k,i)=>{const first=i===0,end=i===all.length-1;if(!(first||end||k.endsWith("-01")))return"";const px=x(i);if(!first&&!end&&(px-lastX<70||px>endX-6))return"";lastX=first?px+30:px;return `<text class="ax" x="${px}" y="${H-8}" text-anchor="${first?"start":end?"end":"middle"}">${lab(k)}</text>`}).join("");
+  const last=ta[ta.length-1];
+  const desc=`Monthly unemployment rate for ${a.name}, ${monthName(all[0])} to ${monthName(last[0])}, ending at ${last[1]}%.`;
+  return `<div class="spark"><svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${esc(desc)}">${grid}${same?"":`<path d="${path(sMap)}" fill="none" stroke="#8a94a6" stroke-width="2" stroke-dasharray="5 4"/>`}<path d="${path(aMap)}" fill="none" stroke="#9b2226" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/><circle cx="${x(all.length-1)}" cy="${y(last[1])}" r="4.5" fill="#9b2226"/>${ticks}</svg>
+  <div class="legend"><span><i style="background:#9b2226"></i>${esc(a.name)}</span>${same?"":`<span><i style="background:#8a94a6"></i>${esc(vsName(s))}</span>`}</div></div>
+  ${missing.length?`<p class="note">The Bureau of Labor Statistics has no figure for ${missing.map(monthName).join(", ")}.</p>`:""}`;
+}
+
+function work(a,s){
+  const w=(a.work||{}).latest;if(!w)return"";
+  const lfc=w.labor_force_year_ago?w.labor_force-w.labor_force_year_ago:null;
+  const chg=lfc==null?"":lfc===0?", the same as a year earlier":`, ${lfc>0?"up":"down"} ${fmt(Math.abs(lfc))} from a year earlier`;
+  return `<section class="blk"><h2>Work <span class="when">Local Area Unemployment Statistics, through ${monthName(w.month)}${w.preliminary?" (preliminary)":""}</span></h2>
+  <div class="two"><div>${spark(a,s)}</div><div class="facts">
+   <div class="box"><b>${fmt(w.labor_force)}</b><span>People working or looking for work in ${monthName(w.month)}${chg}</span></div>
+   <div class="box"><b>${fmt(w.employed)}</b><span>People working</span></div>
+   <div class="box"><b>${fmt(w.unemployed)}</b><span>People looking for work</span></div>
+  </div></div>
+  <p class="note">These monthly figures are not adjusted for seasons, so compare a month with the same month a year earlier. Figures count where people live, not where they work.</p>${cite([["",SRC.laus(w)]])}</section>`;
+}
+
+function jobs(a){
+  const j=a.jobs;if(!j)return"";const pr=j.private||{},all=j.all||{};
+  const sec=(j.sectors||[]).filter(x=>x.jobs!=null).slice(0,8);
+  const max=Math.max(1,...sec.map(x=>x.jobs));
+  return `<section class="blk"><h2>Jobs and pay <span class="when">Quarterly Census of Employment and Wages, ${j.year} yearly average</span></h2>
+  <div class="two"><div><p class="note" style="margin:0 0 10px">Largest private industries by number of jobs</p><div class="bars">${sec.map((x,i)=>`<div class="bar${i===0?" top":""}"><div class="lab">${esc(x.name)}<span>${fmt(x.jobs)} jobs · ${money(x.avg_pay)} average pay</span></div><div class="track" role="img" aria-label="${esc(x.name)}: ${fmt(x.jobs)} jobs, average pay ${money(x.avg_pay)}"><div class="fill" style="width:${(x.jobs/max*100).toFixed(1)}%"></div></div></div>`).join("")||"<p>Industry detail is not published for this place.</p>"}</div>
+  ${j.hidden_sectors?`<p class="note">${j.hidden_sectors} more ${j.hidden_sectors===1?"industry is":"industries are"} not shown because the agencies hold back figures that could identify a single employer.</p>`:""}</div>
+  <div class="facts">
+   ${pr.jobs!=null?`<div class="box"><b>${fmt(pr.jobs)}</b><span>Private jobs${pr.jobs_chg_pct!=null?`, ${pr.jobs_chg_pct===0?"no change":(pr.jobs_chg_pct>0?"up ":"down ")+Math.abs(pr.jobs_chg_pct).toFixed(1)+"%"} from ${j.year-1}`:""}</span></div>`:""}
+   ${all.jobs!=null?`<div class="box"><b>${fmt(all.jobs)}</b><span>All jobs, including government</span></div>`:""}
+   ${pr.avg_pay!=null?`<div class="box"><b>${money(pr.avg_pay)}</b><span>Average yearly pay in private jobs</span></div>`:""}
+  </div></div>
+  <p class="note">These figures count jobs where people work, not where they live.${j.summed_from_counties?` Metro figures add up its ${(a.counties||[]).length} counties.`:""}</p>${cite([["",SRC.qcew(j.year)]])}</section>`;
+}
+
+function biz(a){
+  const pr=((a.jobs||{}).private)||{},b=a.business_apps,by=D.sources.bfs.year;
+  if(pr.estabs==null&&!(b&&b.apps!=null))return"";
+  return `<section class="blk"><h2>Businesses</h2>
+  <div class="grid3">
+   ${pr.estabs!=null?`<div class="box"><p class="eyebrow">Private business locations, ${a.jobs.year}</p><p class="big">${fmt(pr.estabs)}</p><p class="note" style="margin:0">${pr.estabs_chg!=null?(pr.estabs_chg===0?"No change":(pr.estabs_chg>0?"Up ":"Down ")+fmt(Math.abs(pr.estabs_chg)))+" from "+(a.jobs.year-1)+". ":""}Places with at least one paid employee.</p></div>`:""}
+   ${b&&b.apps!=null?`<div class="box"><p class="eyebrow">New business applications, ${by}</p><p class="big">${fmt(b.apps)}</p><p class="note" style="margin:0">${b.apps_prev!=null?`${fmt(b.apps_prev)} in ${by-1}`:""}${b.apps_2019!=null?` and ${fmt(b.apps_2019)} in 2019`:""}.</p></div>`:""}
+   ${a.counties?`<div class="box"><p class="eyebrow">Counties in this metro</p><p style="margin:0">${a.counties.map(esc).join(", ")}</p></div>`:""}
+  </div>${b&&b.apps!=null?`<p class="note">New business applications are requests for a federal employer ID number. Many of these businesses never hire, so read them as a sign of interest in starting a business.</p>`:""}${cite([pr.estabs!=null?["Business locations",SRC.qcew(a.jobs.year)]:null,b&&b.apps!=null?["New business applications",SRC.bfs()]:null,a.counties?["Counties in the metro",SRC.pep()]:null])}</section>`;
+}
+
+function render(){
+  const a=A[$("area").value],s=A[$("vs").value];if(!a||!s)return;
+  document.title=a.name+" Regional Snapshot | Northstar Frameworx Solutions";
+  $("out").innerHTML=`<p class="eyebrow">${a.kind==="metro"?"Metro area":a.kind==="state"?"Statewide":"County"}</p><h2 class="place">${esc(a.name)}</h2><p class="place-sub">${a.id===s.id?"Statewide figures":"Compared with "+esc(vsName(s))}</p>`+headline(a,s)+kpis(a,s)+people(a,s)+work(a,s)+jobs(a)+biz(a);
+  document.querySelectorAll("#quick button").forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.id===a.id)));
+  const u=new URL(location.href);u.searchParams.set("place",slug(a.name));if(s.id!=="state")u.searchParams.set("vs",slug(s.name));else u.searchParams.delete("vs");try{history.replaceState(null,"",u)}catch(_){}
+}
+
+function opts(sel){
+  const g=(label,list)=>`<optgroup label="${label}">${list.map(x=>`<option value="${x.id}">${esc(x.name)}</option>`).join("")}</optgroup>`;
+  const L=D.areas;
+  sel.innerHTML=g("Statewide",L.filter(x=>x.kind==="state"))+g("Metro areas",L.filter(x=>x.kind==="metro"))+g("Counties A to Z",L.filter(x=>x.kind==="county").sort((p,q)=>p.name.localeCompare(q.name)));
+  sel.disabled=false;
+}
+
+function sources(){
+  const S=D.sources,L=[S.pep,S.acs,S.laus,S.qcew,S.bfs].filter(x=>x&&x.name&&!/None/.test(x.name));
+  $("sources").innerHTML=L.map(x=>`<li>${esc(x.name)}. <a href="${esc(x.url)}" rel="noopener">${esc(x.url.replace(/^https:\/\/(www\.)?/,"").replace(/\/$/,""))}</a></li>`).join("");
+  const d=new Date(D.built+"T12:00:00");
+  $("built").textContent="Data gathered "+MONTHS[d.getMonth()]+" "+d.getDate()+", "+d.getFullYear()+". Each agency publishes new figures on its own schedule, and Northstar updates this page as they come out.";
+}
+
+fetch("data/oklahoma.json",{cache:"no-cache"}).then(r=>{if(!r.ok)throw new Error(r.status);return r.json()}).then(d=>{
+  D=d;d.areas.forEach(x=>{A[x.id]=x;BY_SLUG[slug(x.name)]=x.id});
+  opts($("area"));opts($("vs"));
+  const q=new URLSearchParams(location.search);
+  $("area").value=BY_SLUG[q.get("place")]||"c143";$("vs").value=BY_SLUG[q.get("vs")]||"state";
+  const quick=["m46140","m36420","c143","c109","c027","c031"].filter(id=>A[id]);
+  $("quick").innerHTML=quick.map(id=>`<button type="button" data-id="${id}" aria-pressed="false">${esc(A[id].name)}</button>`).join("");
+  $("quick").addEventListener("click",e=>{const b=e.target.closest("button");if(b){$("area").value=b.dataset.id;render()}});
+  $("area").addEventListener("change",render);$("vs").addEventListener("change",render);
+  sources();render();
+  let rt,lw=innerWidth;addEventListener("resize",()=>{if(innerWidth===lw)return;lw=innerWidth;clearTimeout(rt);rt=setTimeout(render,200)});
+}).catch(()=>{$("out").innerHTML='<p class="err">The data did not load. Please refresh the page, or <a href="../../#contact">contact Northstar</a> for a copy.</p>'});
+
+$("print").addEventListener("click",()=>window.print());
+$("share").addEventListener("click",async e=>{const b=e.currentTarget;try{await navigator.clipboard.writeText(location.href);b.textContent="Link copied"}catch(_){b.textContent="Copy the address bar"}setTimeout(()=>{b.textContent="Copy link"},2200)});
+})();
 </script>
 </body>
 </html>
