@@ -67,10 +67,14 @@ def acs_year():
     this = datetime.date.today().year
     for y in range(this - 1, this - 5, -1):
         try:
-            get(f"https://api.census.gov/data/{y}/acs/acs5/groups/B01003.json", tries=1)
-            urllib.request.urlopen(urllib.request.Request(SF.format(y=y, t="b01003"), method="HEAD", headers=UA), timeout=60)
+            req = urllib.request.Request(SF.format(y=y, t="b01003"), headers=dict(UA, Range="bytes=0-200"))
+            with urllib.request.urlopen(req, timeout=60) as r:
+                if not r.read(50).startswith(b"GEO_ID"):
+                    raise RuntimeError("not a summary file")
+            get(f"https://api.census.gov/data/{y}/acs/acs5/groups/B01003.json", tries=2)
             return y
-        except Exception:
+        except Exception as e:
+            log.append(f"ACS {y} not used: {e}")
             continue
     raise RuntimeError("No ACS 5-year summary file found")
 
@@ -84,8 +88,9 @@ def acs_columns(y, t, want):
             for code, d in meta.items():
                 if not code.endswith("E") or code.endswith("_E"):
                     continue
-                lab = d.get("label", "").replace("\u2019", "'")
-                ok = lab == e if e.startswith("Estimate!!") else lab.endswith("!!" + e)
+                lab = d.get("label", "").replace("\u2019", "'").replace(":", "")
+                e2 = e.replace(":", "")
+                ok = lab == e2 if e2.startswith("Estimate!!") else lab.endswith("!!" + e2)
                 if ok:
                     picked.append(code)
         if not picked:
@@ -198,17 +203,16 @@ def bfs():
     hi = next(i for i, r in enumerate(rows) if any(str(v).strip().upper() in ("STATE", "ST") for v in r.values()) and any("BA" in str(v).upper() for v in r.values()))
     head = {k: str(v).strip() for k, v in rows[hi].items()}
     inv = {v.upper(): k for k, v in head.items()}
-    fips_col = inv.get("FIPS") or inv.get("COUNTY FIPS") or inv.get("FIPSCODE")
-    st_col = inv.get("STATE") or inv.get("ST")
+    sf_col, cf_col = inv.get("STATE_FIPS"), inv.get("COUNTY_FIPS")
     years = sorted(int(v[2:]) for v in head.values() if v.upper().startswith("BA") and v[2:].isdigit())
     if not years:
         raise RuntimeError("BFS: no BAyyyy columns in " + ", ".join(head.values())[:300])
     y = years[-1]
     out = {}
     for r in rows[hi + 1:]:
-        fips = str(r.get(fips_col, "")).split(".")[0].zfill(5) if fips_col else ""
-        st = str(r.get(st_col, "")).strip()
-        if not (fips.startswith(STATE) or st in ("OK", "Oklahoma", STATE)):
+        try:
+            fips = "%02d%03d" % (int(float(r.get(sf_col))), int(float(r.get(cf_col))))
+        except (TypeError, ValueError):
             continue
         if not fips.startswith(STATE):
             continue
@@ -331,7 +335,7 @@ def qcew(gids, y):
         sect = [r for r in rows if r["own_code"] == "5" and r["industry_code"] in SECTORS]
         def rec(r):
             hidden = r.get("disclosure_code", "").strip() == "N"
-            return {"estabs": num(r["annual_avg_estabs"]), "jobs": None if hidden else num(r["annual_avg_emplvl"]),
+            return {"wages": None if hidden else num(r["total_annual_wages"]), "estabs": num(r["annual_avg_estabs"]), "jobs": None if hidden else num(r["annual_avg_emplvl"]),
                     "avg_pay": None if hidden else num(r["avg_annual_pay"]),
                     "jobs_chg_pct": None if hidden else num(r.get("oty_annual_avg_emplvl_pct_chg")),
                     "estabs_chg": num(r.get("oty_annual_avg_estabs_chg"))}
@@ -348,6 +352,9 @@ def qcew(gids, y):
         secs.sort(key=lambda s: (s["jobs"] is None, -(s["jobs"] or 0)))
         d["sectors"] = secs
         d["hidden_sectors"] = sum(1 for s in secs if s["jobs"] is None)
+        if not tot:
+            combos = sorted({(r["own_code"], r["agglvl_code"]) for r in rows})
+            log.append(f"QCEW {g}: no private total; rows {combos[:12]}")
         out[g] = d
         time.sleep(0.3)
     return out
@@ -360,6 +367,33 @@ def step(label, fn, *a):
         log.append(msg)
         print("::error::" + msg.replace("\n", " ")[:900], flush=True)
         return None
+
+def metro_from_counties(jobs, members, names):
+    """Sum county QCEW figures into a metro when the metro file has no private detail."""
+    inv = {v: k for k, v in names.items()}
+    ids = [inv.get(n) for n in members]
+    if not ids or None in ids or any(i not in jobs or "private" not in jobs[i] for i in ids):
+        return None
+    def add(recs):
+        if any(r is None or r.get("jobs") is None or r.get("wages") is None for r in recs):
+            return None
+        j = sum(r["jobs"] for r in recs); w = sum(r["wages"] for r in recs)
+        return {"estabs": sum(r["estabs"] or 0 for r in recs), "jobs": j, "wages": w, "avg_pay": round(w / j) if j else None,
+                "jobs_chg_pct": None, "estabs_chg": None}
+    priv = add([jobs[i]["private"] for i in ids])
+    secs = []
+    for code, name in SECTORS.items():
+        recs = [next((s for s in jobs[i]["sectors"] if s["code"] == code), None) for i in ids]
+        present = [r for r in recs if r is not None]
+        if not present:
+            continue
+        x = add(present) if len(present) == len(recs) or all(r is not None for r in recs) else add(present)
+        if x is None or any(r is None for r in recs) and False:
+            x = {"estabs": sum(r["estabs"] or 0 for r in present), "jobs": None, "avg_pay": None}
+        x.update(code=code, name=name)
+        secs.append(x)
+    secs.sort(key=lambda s: (s["jobs"] is None, -(s["jobs"] or 0)))
+    return {"private": priv, "sectors": secs, "hidden_sectors": sum(1 for s in secs if s["jobs"] is None), "summed_from_counties": True}
 
 def main():
     pv = step("Population estimates", pep)
@@ -379,6 +413,12 @@ def main():
     work = step("BLS LAUS", laus, gids) or {}
     qy = step("QCEW year", qcew_year)
     jobs = (step("QCEW data", qcew, gids, qy) if qy else None) or {}
+    for m in METROS:
+        g = "m" + m
+        if g in jobs and not jobs[g].get("private") and metro_counties.get(m):
+            extra = step("QCEW metro sum " + m, metro_from_counties, jobs, metro_counties[m], cnames)
+            if extra:
+                jobs[g].update(extra)
     areas = []
     for g in gids:
         if g.startswith("m"):
