@@ -41,80 +41,180 @@ def num(v):
         return None
     return int(f) if f.is_integer() else f
 
-# ---------------- ACS 5-year profile ----------------
-WANT = {  # key: (table prefix, label ends with)
-    "population": ("DP05", "Estimate!!SEX AND AGE!!Total population"),
-    "median_age": ("DP05", "Estimate!!SEX AND AGE!!Total population!!Median age (years)"),
-    "median_household_income": ("DP03", "!!Total households!!Median household income (dollars)"),
-    "poverty_pct": ("DP03", "Percent!!PERCENTAGE OF FAMILIES AND PEOPLE WHOSE INCOME IN THE PAST 12 MONTHS IS BELOW THE POVERTY LEVEL!!All people"),
-    "lfpr_pct": ("DP03", "Percent!!EMPLOYMENT STATUS!!Population 16 years and over!!In labor force"),
-    "commute_min": ("DP03", "Estimate!!COMMUTING TO WORK!!Workers 16 years and over!!Mean travel time to work (minutes)"),
-    "uninsured_pct": ("DP03", "!!Civilian noninstitutionalized population!!No health insurance coverage"),
-    "hs_plus_pct": ("DP02", "Percent!!EDUCATIONAL ATTAINMENT!!Population 25 years and over!!High school graduate or higher"),
-    "ba_plus_pct": ("DP02", "Percent!!EDUCATIONAL ATTAINMENT!!Population 25 years and over!!Bachelor's degree or higher"),
-    "broadband_pct": ("DP02", "Percent!!COMPUTERS AND INTERNET USE!!Total households!!With a broadband Internet subscription"),
+# ---------------- ACS 5-year detailed tables (summary file, no key) ----------------
+# The Census API now asks for a key, so we read the public ACS summary files instead
+# and use the API's free metadata only to confirm each column's label.
+SF = "https://www2.census.gov/programs-surveys/acs/summary_file/{y}/table-based-SF/data/5YRData/acsdt5y{y}-{t}.dat"
+# table: {name: [label endings to add up]}; a name ending in _total is the denominator
+ACS_TABLES = {
+    "b01003": {"population": ["Estimate!!Total"]},
+    "b01002": {"median_age": ["Estimate!!Median age --!!Total:"]},
+    "b19013": {"median_household_income": ["Estimate!!Median household income in the past 12 months (in {y} inflation-adjusted dollars)"]},
+    "b17001": {"poverty_total": ["Estimate!!Total:"], "poverty": ["Estimate!!Total:!!Income in the past 12 months below poverty level:"]},
+    "b23025": {"lf_total": ["Estimate!!Total:"], "lf": ["Estimate!!Total:!!In labor force:"]},
+    "b08013": {"commute_agg": ["Estimate!!Aggregate travel time to work (in minutes):"]},
+    "b08303": {"commute_workers": ["Estimate!!Total:"]},
+    "b15003": {"ed_total": ["Estimate!!Total:"],
+               "hs_plus": ["Regular high school diploma", "GED or alternative credential", "Some college, less than 1 year",
+                           "Some college, 1 or more years, no degree", "Associate's degree", "Bachelor's degree",
+                           "Master's degree", "Professional school degree", "Doctorate degree"],
+               "ba_plus": ["Bachelor's degree", "Master's degree", "Professional school degree", "Doctorate degree"]},
+    "b28002": {"net_total": ["Estimate!!Total:"], "broadband": ["Estimate!!Total:!!With an Internet subscription:!!Broadband of any type"]},
+    "b27010": {"ins_total": ["Estimate!!Total:"], "uninsured": ["!!No health insurance coverage"]},
 }
-
-def census(url):
-    key = os.environ.get("CENSUS_KEY")
-    if key:
-        url += "&key=" + key
-    t = get(url)
-    try:
-        rows = json.loads(t)
-    except ValueError:
-        raise RuntimeError("Census said: " + " ".join(t.split())[:300] + " | url: " + url.split("?")[1][:250])
-    head = rows[0]
-    return [dict(zip(head, r)) for r in rows[1:]]
 
 def acs_year():
     this = datetime.date.today().year
-    for y in range(this - 1, this - 6, -1):
+    for y in range(this - 1, this - 5, -1):
         try:
-            json.loads(get(f"https://api.census.gov/data/{y}/acs/acs5/profile/variables/DP05_0001E.json", tries=1))
+            get(f"https://api.census.gov/data/{y}/acs/acs5/groups/B01003.json", tries=1)
+            urllib.request.urlopen(urllib.request.Request(SF.format(y=y, t="b01003"), method="HEAD", headers=UA), timeout=60)
             return y
         except Exception:
             continue
-    raise RuntimeError("No ACS 5-year profile found")
+    raise RuntimeError("No ACS 5-year summary file found")
 
-def acs_vars(y):
-    v = json.loads(get(f"https://api.census.gov/data/{y}/acs/acs5/profile/variables.json"))["variables"]
-    codes = {}
-    for k, (pre, lab) in WANT.items():
-        hits = [c for c, d in v.items() if c.startswith(pre) and (c.endswith("E") or c.endswith("PE"))
-                and d.get("label", "").replace("'", "'").endswith(lab)]
-        if k == "population":
-            hits = [c for c in hits if v[c]["label"] == lab]
-        hits.sort()
-        if hits:
-            codes[k] = hits[0]
-        else:
-            log.append(f"ACS {y}: no variable for {k}")
-    return codes
+def acs_columns(y, t, want):
+    meta = json.loads(get(f"https://api.census.gov/data/{y}/acs/acs5/groups/{t.upper()}.json"))["variables"]
+    cols = {}
+    for name, ends in want.items():
+        picked = []
+        for e in ends:
+            e = e.format(y=y)
+            for code, d in meta.items():
+                if not code.endswith("E") or code.endswith("_E"):
+                    continue
+                lab = d.get("label", "").replace("\u2019", "'")
+                ok = lab == e if e.startswith("Estimate!!") else lab.endswith("!!" + e)
+                if ok:
+                    picked.append(code)
+        if not picked:
+            log.append(f"ACS {t}: no column for {name}")
+            print(f"::warning::ACS {t}: no column matched {name}")
+            continue
+        # API code B15003_022E -> summary file column B15003_E022
+        cols[name] = sorted({c[:-1].split("_")[0] + "_E" + c[:-1].split("_")[1] for c in picked})
+    return cols
 
-def acs_pull(y, codes):
-    get_ = ",".join(["NAME"] + list(codes.values()))
-    base = f"https://api.census.gov/data/{y}/acs/acs5/profile?get={get_}"
-    geos = {
-        "county": census(base + f"&for=county:*&in=state:{STATE}"),
-        "state": census(base + f"&for=state:{STATE}"),
-    }
-    try:
-        geos["metro"] = census(base + "&for=" + urllib.parse.quote("metropolitan statistical area/micropolitan statistical area") + ":" + ",".join(METROS))
-    except Exception as e:
-        log.append(f"ACS metros: {e}")
-        print("::warning::ACS metros: " + str(e)[:800])
+def acs_pull(y, gidmap):
+    """gidmap: GEO_ID -> our id"""
+    raw = {}
+    for t, want in ACS_TABLES.items():
+        cols = acs_columns(y, t, want)
+        req = urllib.request.Request(SF.format(y=y, t=t), headers=UA)
+        with urllib.request.urlopen(req, timeout=600) as r:
+            head = r.readline().decode().strip().split("|")
+            idx = {c: i for i, c in enumerate(head)}
+            for line in r:
+                if not (line.startswith(b"0500000US40") or line.startswith(b"0400000US40|") or line.startswith(b"310")):
+                    continue
+                f = line.decode().rstrip("\r\n").split("|")
+                g = gidmap.get(f[0])
+                if not g:
+                    continue
+                d = raw.setdefault(g, {})
+                for name, cs in cols.items():
+                    vals = [num(f[idx[c]]) for c in cs]
+                    d[name] = None if any(v is None for v in vals) else sum(vals)
+        time.sleep(1)
     out = {}
-    for kind, rows in geos.items():
-        for r in rows:
-            if kind == "county":
-                gid = "c" + r["county"]
-            elif kind == "state":
-                gid = "state"
-            else:
-                gid = "m" + r["metropolitan statistical area/micropolitan statistical area"]
-            out[gid] = {"name": r["NAME"], **{k: num(r.get(c)) for k, c in codes.items()}}
+    pct = lambda a, b: None if a is None or not b else round(a / b * 100, 1)
+    for g, d in raw.items():
+        out[g] = {
+            "population_acs": d.get("population"), "median_age": d.get("median_age"),
+            "median_household_income": d.get("median_household_income"),
+            "poverty_pct": pct(d.get("poverty"), d.get("poverty_total")),
+            "lfpr_pct": pct(d.get("lf"), d.get("lf_total")),
+            "commute_min": None if not d.get("commute_workers") or d.get("commute_agg") is None else round(d["commute_agg"] / d["commute_workers"], 1),
+            "hs_plus_pct": pct(d.get("hs_plus"), d.get("ed_total")),
+            "ba_plus_pct": pct(d.get("ba_plus"), d.get("ed_total")),
+            "broadband_pct": pct(d.get("broadband"), d.get("net_total")),
+            "uninsured_pct": pct(d.get("uninsured"), d.get("ins_total")),
+        }
     return out
+
+# ---------------- Population estimates (Census PEP, no key) ----------------
+def pep():
+    this = datetime.date.today().year
+    for v in range(this - 1, this - 4, -1):
+        base = f"https://www2.census.gov/programs-surveys/popest/datasets/2020-{v}"
+        try:
+            t = get(f"{base}/counties/totals/co-est{v}-alldata.csv", tries=2)
+        except Exception:
+            continue
+        t = t.encode("latin-1", "ignore").decode("utf-8", "ignore") if "\ufffd" in t else t
+        out, names = {}, {}
+        for r in csv.DictReader(io.StringIO(t)):
+            if r["STATE"] != STATE:
+                continue
+            g = "state" if r["SUMLEV"] == "040" else "c" + r["COUNTY"]
+            out[g] = {"pop": num(r[f"POPESTIMATE{v}"]), "pop_base": num(r["ESTIMATESBASE2020"]), "pop_prev": num(r[f"POPESTIMATE{v-1}"])}
+            names[g] = r["CTYNAME"]
+        metro_counties = {}
+        try:
+            t2 = get(f"{base}/metro/totals/cbsa-est{v}-alldata.csv", tries=2)
+            for r in csv.DictReader(io.StringIO(t2.encode("utf-8", "ignore").decode("utf-8"))):
+                if r["CBSA"] not in METROS:
+                    continue
+                if r["LSAD"].startswith("Metropolitan"):
+                    out["m" + r["CBSA"]] = {"pop": num(r[f"POPESTIMATE{v}"]), "pop_base": num(r["ESTIMATESBASE2020"]), "pop_prev": num(r[f"POPESTIMATE{v-1}"])}
+                elif r.get("STCOU"):
+                    metro_counties.setdefault(r["CBSA"], []).append(r["NAME"].replace(", Oklahoma", "").replace(", OK", ""))
+        except Exception as e:
+            log.append(f"PEP metros: {e}")
+        return v, out, names, metro_counties
+    raise RuntimeError("No county population estimates found")
+
+# ---------------- Business applications (Census BFS, no key) ----------------
+def xlsx_rows(blob):
+    import zipfile, re
+    import xml.etree.ElementTree as ET
+    z = zipfile.ZipFile(io.BytesIO(blob))
+    ns = {"m": "http://schemas.openxmlformats.org/spreadsheetml/2006/main"}
+    shared = []
+    if "xl/sharedStrings.xml" in z.namelist():
+        for si in ET.fromstring(z.read("xl/sharedStrings.xml")).findall("m:si", ns):
+            shared.append("".join(x.text or "" for x in si.iter("{%s}t" % ns["m"])))
+    sheet = sorted(n for n in z.namelist() if n.startswith("xl/worksheets/sheet"))[0]
+    rows = []
+    for row in ET.fromstring(z.read(sheet)).iter("{%s}row" % ns["m"]):
+        vals = {}
+        for c in row.findall("m:c", ns):
+            col = re.match(r"[A-Z]+", c.get("r")).group()
+            v = c.find("m:v", ns)
+            if v is None:
+                isx = c.find("m:is", ns)
+                val = "".join(x.text or "" for x in isx.iter("{%s}t" % ns["m"])) if isx is not None else ""
+            else:
+                val = shared[int(v.text)] if c.get("t") == "s" else v.text
+            vals[col] = val
+        rows.append(vals)
+    return rows
+
+def bfs():
+    req = urllib.request.Request("https://www.census.gov/econ/bfs/xlsx/bfs_county_apps_annual.xlsx", headers=UA)
+    with urllib.request.urlopen(req, timeout=180) as r:
+        rows = xlsx_rows(r.read())
+    hi = next(i for i, r in enumerate(rows) if any(str(v).strip().upper() in ("STATE", "ST") for v in r.values()) and any("BA" in str(v).upper() for v in r.values()))
+    head = {k: str(v).strip() for k, v in rows[hi].items()}
+    inv = {v.upper(): k for k, v in head.items()}
+    fips_col = inv.get("FIPS") or inv.get("COUNTY FIPS") or inv.get("FIPSCODE")
+    st_col = inv.get("STATE") or inv.get("ST")
+    years = sorted(int(v[2:]) for v in head.values() if v.upper().startswith("BA") and v[2:].isdigit())
+    if not years:
+        raise RuntimeError("BFS: no BAyyyy columns in " + ", ".join(head.values())[:300])
+    y = years[-1]
+    out = {}
+    for r in rows[hi + 1:]:
+        fips = str(r.get(fips_col, "")).split(".")[0].zfill(5) if fips_col else ""
+        st = str(r.get(st_col, "")).strip()
+        if not (fips.startswith(STATE) or st in ("OK", "Oklahoma", STATE)):
+            continue
+        if not fips.startswith(STATE):
+            continue
+        out["c" + fips[2:]] = {"apps": num(r.get(inv["BA%d" % y])), "apps_prev": num(r.get(inv.get("BA%d" % (y - 1), ""))),
+                               "apps_2019": num(r.get(inv.get("BA2019", "")))}
+    return y, out, list(head.values())
 
 # ---------------- LAUS (BLS with OESC) ----------------
 def laus_area(gid):
@@ -136,7 +236,7 @@ def laus(gids):
     res = {}
     step = 50 if key else 25
     for i in range(0, len(ids), step):
-        body = {"seriesid": ids[i:i + step], "startyear": str(this - 3), "endyear": str(this)}
+        body = {"seriesid": ids[i:i + step], "startyear": str(this - 4), "endyear": str(this)}
         if key:
             body["registrationkey"] = key
         j = json.loads(get(url, json.dumps(body).encode()))
@@ -147,6 +247,7 @@ def laus(gids):
             pts = [(int(d["year"]), int(d["period"][1:]), num(d["value"]), "P" in d.get("footnotes", [{}])[0].get("code", "") if d.get("footnotes") else False)
                    for d in s["data"] if d["period"].startswith("M") and d["period"] != "M13" and d["value"] not in ("-", "")]
             res.setdefault(g, {})[m] = sorted(pts)
+            res[g]["a" + m] = {int(d["year"]): num(d["value"]) for d in s["data"] if d["period"] == "M13"}
         time.sleep(1)
     out = {}
     for g, ms in res.items():
@@ -159,9 +260,16 @@ def laus(gids):
         emap = {(a, b): v for a, b, v, _ in emp}
         lmap = {(a, b): v for a, b, v, _ in lf}
         # latest full calendar year average
+        a13 = {k: ms.get("a" + k, {}) for k in ("03", "04", "05", "06")}
+        pub = sorted(yy for yy in a13["06"] if a13["06"].get(yy) and a13["03"].get(yy) is not None)
         full = max((yy for yy in {a for a, _, _, _ in lf} if all((yy, m) in lmap for m in range(1, 13))), default=None)
         annual = None
-        if full:
+        if pub and (not full or pub[-1] >= full):
+            yy = pub[-1]
+            annual = {"year": yy, "published": True, "labor_force": a13["06"][yy], "employed": a13["05"].get(yy),
+                      "unemployed": a13["04"].get(yy), "rate": a13["03"][yy],
+                      "prev": {"labor_force": a13["06"].get(yy - 1), "rate": a13["03"].get(yy - 1)} if a13["06"].get(yy - 1) else None}
+        elif full:
             lfa = sum(lmap[(full, m)] for m in range(1, 13)) / 12
             ua = sum(umap.get((full, m), 0) for m in range(1, 13)) / 12
             ea = sum(emap.get((full, m), 0) for m in range(1, 13)) / 12
@@ -170,7 +278,7 @@ def laus(gids):
                 pl = sum(lmap[(full - 1, m)] for m in range(1, 13)) / 12
                 pu = sum(umap.get((full - 1, m), 0) for m in range(1, 13)) / 12
                 prev = {"labor_force": round(pl), "rate": round(pu / pl * 100, 1)}
-            annual = {"year": full, "labor_force": round(lfa), "employed": round(ea), "unemployed": round(ua),
+            annual = {"year": full, "published": False, "labor_force": round(lfa), "employed": round(ea), "unemployed": round(ua),
                       "rate": round(ua / lfa * 100, 1), "prev": prev}
         trend = [[f"{a}-{b:02d}", rmap.get((a, b))] for a, b, _, _ in lf][-25:]
         yago = (y - 1, mo)
@@ -254,53 +362,64 @@ def step(label, fn, *a):
         return None
 
 def main():
+    pv = step("Population estimates", pep)
+    pep_year, popd, cnames, metro_counties = pv if pv else (None, {}, {}, {})
+    counties = sorted(g for g in popd if g.startswith("c")) or ["c%03d" % i for i in range(1, 154, 2)]
     y = step("ACS year", acs_year) or datetime.date.today().year - 2
-    codes = step("ACS variables", acs_vars, y) or {}
-    people = step("ACS data", acs_pull, y, codes) or {}
-    prev = {}
-    try:  # population five years earlier (non-overlapping 5-year estimates)
-        pc = {"population": codes["population"]}
-        p5 = acs_vars(y - 5).get("population")
-        if p5:
-            prev = acs_pull(y - 5, {"population": p5})
-    except Exception as e:
-        log.append(f"ACS {y-5}: {e}")
-    for g, d in people.items():
-        d["population_prev"] = (prev.get(g) or {}).get("population")
-    counties = sorted(g for g in people if g.startswith("c")) or ["c%03d" % i for i in range(1, 154, 2)]
+    gidmap = {"0400000US40": "state", **{"0500000US40" + g[1:]: g for g in counties}}
+    for m in METROS:
+        for pre in ("310M700US", "310M800US", "310M900US", "310M600US", "310M500US"):
+            gidmap[pre + m] = "m" + m
+    people = step("ACS data", acs_pull, y, gidmap) or {}
+    bf = step("Business applications", bfs)
+    bfs_year, apps = (bf[0], bf[1]) if bf else (None, {})
+    for g in list(popd) + list(people):
+        people.setdefault(g, {}).update(popd.get(g, {}))
     gids = ["state"] + counties + ["m" + m for m in METROS]
     work = step("BLS LAUS", laus, gids) or {}
     qy = step("QCEW year", qcew_year)
     jobs = (step("QCEW data", qcew, gids, qy) if qy else None) or {}
     areas = []
     for g in gids:
-        nm = people.get(g, {}).get("name", g)
-        short = nm.replace(", Oklahoma", "").replace(", OK Metro Area", "").replace(" Metro Area", "")
         if g.startswith("m"):
             short = METROS[g[1:]]
         elif g == "state":
             short = "Oklahoma (statewide)"
+        else:
+            short = cnames.get(g, g)
+        nm = short
         areas.append({"id": g, "kind": "state" if g == "state" else ("metro" if g.startswith("m") else "county"),
-                      "name": short, "census_name": nm, "people": people.get(g), "work": work.get(g), "jobs": jobs.get(g)})
+                      "name": short, "census_name": nm, "people": people.get(g), "work": work.get(g), "jobs": jobs.get(g),
+                      "business_apps": apps.get(g) if g.startswith("c") else None,
+                      "counties": metro_counties.get(g[1:]) if g.startswith("m") else None})
+    # statewide business applications = sum of counties
+    tot = [a for a in apps.values() if a.get("apps") is not None]
+    if tot and len(tot) == len(apps):
+        areas[0]["business_apps"] = {"apps": sum(a["apps"] for a in tot), "apps_prev": sum(a["apps_prev"] or 0 for a in tot), "apps_2019": sum(a["apps_2019"] or 0 for a in tot)}
     doc = {
         "built": datetime.datetime.now(datetime.timezone.utc).strftime("%Y-%m-%d"),
         "sources": {
-            "acs": {"name": f"U.S. Census Bureau, American Community Survey {y-4}–{y} 5-year estimates (data profiles)",
-                    "years": f"{y-4}–{y}", "prev_years": f"{y-9}–{y-5}", "url": "https://data.census.gov/"},
+            "acs": {"name": f"U.S. Census Bureau, American Community Survey {y-4}–{y} 5-year estimates", "years": f"{y-4}–{y}",
+                    "url": "https://www.census.gov/programs-surveys/acs"},
+            "pep": {"name": f"U.S. Census Bureau, Population Estimates, Vintage {pep_year} (July 1, {pep_year})", "year": pep_year,
+                    "url": "https://www.census.gov/programs-surveys/popest.html"},
+            "bfs": {"name": f"U.S. Census Bureau, Business Formation Statistics, business applications by county, {bfs_year}", "year": bfs_year,
+                    "url": "https://www.census.gov/econ/bfs/"},
             "laus": {"name": "U.S. Bureau of Labor Statistics, Local Area Unemployment Statistics, produced with the Oklahoma Employment Security Commission (not seasonally adjusted)",
                      "url": "https://www.bls.gov/lau/"},
             "qcew": {"name": f"U.S. Bureau of Labor Statistics, Quarterly Census of Employment and Wages, {qy} annual averages, produced with the Oklahoma Employment Security Commission",
                      "year": qy, "url": "https://www.bls.gov/cew/"},
         },
-        "acs_variables": codes,
+        
         "notes": log,
         "areas": areas,
     }
     os.makedirs(os.path.dirname(OUT), exist_ok=True)
     with open(OUT, "w") as f:
         json.dump(doc, f, separators=(",", ":"))
-    print(f"::notice::acs_codes={json.dumps(codes)}")
-    print(f"::notice::areas={len(areas)} acs={y} qcew={qy} people={len(people)} work={len(work)} jobs={len(jobs)} notes={'; '.join(log)[:700]}")
+    if bf:
+        print("::notice::bfs header=" + ", ".join(bf[2])[:600])
+    print(f"::notice::areas={len(areas)} acs={y} qcew={qy} people={len(people)} pep={pep_year} bfs={bfs_year} apps={len(apps)} metros_pop={[g for g in popd if g.startswith('m')]} mc={metro_counties} work={len(work)} jobs={len(jobs)} notes={'; '.join(log)[:700]}")
     print(f"Wrote {OUT}: {len(areas)} areas, ACS {y}, QCEW {qy}; notes: {log}")
 
 if __name__ == "__main__":
