@@ -236,10 +236,19 @@ def qcew(gids, y):
         time.sleep(0.3)
     return out
 
+def step(label, fn, *a):
+    try:
+        return fn(*a)
+    except Exception as e:
+        msg = f"{label} failed: {type(e).__name__}: {e}"
+        log.append(msg)
+        print("::error::" + msg.replace("\n", " ")[:900], flush=True)
+        return None
+
 def main():
-    y = acs_year()
-    codes = acs_vars(y)
-    people = acs_pull(y, codes)
+    y = step("ACS year", acs_year) or datetime.date.today().year - 2
+    codes = step("ACS variables", acs_vars, y) or {}
+    people = step("ACS data", acs_pull, y, codes) or {}
     prev = {}
     try:  # population five years earlier (non-overlapping 5-year estimates)
         pc = {"population": codes["population"]}
@@ -250,10 +259,11 @@ def main():
         log.append(f"ACS {y-5}: {e}")
     for g, d in people.items():
         d["population_prev"] = (prev.get(g) or {}).get("population")
-    gids = ["state"] + sorted(g for g in people if g.startswith("c")) + ["m" + m for m in METROS]
-    work = laus(gids)
-    qy = qcew_year()
-    jobs = qcew(gids, qy)
+    counties = sorted(g for g in people if g.startswith("c")) or ["c%03d" % i for i in range(1, 154, 2)]
+    gids = ["state"] + counties + ["m" + m for m in METROS]
+    work = step("BLS LAUS", laus, gids) or {}
+    qy = step("QCEW year", qcew_year)
+    jobs = (step("QCEW data", qcew, gids, qy) if qy else None) or {}
     areas = []
     for g in gids:
         nm = people.get(g, {}).get("name", g)
@@ -281,6 +291,7 @@ def main():
     os.makedirs(os.path.dirname(OUT), exist_ok=True)
     with open(OUT, "w") as f:
         json.dump(doc, f, separators=(",", ":"))
+    print(f"::notice::areas={len(areas)} acs={y} qcew={qy} people={len(people)} work={len(work)} jobs={len(jobs)} notes={'; '.join(log)[:700]}")
     print(f"Wrote {OUT}: {len(areas)} areas, ACS {y}, QCEW {qy}; notes: {log}")
 
 if __name__ == "__main__":
