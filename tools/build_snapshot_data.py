@@ -59,7 +59,11 @@ def census(url):
     key = os.environ.get("CENSUS_KEY")
     if key:
         url += "&key=" + key
-    rows = json.loads(get(url))
+    t = get(url)
+    try:
+        rows = json.loads(t)
+    except ValueError:
+        raise RuntimeError("Census said: " + " ".join(t.split())[:300] + " | url: " + url.split("?")[1][:250])
     head = rows[0]
     return [dict(zip(head, r)) for r in rows[1:]]
 
@@ -94,8 +98,12 @@ def acs_pull(y, codes):
     geos = {
         "county": census(base + f"&for=county:*&in=state:{STATE}"),
         "state": census(base + f"&for=state:{STATE}"),
-        "metro": census(base + "&for=" + urllib.parse.quote("metropolitan statistical area/micropolitan statistical area") + ":" + ",".join(METROS)),
     }
+    try:
+        geos["metro"] = census(base + "&for=" + urllib.parse.quote("metropolitan statistical area/micropolitan statistical area") + ":" + ",".join(METROS))
+    except Exception as e:
+        log.append(f"ACS metros: {e}")
+        print("::warning::ACS metros: " + str(e)[:800])
     out = {}
     for kind, rows in geos.items():
         for r in rows:
@@ -291,6 +299,7 @@ def main():
     os.makedirs(os.path.dirname(OUT), exist_ok=True)
     with open(OUT, "w") as f:
         json.dump(doc, f, separators=(",", ":"))
+    print(f"::notice::acs_codes={json.dumps(codes)}")
     print(f"::notice::areas={len(areas)} acs={y} qcew={qy} people={len(people)} work={len(work)} jobs={len(jobs)} notes={'; '.join(log)[:700]}")
     print(f"Wrote {OUT}: {len(areas)} areas, ACS {y}, QCEW {qy}; notes: {log}")
 
