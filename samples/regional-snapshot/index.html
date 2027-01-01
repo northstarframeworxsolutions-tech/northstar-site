@@ -200,7 +200,7 @@ function headline(a,s){
   if(!bits.length)return"";
   let t=bits.join(", and ")+".";
   const top=((a.jobs||{}).sectors||[]).find(x=>x.jobs!=null);
-  if(top)t+=` ${top.name} has the most private jobs, at ${fmt(top.jobs)}.`;
+  if(top)t+=(a.jobs.hidden_sectors?` Among industries with published figures, ${top.name.toLowerCase()} has the most private jobs, at ${fmt(top.jobs)}.`:` ${top.name} has the most private jobs, at ${fmt(top.jobs)}.`);
   return `<p class="find">${esc(t.charAt(0).toUpperCase()+t.slice(1))}</p>`;
 }
 
@@ -260,7 +260,7 @@ function jobs(a){
   const sec=(j.sectors||[]).filter(x=>x.jobs!=null).slice(0,8);
   const max=Math.max(1,...sec.map(x=>x.jobs));
   return `<section class="blk"><h2>Jobs and pay <span class="when">Quarterly Census of Employment and Wages, ${j.year} yearly average</span></h2>
-  <div class="two"><div><p class="note" style="margin:0 0 10px">Largest private industries by number of jobs</p><div class="bars">${sec.map((x,i)=>`<div class="bar${i===0?" top":""}"><div class="lab">${esc(x.name)}<span>${fmt(x.jobs)} jobs · ${money(x.avg_pay)} average pay</span></div><div class="track" role="img" aria-label="${esc(x.name)}: ${fmt(x.jobs)} jobs, average pay ${money(x.avg_pay)}"><div class="fill" style="width:${(x.jobs/max*100).toFixed(1)}%"></div></div></div>`).join("")||"<p>Industry detail is not published for this place.</p>"}</div>
+  <div class="two"><div><p class="note" style="margin:0 0 10px">Largest private industries by number of jobs${j.hidden_sectors?", among those with published figures":""}</p><div class="bars">${sec.map((x,i)=>`<div class="bar${i===0?" top":""}"><div class="lab">${esc(x.name)}<span>${fmt(x.jobs)} jobs · ${money(x.avg_pay)} average pay</span></div><div class="track" role="img" aria-label="${esc(x.name)}: ${fmt(x.jobs)} jobs, average pay ${money(x.avg_pay)}"><div class="fill" style="width:${(x.jobs/max*100).toFixed(1)}%"></div></div></div>`).join("")||"<p>Industry detail is not published for this place.</p>"}</div>
   ${j.hidden_sectors?`<p class="note">${j.hidden_sectors} more ${j.hidden_sectors===1?"industry is":"industries are"} not shown because the agencies hold back figures that could identify a single employer.</p>`:""}</div>
   <div class="facts">
    ${pr.jobs!=null?`<div class="box"><b>${fmt(pr.jobs)}</b><span>Private jobs${pr.jobs_chg_pct!=null?`, ${pr.jobs_chg_pct===0?"no change":(pr.jobs_chg_pct>0?"up ":"down ")+Math.abs(pr.jobs_chg_pct).toFixed(1)+"%"} from ${j.year-1}`:""}</span></div>`:""}
