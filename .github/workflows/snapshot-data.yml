@@ -1,0 +1,29 @@
+name: Refresh regional snapshot data
+# Builds the Oklahoma data file from free public sources and commits it to the
+# snapshot-data branch. Nothing reaches the live site until that branch is merged.
+on:
+  push:
+    branches: [snapshot-data]
+    paths: [tools/build_snapshot_data.py, .github/workflows/snapshot-data.yml]
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: snapshot-data
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: python tools/build_snapshot_data.py samples/regional-snapshot/data/oklahoma.json
+      - name: Commit data file
+        run: |
+          git config user.name "snapshot-data-bot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add samples/regional-snapshot/data/oklahoma.json
+          git diff --cached --quiet && exit 0
+          git commit -m "Refresh Oklahoma regional snapshot data"
+          git push origin HEAD:snapshot-data
